@@ -22,16 +22,14 @@
             {
                 "name": "Information Fusion (INFFUS)",
                 "name_zh": "信息融合 (INFFUS)"
-            }
-        ]
-    },
-    {
-        "title": "Program Committee",
-        "title_zh": "程序委员会",
-        "items": [
+            },
             {
-                "name": "AAAI Conference on Artificial Intelligence",
-                "name_zh": "AAAI 人工智能大会"
+                "name": "AAAI Conference on Artificial Intelligence (AAAI)",
+                "name_zh": "人工智能大会 (AAAI)"
+            },
+            {
+                "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+                "name_zh": "IEEE/CVF 计算机视觉与模式识别会议 (CVPR)"
             }
         ]
     }
