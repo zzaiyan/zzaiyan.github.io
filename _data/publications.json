@@ -268,6 +268,44 @@
   ],
   "preprint": [
     {
+      "id": "zhang2026sciovs",
+      "citation": {
+        "type": "article-journal",
+        "title": "SciOVS: Benchmarking Open-Vocabulary Segmentation for Scientific Applications in Earth Observation",
+        "author": [
+          ["Zhang", "Zaiyan"],
+          ["Wan", "Yu"],
+          ["Luo", "Junwei"],
+          ["Liu", "Ruizhong"],
+          ["Tong", "Xinyu"],
+          ["Huang", "Wenke"],
+          ["Cao", "Yinxia"],
+          ["Ling", "Fenghua"],
+          ["Zhuang", "Peiqin"],
+          ["Li", "Jie"],
+          ["Chen", "Hao"],
+          ["Yuan", "Qiangqiang"]
+        ],
+        "container-title": "arXiv",
+        "genre": "Preprint",
+        "URL": "https://arxiv.org/abs/2612.03538",
+        "issued": {"date-parts": [[2026, 12, 2]]}
+      },
+      "display": {
+        "venue_key": "arXiv",
+        "badge": "arXiv",
+        "image": "images/publications/sciovs.webp",
+        "tags": ["Open-Vocabulary Segmentation", "Scientific Earth Observation"],
+        "author_roles": {"corresponding": [11, 12]},
+        "links": [
+          {"name": "PDF", "url": "https://arxiv.org/pdf/2612.03538"},
+          {"name": "arXiv", "url": "https://arxiv.org/abs/2612.03538"},
+          {"name": "Code", "url": "https://github.com/zzaiyan/SciOVS"},
+          {"name": "Data", "url": "https://huggingface.co/datasets/zzaiyan/SciOVS-Bench"}
+        ]
+      }
+    },
+    {
       "id": "liu2026geosegov",
       "citation": {
         "type": "article-journal",
