@@ -306,6 +306,40 @@
       }
     },
     {
+      "id": "wan2026stablevg",
+      "citation": {
+        "type": "article-journal",
+        "title": "StableVG: Maintaining Language-Target Correspondence for Robust Remote Sensing Visual Grounding",
+        "author": [
+          ["Wan", "Yu"],
+          ["Zhang", "Zaiyan"],
+          ["Li", "Jie"],
+          ["Lin", "Liupeng"],
+          ["Shi", "Shaowei"],
+          ["Xiao", "Yi"],
+          ["Yu", "Rui"],
+          ["Zhang", "Yao"],
+          ["Yuan", "Qiangqiang"]
+        ],
+        "container-title": "arXiv",
+        "genre": "Preprint",
+        "URL": "https://arxiv.org/abs/2612.05066",
+        "issued": {"date-parts": [[2026, 12, 3]]}
+      },
+      "display": {
+        "venue_key": "arXiv",
+        "badge": "arXiv",
+        "image": "images/publications/stablevg.webp",
+        "tags": ["Remote Sensing Visual Grounding", "Multimodal Adaptation"],
+        "author_roles": {"corresponding": [3]},
+        "links": [
+          {"name": "PDF", "url": "https://arxiv.org/pdf/2612.05066"},
+          {"name": "arXiv", "url": "https://arxiv.org/abs/2612.05066"},
+          {"name": "Code", "url": "https://github.com/KIKYOUWY/StableVG"}
+        ]
+      }
+    },
+    {
       "id": "liu2026geosegov",
       "citation": {
         "type": "article-journal",
