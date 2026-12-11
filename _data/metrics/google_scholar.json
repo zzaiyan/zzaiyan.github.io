@@ -1,26 +1,32 @@
 {
   "scholar_id": "ZpxXejIAAAAJ",
-  "citedby": 45,
+  "citedby": 48,
   "citedby_source": "profile",
-  "updated": "2026-12-03T06:25:09.741979+00:00",
+  "updated": "2026-12-11T09:48:16.195663+00:00",
   "publications": {
     "ZpxXejIAAAAJ:u-x6o8ySG0sC": {
       "num_citations": 20
     },
     "ZpxXejIAAAAJ:9yKSN-GCB0IC": {
-      "num_citations": 14
+      "num_citations": 15
     },
     "ZpxXejIAAAAJ:YsMSGLbcyi4C": {
-      "num_citations": 5
+      "num_citations": 6
+    },
+    "ZpxXejIAAAAJ:qjMakFHDy7sC": {
+      "num_citations": 3
     },
     "ZpxXejIAAAAJ:IjCSPb-OGe4C": {
       "num_citations": 3
     },
-    "ZpxXejIAAAAJ:qjMakFHDy7sC": {
-      "num_citations": 2
-    },
     "ZpxXejIAAAAJ:W7OEmFMy1HYC": {
       "num_citations": 1
+    },
+    "ZpxXejIAAAAJ:WF5omc3nYNoC": {
+      "num_citations": 0
+    },
+    "ZpxXejIAAAAJ:ufrVoPGSRksC": {
+      "num_citations": 0
     },
     "ZpxXejIAAAAJ:eQOLeE2rZwMC": {
       "num_citations": 0
