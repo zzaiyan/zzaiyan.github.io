@@ -1,5 +1,11 @@
 [
     {
+        "date": "2026.12",
+        "emoji": "📄",
+        "content": "One co-authored paper was accepted by **Information Fusion**.",
+        "content_zh": "一篇合作论文被 **Information Fusion** 录用。"
+    },
+    {
         "date": "2026.11",
         "emoji": "📄",
         "content": "One co-authored paper was accepted by **IEEE TGRS**.",
