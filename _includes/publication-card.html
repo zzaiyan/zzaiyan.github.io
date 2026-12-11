@@ -37,7 +37,7 @@
     <div class="pub-venue"><em class="pub-venue-name">{{ display.venue | default: reference.container-title }}</em><span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span></div>
     <div class="pub-footer">
       <div class="pub-details">
-        {% if include.show_venue_info %}{% assign venue_info = site.data.venues[display.venue_key] %}{% if venue_info %}<span class="pub-metric-chip">{{ venue_info.rank }} &middot; IF {{ venue_info.IF }}</span>{% endif %}{% endif %}{% for tag in display.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+        {% if include.show_venue_info %}{% assign venue_info = site.data.venues[display.venue_key] %}{% if venue_info %}<span class="pub-metric-chip">{% if venue_info.rank %}{{ venue_info.rank }} &middot; {% endif %}IF {{ venue_info.IF }}</span>{% endif %}{% endif %}{% for tag in display.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
       </div>
       <div class="pub-links">
         {% for link in display.links %}<a class="pub-btn" href="{{ link.url }}">{% if link.url contains 'github.com' %}<i class="fab fa-github"></i>{% elsif link.name == 'PDF' %}<i class="fas fa-file-pdf"></i>{% elsif link.name == 'arXiv' %}<i class="ai ai-arxiv"></i>{% else %}<i class="fas fa-link"></i>{% endif %} {{ link.name }}</a>{% endfor %}<a class="pub-btn" href="#citation-{{ pub.id }}"><i class="fas fa-quote-right"></i> Cite</a>{% if paper_citations > 0 %}<span class="show_paper_citations"><i class="ai ai-google-scholar" aria-hidden="true"></i>Citations: <strong>{{ paper_citations }}</strong></span>{% endif %}

@@ -104,6 +104,37 @@
       "scholar_id": "ZpxXejIAAAAJ:u-x6o8ySG0sC"
     },
     {
+      "id": "wan2026adversemoe",
+      "citation": {
+        "type": "article-journal",
+        "title": "AdverseMoE: A Degradation-Semantic Information Fusion Framework for Weather-Invariant Aerial Object Detection",
+        "author": [
+          ["Wan", "Yu"],
+          ["Li", "Jie"],
+          ["Lin", "Liupeng"],
+          ["Zhang", "Zaiyan"],
+          ["Li", "Yiliang"],
+          ["Yuan", "Qiangqiang"],
+          ["Shen", "Huanfeng"],
+          ["Zhang", "Liangpei"]
+        ],
+        "container-title": "Information Fusion",
+        "publisher": "Elsevier BV",
+        "URL": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7284341",
+        "issued": {"date-parts": [[2026]]}
+      },
+      "display": {
+        "venue_key": "Information Fusion",
+        "badge": "Information Fusion",
+        "image": "images/publications/adversemoe.webp",
+        "tags": ["Adverse-Weather Aerial Object Detection", "Mixture of Experts"],
+        "links": [
+          {"name": "SSRN", "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7284341"},
+          {"name": "Code", "url": "https://github.com/KIKYOUWY/AdverseMoE"}
+        ]
+      }
+    },
+    {
       "id": "wan2026vidamtf",
       "citation": {
         "type": "article-journal",
@@ -368,38 +399,6 @@
           {"name": "PDF", "url": "https://arxiv.org/pdf/2608.10426"},
           {"name": "arXiv", "url": "https://arxiv.org/abs/2608.10426"},
           {"name": "Code", "url": "https://github.com/zzaiyan/GeoSeg-OV"}
-        ]
-      }
-    },
-    {
-      "id": "wan2026adversemoe",
-      "citation": {
-        "type": "article-journal",
-        "title": "AdverseMoE: A Degradation-Semantic Information Fusion Framework for Weather-Invariant Aerial Object Detection",
-        "author": [
-          ["Wan", "Yu"],
-          ["Li", "Jie"],
-          ["Lin", "Liupeng"],
-          ["Zhang", "Zaiyan"],
-          ["Li", "Yiliang"],
-          ["Yuan", "Qiangqiang"],
-          ["Shen", "Huanfeng"],
-          ["Zhang", "Liangpei"]
-        ],
-        "container-title": "SSRN",
-        "genre": "Preprint",
-        "publisher": "Elsevier BV",
-        "DOI": "10.2139/ssrn.7284341",
-        "issued": {"date-parts": [[2026]]}
-      },
-      "display": {
-        "venue_key": "SSRN",
-        "badge": "SSRN",
-        "image": "images/publications/adversemoe.webp",
-        "tags": ["Adverse-Weather Aerial Object Detection", "Mixture of Experts"],
-        "links": [
-          {"name": "SSRN", "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7284341"},
-          {"name": "Code", "url": "https://github.com/KIKYOUWY/AdverseMoE"}
         ]
       }
     },
