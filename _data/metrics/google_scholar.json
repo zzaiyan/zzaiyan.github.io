@@ -1,26 +1,35 @@
 {
   "scholar_id": "ZpxXejIAAAAJ",
-  "citedby": 48,
+  "citedby": 54,
   "citedby_source": "profile",
-  "updated": "2026-12-11T09:48:16.195663+00:00",
+  "updated": "2026-12-18T10:35:05.439658+00:00",
   "publications": {
     "ZpxXejIAAAAJ:u-x6o8ySG0sC": {
-      "num_citations": 20
+      "num_citations": 21
     },
     "ZpxXejIAAAAJ:9yKSN-GCB0IC": {
-      "num_citations": 15
+      "num_citations": 16
     },
     "ZpxXejIAAAAJ:YsMSGLbcyi4C": {
       "num_citations": 6
     },
     "ZpxXejIAAAAJ:qjMakFHDy7sC": {
-      "num_citations": 3
+      "num_citations": 4
     },
     "ZpxXejIAAAAJ:IjCSPb-OGe4C": {
       "num_citations": 3
     },
     "ZpxXejIAAAAJ:W7OEmFMy1HYC": {
+      "num_citations": 2
+    },
+    "ZpxXejIAAAAJ:Y0pCki6q_DkC": {
       "num_citations": 1
+    },
+    "ZpxXejIAAAAJ:zYLM7Y9cAGgC": {
+      "num_citations": 1
+    },
+    "ZpxXejIAAAAJ:_FxGoFyzp5QC": {
+      "num_citations": 0
     },
     "ZpxXejIAAAAJ:WF5omc3nYNoC": {
       "num_citations": 0
@@ -29,15 +38,6 @@
       "num_citations": 0
     },
     "ZpxXejIAAAAJ:eQOLeE2rZwMC": {
-      "num_citations": 0
-    },
-    "ZpxXejIAAAAJ:Tyk-4Ss8FVUC": {
-      "num_citations": 0
-    },
-    "ZpxXejIAAAAJ:Y0pCki6q_DkC": {
-      "num_citations": 0
-    },
-    "ZpxXejIAAAAJ:zYLM7Y9cAGgC": {
       "num_citations": 0
     },
     "ZpxXejIAAAAJ:2osOgNQ5qMEC": {
