@@ -1,248 +1,141 @@
-/**
- * Accessible multi-format citation dialog.
- */
-(function () {
-  "use strict";
+(() => {
+  const modal = document.querySelector(".citation-modal");
+  const panel = modal.querySelector(".citation-modal__panel");
+  const key = modal.querySelector(".citation-modal__key");
+  const tablist = modal.querySelector('[role="tablist"]');
+  const tabs = Array.from(tablist.children);
+  const content = modal.querySelector(".citation-code");
+  const code = content.querySelector("code");
+  const dismiss = modal.querySelector(".citation-dismiss-btn");
+  const download = modal.querySelector(".citation-download-btn");
+  const copy = modal.querySelector(".citation-copy-btn");
+  let entry;
+  let trigger;
+  let selected;
+  let copyTimer;
 
-  const focusableSelector = [
-    "button:not([disabled])",
-    "a[href]",
-    "[tabindex]:not([tabindex='-1'])",
-  ].join(",");
+  const copyStates = {
+    idle: ["copy", "Copy", "复制"],
+    copied: ["check", "Copied", "已复制"],
+    error: ["exclamation-circle", "Copy failed", "复制失败"],
+  };
 
-  const formats = [
-    { id: "bibtex", en: "BibTeX", zh: "BibTeX", extension: "bib", downloadable: true },
-    { id: "ieee", en: "IEEE", zh: "IEEE", extension: "txt", downloadable: false },
-    { id: "apa", en: "APA", zh: "APA", extension: "txt", downloadable: false },
-    { id: "gb-t-7714", en: "GB/T 7714", zh: "GB/T 7714", extension: "txt", downloadable: false },
-    { id: "ris", en: "RIS", zh: "RIS", extension: "ris", downloadable: true },
-    { id: "csl-json", en: "CSL-JSON", zh: "CSL-JSON", extension: "json", downloadable: true },
-  ];
-
-  let activeDialog = null;
-
-  function getEntry(key) {
-    return window.CitationDatabase && window.CitationDatabase[key];
+  function setCopyState(state) {
+    clearTimeout(copyTimer);
+    const [icon, en, zh] = copyStates[state];
+    copy.classList.toggle("is-copied", state === "copied");
+    copy.classList.toggle("is-error", state === "error");
+    copy.querySelector("i").className = "fas fa-" + icon;
+    copy.querySelector(".lang-en").textContent = en;
+    copy.querySelector(".lang-zh").textContent = zh;
+    if (state !== "idle") copyTimer = setTimeout(() => setCopyState("idle"), 2000);
   }
 
-  function getFormat(id) {
-    return formats.find((format) => format.id === id) || formats[0];
+  function selectTab(tab) {
+    selected = tab;
+    for (const item of tabs) {
+      item.tabIndex = item === tab ? 0 : -1;
+      item.setAttribute("aria-selected", String(item === tab));
+    }
+    const { format, extension } = tab.dataset;
+    content.dataset.format = format;
+    content.setAttribute("aria-labelledby", tab.id);
+    code.textContent = entry.formats[format];
+    content.scrollTo(0, 0);
+    download.hidden = !extension;
+    setCopyState("idle");
   }
 
-  function setCopyState(button, state) {
-    const icon = button.querySelector("i");
-    const english = button.querySelector(".lang-en");
-    const chinese = button.querySelector(".lang-zh");
-
-    button.classList.toggle("is-copied", state === "copied");
-    button.classList.toggle("is-error", state === "error");
-
-    if (state === "copied") {
-      icon.className = "fas fa-check";
-      english.textContent = "Copied";
-      chinese.textContent = "已复制";
-    } else if (state === "error") {
-      icon.className = "fas fa-exclamation-circle";
-      english.textContent = "Copy failed";
-      chinese.textContent = "复制失败";
-    } else {
-      icon.className = "fas fa-copy";
-      english.textContent = "Copy";
-      chinese.textContent = "复制";
-    }
-  }
-
-  function selectCode(code) {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(code);
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-
-  function createDialog(entry, paperKey, trigger) {
-    if (activeDialog) activeDialog.removeImmediately();
-
-    const modal = document.createElement("div");
-    modal.className = "citation-modal";
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-labelledby", "citation-dialog-title");
-    modal.innerHTML = `
-      <section class="citation-modal__panel" tabindex="-1">
-        <header class="citation-modal__header">
-          <div class="citation-modal__heading">
-            <h2 class="citation-modal__title" id="citation-dialog-title">
-              <span class="lang-en">Citation</span><span class="lang-zh">引用</span>
-            </h2>
-            <code class="citation-modal__key"></code>
-          </div>
-          <button class="citation-dismiss-btn" type="button" aria-label="Close citation dialog" title="Close">
-            <i class="fas fa-times" aria-hidden="true"></i>
-          </button>
-        </header>
-        <div class="citation-modal__body">
-          <nav class="citation-format-tabs" role="tablist" aria-label="Citation format"></nav>
-          <pre class="citation-code" tabindex="0"><code></code></pre>
-        </div>
-        <footer class="citation-modal__footer">
-          <button class="citation-download-btn" type="button" hidden>
-            <i class="fas fa-download" aria-hidden="true"></i>
-            <span class="lang-en">Download</span><span class="lang-zh">下载</span>
-          </button>
-          <button class="citation-copy-btn" type="button" aria-live="polite">
-            <i class="fas fa-copy" aria-hidden="true"></i>
-            <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
-          </button>
-        </footer>
-      </section>`;
-
-    const panel = modal.querySelector(".citation-modal__panel");
-    const tabs = modal.querySelector(".citation-format-tabs");
-    const codeBlock = modal.querySelector(".citation-code");
-    const code = modal.querySelector(".citation-code code");
-    const key = modal.querySelector(".citation-modal__key");
-    const copyButton = modal.querySelector(".citation-copy-btn");
-    const downloadButton = modal.querySelector(".citation-download-btn");
-    const closeButton = modal.querySelector(".citation-dismiss-btn");
-    const controller = new AbortController();
-    const signal = controller.signal;
-    let copyResetTimer = null;
-    let removed = false;
-    let currentFormat = formats[0];
-
-    key.textContent = paperKey;
-    formats.forEach((format) => {
-      const tab = document.createElement("button");
-      tab.className = "citation-format-tab";
-      tab.type = "button";
-      tab.dataset.format = format.id;
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-selected", "false");
-      tab.innerHTML = `<span class="lang-en">${format.en}</span><span class="lang-zh">${format.zh}</span>`;
-      tabs.appendChild(tab);
-      tab.addEventListener("click", () => setFormat(format.id), { signal });
-    });
-
-    function setFormat(formatId) {
-      currentFormat = getFormat(formatId);
-      const value = entry.formats[currentFormat.id] || "";
-      code.textContent = value;
-      codeBlock.dataset.format = currentFormat.id;
-      downloadButton.hidden = !currentFormat.downloadable;
-      tabs.querySelectorAll("[role='tab']").forEach((tab) => {
-        const selected = tab.dataset.format === currentFormat.id;
-        tab.setAttribute("aria-selected", String(selected));
-      });
-      setCopyState(copyButton, "idle");
-    }
-
-    function cleanup() {
-      if (removed) return;
-      removed = true;
-      controller.abort();
-      window.clearTimeout(copyResetTimer);
-      modal.remove();
-      if (activeDialog && activeDialog.modal === modal) activeDialog = null;
-      if (trigger && document.contains(trigger)) {
-        trigger.focus({ preventScroll: true });
-      }
-    }
-
-    function close(immediate) {
-      if (removed) return;
-      if (immediate) {
-        cleanup();
-        return;
-      }
-      modal.classList.add("is-closing");
-      modal.addEventListener("animationend", cleanup, { once: true });
-      window.setTimeout(cleanup, 220);
-    }
-
-    async function copyCitation() {
-      window.clearTimeout(copyResetTimer);
-      try {
-        await navigator.clipboard.writeText(code.textContent);
-        setCopyState(copyButton, "copied");
-      } catch (error) {
-        selectCode(code);
-        setCopyState(copyButton, "error");
-      }
-      copyResetTimer = window.setTimeout(
-        () => setCopyState(copyButton, "idle"),
-        2000,
-      );
-    }
-
-    function downloadCitation() {
-      const blob = new Blob([code.textContent], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${paperKey}.${currentFormat.extension}`;
-      link.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function trapFocus(event) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        close(false);
-        return;
-      }
-      if (event.key !== "Tab") return;
-
-      const focusable = Array.from(panel.querySelectorAll(focusableSelector));
-      if (!focusable.length) {
-        event.preventDefault();
-        panel.focus();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-
-    closeButton.addEventListener("click", () => close(false), { signal });
-    copyButton.addEventListener("click", copyCitation, { signal });
-    downloadButton.addEventListener("click", downloadCitation, { signal });
-    modal.addEventListener(
-      "click",
-      (event) => {
-        if (event.target === modal) close(false);
-      },
-      { signal },
-    );
-    document.addEventListener("keydown", trapFocus, { signal });
-
-    document.body.appendChild(modal);
-    activeDialog = { modal, removeImmediately: () => close(true) };
-    setFormat(currentFormat.id);
-    window.requestAnimationFrame(() => panel.focus());
-  }
-
-  function show(paperKey, trigger) {
-    const entry = getEntry(paperKey);
-    if (!entry || !entry.formats) {
-      console.error(`Citation data not found for key: ${paperKey}`);
+  function show(paperKey, button = document.activeElement) {
+    if (!window.CitationDatabase?.[paperKey]?.formats) {
+      console.error("Missing citation data for", paperKey);
       return;
     }
-    createDialog(entry, paperKey, trigger || document.activeElement);
+    entry = window.CitationDatabase[paperKey];
+    trigger = button;
+    key.textContent = paperKey;
+    tablist.setAttribute("aria-label", document.documentElement.dataset.lang === "zh" ? "引用格式" : "Citation format");
+    modal.classList.remove("is-closing");
+    selectTab(tabs[0]);
+    modal.showModal();
+    panel.scrollTo(0, 0);
   }
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest('a[href^="#citation-"]');
-    if (!link) return;
+  async function close() {
+    if (modal.classList.contains("is-closing")) return;
+    modal.classList.add("is-closing");
+    // With reduced motion there is no exit animation to wait for.
+    const exit = panel.getAnimations().find(animation => animation.animationName === "citationPanelOut");
+    if (exit) await exit.finished.catch(() => {});
+    if (!modal.classList.contains("is-closing")) return;
+    clearTimeout(copyTimer);
+    modal.close();
+    modal.classList.remove("is-closing");
+    trigger?.focus({ preventScroll: true });
+  }
+
+  for (const tab of tabs) {
+    tab.id = "format-" + tab.dataset.format;
+    tab.setAttribute("aria-controls", content.id);
+    tab.addEventListener("click", () => selectTab(tab));
+  }
+
+  tablist.addEventListener("keydown", event => {
+    const index = tabs.indexOf(selected);
+    const next = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
     event.preventDefault();
-    show(link.getAttribute("href").replace("#citation-", ""), link);
+    selectTab(tabs[next]);
+    selected.focus();
   });
 
+  copy.addEventListener("click", async () => {
+    const text = code.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (modal.open && text === code.textContent) setCopyState("copied");
+    } catch {
+      if (!modal.open || text !== code.textContent) return;
+      window.getSelection().selectAllChildren(code);
+      setCopyState("error");
+    }
+  });
+
+  download.addEventListener("click", () => {
+    const blob = new Blob([code.textContent], { type: "text/plain;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = key.textContent + "." + selected.dataset.extension;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  modal.addEventListener("keydown", event => {
+    if (event.key !== "Tab") return;
+    if (event.shiftKey && event.target === dismiss) {
+      event.preventDefault();
+      copy.focus();
+    } else if (!event.shiftKey && event.target === copy) {
+      event.preventDefault();
+      dismiss.focus();
+    }
+  });
+  modal.addEventListener("cancel", event => {
+    event.preventDefault();
+    close();
+  });
+  dismiss.addEventListener("click", close);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-cite]");
+    if (button) show(button.dataset.cite, button);
+  });
   window.CitationDialog = { show };
 })();

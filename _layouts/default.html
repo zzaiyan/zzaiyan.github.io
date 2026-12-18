@@ -1,3 +1,6 @@
+{% if jekyll.environment == 'development' -%}
+  {% assign preview_version = site.time | date: '%s' | prepend: '?v=' -%}
+{% endif -%}
 <!doctype html>
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
   <head>
@@ -13,10 +16,9 @@
     <div id="main" class="{% if page.single_column %}main--single{% endif %}" role="main">
       {% unless page.single_column %}{% include sidebar.html %}{% endunless %}
     
-      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-        {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+      <article class="page">
         <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text">
+          <section class="page__content">
             {{ content }}
           </section>
         </div>

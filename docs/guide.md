@@ -28,11 +28,14 @@ To update a section, open its file and add or edit records following the existin
 | Education and internships | [`_data/education.json`](../_data/education.json), [`internship.json`](../_data/internship.json) |
 | Honors and services | [`_data/honors.json`](../_data/honors.json), [`services.json`](../_data/services.json) |
 | Venue rankings and impact factors | [`_data/venues.json`](../_data/venues.json) |
+| Collaborators and tools | [`_data/collaborators.json`](../_data/collaborators.json), [`projects.json`](../_data/projects.json) |
 | Navigation | [`_data/navigation.yml`](../_data/navigation.yml) |
 
 Chinese fields use the `_zh` suffix; homepage prose belongs in the `lang-en` and `lang-zh` blocks. Save and return to the browser to confirm that the content appears in the right section.
 
-For a new open-source project, copy an existing card in `about.md` and update its description, links, and GitHub button's `repo`. Add the same `owner/repo` key to `_data/metrics/github_stars.json` with an initial value of `{"stars": null, "updated_at": null}`.
+Set each project's `repo` to `owner/repo` for automatic star updates. In news, link to a visible paper with `[Paper name](#paper-id)`.
+
+Replace `images/site/share.png` with your own 1200 × 630 preview image, or set `share_image` in `_config.yml` to another image path.
 
 ## 3. Add a paper
 
@@ -74,7 +77,7 @@ Complete these fields:
 3. Update the image and PDF paths, badge, and tags. To show venue metrics, set `venue_key` to the matching name in `venues.json`.
 4. If the paper has a Scholar ID, add `scholar_id: "authorID:paperID"` at the record's top level to display its citation count.
 
-For an imageless card, set `layout: "compact"` in `display`. To keep a paper hidden, set `visible: false`.
+For an accepted paper awaiting publication, set `display.accepted` to `true` and remove it when the paper appears. For an imageless card, set `layout: "compact"` in `display`. To keep a paper hidden, set `visible: false`.
 
 Save, then run these commands in another terminal:
 

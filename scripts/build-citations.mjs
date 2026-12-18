@@ -60,6 +60,7 @@ for (const group of groups) {
     if (display.visible !== undefined && typeof display.visible !== "boolean") {
       reject("visible must be a boolean");
     }
+    if (display.accepted !== undefined && typeof display.accepted !== "boolean") reject("accepted must be a boolean");
     if (display.layout !== undefined && display.layout !== "compact") reject("Unknown layout");
     if (display.visible !== false && display.layout !== "compact" && !isText(display.image)) {
       reject("Featured cards require an image");

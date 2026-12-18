@@ -19,7 +19,41 @@
 <meta property="og:description" content="{{ seo_description }}" />
 <meta property="og:url" content="{{ canonical_url }}" />
 
-<meta name="twitter:card" content="summary" />
+{% assign share_image = site.share_image | default: site.author.avatar | absolute_url %}
+<meta property="og:image" content="{{ share_image }}" />
+<meta property="og:image:alt" content="{{ site.author.name | escape }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ share_image }}" />
+
+{% if page.permalink == '/' %}
+{% assign affiliations = site.data.education | concat: site.data.internship | where_exp: "entry", "entry.period contains 'Present'" %}
+{% assign profiles = '' | split: ',' %}
+{% if site.author.googlescholar %}{% assign profiles = profiles | push: site.author.googlescholar %}{% endif %}
+{% if site.author.github %}{% assign github_url = site.author.github | prepend: 'https://github.com/' %}{% assign profiles = profiles | push: github_url %}{% endif %}
+{% if site.author.researchgate %}{% assign profiles = profiles | push: site.author.researchgate %}{% endif %}
+{% if site.author.orcid %}{% assign profiles = profiles | push: site.author.orcid %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ canonical_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.title | jsonify }},
+    "alternateName": {{ site.author.name_zh | jsonify }},
+    "image": {{ site.author.avatar | absolute_url | jsonify }},
+    "url": {{ canonical_url | jsonify }},
+    "description": {{ site.seo_description | jsonify }},
+    "affiliation": [
+      {% for entry in affiliations %}
+        {"@type":"Organization","name":{{ entry.school | default: entry.organization | split: ' | ' | first | jsonify }},"url":{{ entry.url | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "sameAs": {{ profiles | jsonify }}
+  }
+}
+</script>
+{% endif %}
 <meta name="twitter:title" content="{{ seo_title }}" />
 <meta name="twitter:description" content="{{ seo_description }}" />
 

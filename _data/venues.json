@@ -1,14 +1,17 @@
 {
     "ISPRS J PRS": {
-        "rank": "中科院一区 Top",
+        "rank": "CAS Q1 Top",
+        "rank_zh": "中科院一区 Top",
         "IF": 12.9
     },
     "IEEE TGRS": {
-        "rank": "中科院一区 Top",
+        "rank": "CAS Q1 Top",
+        "rank_zh": "中科院一区 Top",
         "IF": 9.4
     },
     "Information Fusion": {
-        "rank": "中科院一区 Top",
+        "rank": "CAS Q1 Top",
+        "rank_zh": "中科院一区 Top",
         "IF": 17.4
     },
     "IEEE SPL": {

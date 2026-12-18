@@ -148,8 +148,8 @@
 
 /* Last Update Time Styles */
 .last-update-time {
-  color: mix(#fff, $gray, 40%);
-  font-size: 0.9em;
+  color: var(--color-footer-text);
+  font-size: 1em;
   font-style: italic;
   margin-top: 0.2em;
   display: block;

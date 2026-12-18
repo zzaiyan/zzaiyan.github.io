@@ -14,16 +14,12 @@
   box-shadow: 0 4px 12px theme-alpha("color-shadow", 0.12), inset 0 0 theme-alpha("color-shadow", 0.08);
   z-index: 1000;
 
-  &::before,
-  &::after {
+  &::before {
     content: "";
     position: absolute;
     inset: 0;
     clip-path: inset(0);
     pointer-events: none;
-  }
-
-  &::before {
     z-index: -2;
     background:
       radial-gradient(circle at 12% 35%, theme-alpha("palette-violet-glow", 0.38), transparent 28%),
@@ -34,11 +30,6 @@
     filter: blur(12px);
     opacity: 0.64;
     animation: masthead-aurora 6s ease-in-out infinite alternate;
-  }
-
-  &::after {
-    z-index: -1;
-    background: transparent;
   }
 
   &__inner-wrap {
@@ -95,50 +86,6 @@
   }
 }
 
-.masthead__menu-home-item {
-  @include breakpoint($medium) {
-    display: block !important;
-  }
-
-  display: none !important;
-}
-
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
-
-  &--lg {
-    padding-right: 2em;
-    font-weight: 600;
-  }
-}
-
-/* All inner elements should be transparent to avoid color breaks */
-.masthead .masthead__inner-wrap,
-.masthead #site-nav.greedy-nav,
-.masthead .greedy-nav,
-.masthead .greedy-nav ul,
-.masthead .greedy-nav li,
-.masthead .greedy-nav a,
-.masthead .greedy-nav .visible-links {
-  background: transparent !important;
-}
-
-/* More dropdown button */
-.masthead .greedy-nav__more {
-  color: var(--color-secondary);
-}
-
-/* Hidden links dropdown with semi-transparent background */
-.masthead .greedy-nav .hidden-links {
-  background: theme-alpha("color-menu-surface", var(--menu-surface-opacity)) !important;
-
-  &::after {
-    border-bottom-color: theme-alpha("color-menu-surface", var(--menu-surface-opacity)) !important;
-  }
-
-  a:hover {
-    background: transparent !important;
-  }
-}
+.masthead__menu-item { white-space: nowrap; }
+.masthead .greedy-nav { background: transparent; }
+.masthead .greedy-nav__more { color: var(--color-secondary); }

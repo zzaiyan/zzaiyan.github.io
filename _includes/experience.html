@@ -1,0 +1,38 @@
+{% if include.items.size > 0 %}
+<div class="paper-box experience-card">
+  {% for item in include.items %}
+    {% assign names = item.school | default: item.organization | split: " | " %}
+    {% assign mentors = item.advisors | default: item.hosts %}
+    {% assign mentors_zh = item.advisors_zh | default: item.hosts_zh | default: mentors %}
+    <div class="edu-box">
+      <div class="paper-box-image">
+        <div><img loading="lazy" decoding="async" src="{{ item.image | relative_url }}" alt=""></div>
+      </div>
+      <div class="paper-box-text">
+        <p>
+          <a class="pub-title" href="{{ item.url | escape }}">
+            {{- names.first | escape -}}
+            {% if names.size > 1 %}<span class="institution-name-zh" lang="zh-CN"> {{ names.last | escape }}</span>{% endif %}
+          </a>
+        </p>
+        <p class="experience-meta">
+          {% if include.type == "education" %}
+            <span class="lang-en"><strong>{{ item.degree }}</strong> in {{ item.major }}</span>
+            <span class="lang-zh"><strong>{{ item.degree_zh | default: item.degree }}</strong>，{{ item.major_zh | default: item.major }}</span>
+          {% else %}
+            <span class="lang-en"><strong>{{ item.role }}</strong>, {{ item.department }}</span>
+            <span class="lang-zh"><strong>{{ item.role_zh | default: item.role }}</strong>，{{ item.department_zh | default: item.department }}</span>
+          {% endif %}
+          <span class="pub-venue-year">
+            <span class="lang-en">{{ item.period }}</span><span class="lang-zh">{{ item.period_zh | default: item.period }}</span>
+          </span>
+        </p>
+        <p>
+          <span class="lang-en"><span class="field-label">{% if include.type == "education" %}Advisors:{% else %}Host:{% endif %}</span>{{ mentors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+          <span class="lang-zh"><span class="field-label">{% if include.type == "education" %}导师：{% else %}合作导师：{% endif %}</span>{{ mentors_zh | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+        </p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

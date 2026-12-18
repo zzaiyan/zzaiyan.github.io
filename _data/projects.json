@@ -1,0 +1,59 @@
+[
+  {
+    "repo": "zzaiyan/PaperRevisionKit",
+    "title": "PaperRevisionKit",
+    "subtitle": "LaTeX revision toolkit",
+    "subtitle_zh": "LaTeX 返修工具包",
+    "description": "Build organized journal revision packages and response letters.",
+    "description_zh": "构建结构清晰的期刊返修材料与审稿意见回复信。",
+    "docs": "https://github.com/zzaiyan/PaperRevisionKit#readme",
+    "docs_zh": "https://github.com/zzaiyan/PaperRevisionKit/blob/main/README_zh.md"
+  },
+  {
+    "repo": "zzaiyan/VisitorTrace",
+    "title": "VisitorTrace",
+    "subtitle": "Self-hosted visitor analytics",
+    "subtitle_zh": "自托管访客统计",
+    "description": "Run a lightweight visitor map and pageview tracker for small websites.",
+    "description_zh": "为个人网站提供轻量级访客地图与页面访问统计。",
+    "docs": "https://github.com/zzaiyan/VisitorTrace#readme",
+    "docs_zh": "https://github.com/zzaiyan/VisitorTrace/blob/main/README.zh-CN.md"
+  },
+  {
+    "repo": "zzaiyan/TorchHook",
+    "title": "TorchHook",
+    "subtitle": "PyTorch hooks manager",
+    "subtitle_zh": "PyTorch 钩子管理器",
+    "description": "Capture feature maps and inspect intermediate activations.",
+    "description_zh": "捕获特征图并检查模型的中间激活。",
+    "docs": "https://github.com/zzaiyan/TorchHook/blob/main/BLOG.md",
+    "docs_zh": "https://github.com/zzaiyan/TorchHook/blob/main/BLOG_CN.md"
+  },
+  {
+    "repo": "zzaiyan/AnyCapture",
+    "title": "AnyCapture",
+    "subtitle": "Function-local variable capture",
+    "subtitle_zh": "局部变量提取工具",
+    "description": "Inspect local variables for debugging and visualization.",
+    "description_zh": "提取函数中的局部变量，用于调试与可视化。",
+    "docs": "https://github.com/zzaiyan/AnyCapture/blob/main/README.md"
+  },
+  {
+    "repo": "zzaiyan/netcut",
+    "title": "netcut",
+    "subtitle": "Network clipboard",
+    "subtitle_zh": "网络剪贴板",
+    "description": "Share text across devices through a lightweight web application.",
+    "description_zh": "通过轻量级 Web 应用在不同设备间共享文本。",
+    "demo": "https://zzaiyan.github.io/netcut/"
+  },
+  {
+    "repo": "zzaiyan/zzaiyan.github.io",
+    "title": "zzaiyan.github.io",
+    "subtitle": "Academic homepage",
+    "subtitle_zh": "学术主页",
+    "description": "An academic homepage for research and open-source work.",
+    "description_zh": "展示科研与开源项目的学术主页。",
+    "demo": "https://zzaiyan.com/"
+  }
+]

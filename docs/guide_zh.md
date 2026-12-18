@@ -28,11 +28,14 @@ npm run serve -- --livereload
 | 教育、实习 | [`_data/education.json`](../_data/education.json)、[`internship.json`](../_data/internship.json) |
 | 荣誉、学术服务 | [`_data/honors.json`](../_data/honors.json)、[`services.json`](../_data/services.json) |
 | 期刊分区与影响因子 | [`_data/venues.json`](../_data/venues.json) |
+| 合作者、开源工具 | [`_data/collaborators.json`](../_data/collaborators.json)、[`projects.json`](../_data/projects.json) |
 | 导航菜单 | [`_data/navigation.yml`](../_data/navigation.yml) |
 
 中文字段使用 `_zh` 后缀；主页文字分别放在 `lang-en`、`lang-zh` 区块。保存后回到浏览器，确认新内容出现在对应位置。
 
-新增开源项目时，在 `about.md` 中复制一张现有项目卡片，修改介绍、链接和 GitHub 按钮的 `repo`。随后在 `_data/metrics/github_stars.json` 添加同名 `owner/repo` 条目，初始值使用 `{"stars": null, "updated_at": null}`。
+在项目的 `repo` 中填写 `owner/repo`，部署时会自动更新 Star 数。新闻中可用 `[论文简称](#论文ID)` 跳转到对应的可见卡片。
+
+将 `images/site/share.png` 替换为自己的 1200 × 630 分享图，或在 `_config.yml` 中将 `share_image` 改为其他图片路径。
 
 ## 3. 添加一篇论文
 
@@ -71,7 +74,7 @@ npm run serve -- --livereload
 
 1. 按署名顺序填写 `[姓, 名]` 作者二元组。示例中的 `corresponding: [2]` 表示第二位作者为通讯作者；共同贡献使用 `equal_contribution`。
 2. 有 DOI 时，将示例中的 `URL` 字段换成 `"DOI": "10.…"`；否则填写论文页面的 `URL`。会议论文的 `type` 使用 `paper-conference`。
-3. 修改图片与 PDF 路径、徽章和标签。需要期刊分区时，将 `venue_key` 设为 `venues.json` 中的对应名称。
+3. 修改图片与 PDF 路径、徽章和标签。已录用待发表的论文可设 `display.accepted` 为 `true`，正式发表后移除。需要期刊分区时，将 `venue_key` 设为 `venues.json` 中的对应名称。
 4. 有 Scholar 论文 ID 时，在记录顶层添加 `scholar_id: "作者ID:论文ID"`，用于显示单篇引用量。
 
 需要无图卡片时，在 `display` 中设置 `layout: "compact"`；暂不展示的论文设置 `visible: false`。

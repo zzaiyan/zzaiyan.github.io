@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const snapshotPath = path.join(root, "_data", "metrics", "github_stars.json");
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
-const repositories = Object.keys(snapshot);
+const projects = JSON.parse(fs.readFileSync(path.join(root, "_data", "projects.json"), "utf8"));
+const repositories = [...new Set(projects.map(project => project.repo))];
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const headers = {
   Accept: "application/vnd.github+json",
@@ -18,9 +19,8 @@ if (token) headers.Authorization = `Bearer ${token}`;
 for (const repo of repositories) {
   const cached = snapshot[repo];
   if (
-    !/^[\w.-]+\/[\w.-]+$/.test(repo) ||
-    !cached ||
-    (cached.stars !== null &&
+    typeof repo !== "string" || !/^[\w.-]+\/[\w.-]+$/.test(repo) ||
+    (cached && cached.stars !== null &&
       (!Number.isSafeInteger(cached.stars) || cached.stars < 0))
   ) {
     throw new Error(`Invalid GitHub stars snapshot entry: ${repo}`);

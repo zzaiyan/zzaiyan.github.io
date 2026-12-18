@@ -3,20 +3,15 @@
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
         <ul class="visible-links">
-          <li
-            class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"
-          >
-            <a href="#about-me"><span class="lang-en">Homepage</span><span class="lang-zh">主页</span></a>
-          </li>
           {% for link in site.data.navigation.main %}
           <li class="masthead__menu-item">
-            <a href="{{ domain }}{{ link.url }}"><span class="lang-en">{{ link.title }}</span><span class="lang-zh">{{ link.title_zh | default: link.title }}</span></a>
+            <a target="_self" href="{{ link.url | relative_url }}"><span class="lang-en">{{ link.title }}</span><span class="lang-zh">{{ link.title_zh | default: link.title }}</span></a>
           </li>
           {% endfor %}
         </ul>
-        <div class="greedy-nav__dropdown">
-          <button class="greedy-nav__more hidden" aria-label="More links" aria-controls="site-nav-more-links" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
-          <ul id="site-nav-more-links" class="hidden-links hidden"></ul>
+        <div class="greedy-nav__dropdown" hidden>
+          <button class="greedy-nav__more" type="button" aria-label="More links" aria-controls="site-nav-more-links" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+          <ul id="site-nav-more-links" class="hidden-links"></ul>
         </div>
       </nav>
       <div class="masthead__toolbar">

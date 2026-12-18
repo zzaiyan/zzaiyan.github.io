@@ -18,6 +18,8 @@ html:not([data-lang]) .lang-zh {
 
 .toolbar-btn {
   cursor: pointer;
+  min-width: 2rem;
+  min-height: 2rem;
   padding: 0.25em 0.55em;
   font-size: 0.82em;
   font-weight: 600;

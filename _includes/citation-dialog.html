@@ -1,0 +1,37 @@
+<dialog class="citation-modal" aria-labelledby="citation-dialog-title">
+  <section class="citation-modal__panel">
+    <header class="citation-modal__header">
+      <div class="citation-modal__heading">
+        <h2 class="citation-modal__title" id="citation-dialog-title">
+          <span class="lang-en">Citation</span><span class="lang-zh">引用</span>
+        </h2>
+        <code class="citation-modal__key"></code>
+      </div>
+      <button class="citation-dismiss-btn" type="button" autofocus>
+        <span class="visually-hidden"><span class="lang-en">Close</span><span class="lang-zh">关闭</span></span>
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="citation-modal__body">
+      <div class="citation-format-tabs" role="tablist" aria-label="Citation format">
+        <button class="citation-format-tab" type="button" role="tab" data-format="bibtex" data-extension="bib">BibTeX</button>
+        <button class="citation-format-tab" type="button" role="tab" data-format="ieee">IEEE</button>
+        <button class="citation-format-tab" type="button" role="tab" data-format="apa">APA</button>
+        <button class="citation-format-tab" type="button" role="tab" data-format="gb-t-7714">GB/T 7714</button>
+        <button class="citation-format-tab" type="button" role="tab" data-format="ris" data-extension="ris">RIS</button>
+        <button class="citation-format-tab" type="button" role="tab" data-format="csl-json" data-extension="json">CSL-JSON</button>
+      </div>
+      <pre class="citation-code" id="citation-content" role="tabpanel" tabindex="0"><code></code></pre>
+    </div>
+    <footer class="citation-modal__footer">
+      <button class="citation-download-btn" type="button" hidden>
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span class="lang-en">Download</span><span class="lang-zh">下载</span>
+      </button>
+      <button class="citation-copy-btn" type="button" aria-live="polite">
+        <i class="fas fa-copy" aria-hidden="true"></i>
+        <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+      </button>
+    </footer>
+  </section>
+</dialog>

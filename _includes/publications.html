@@ -1,31 +1,100 @@
-<div class="pub-author-legend">
-  <span><span class="lang-en">&dagger; Equal contribution &middot; * Corresponding author</span><span class="lang-zh">&dagger; 共同贡献 &middot; * 通讯作者</span></span>
-  <a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> <span class="lang-en">Full list on Google Scholar</span><span class="lang-zh">完整列表见谷歌学术</span></a>
-</div>
-
 {% assign journal_papers = site.data.publications.journal | where_exp: "pub", "pub.display.visible != false" %}
 {% assign conference_papers = site.data.publications.conference | where_exp: "pub", "pub.display.visible != false" %}
 {% assign preprints = site.data.publications.preprint | where_exp: "pub", "pub.display.visible != false" %}
-{% if journal_papers.size > 0 %}
-## <span class="lang-en">Journal Papers</span><span class="lang-zh">期刊论文</span>
+{% assign visible_papers = journal_papers | concat: conference_papers | concat: preprints %}
+{% capture years %}{% for pub in visible_papers %}{{ pub.citation.issued.date-parts[0][0] }} {% endfor %}{% endcapture %}
+{% assign years = years | split: " " | uniq | sort | reverse %}
+<div class="publications">
+<div class="pub-author-legend">
+  <span><span class="lang-en">&dagger; Equal contribution &middot; * Corresponding author</span><span class="lang-zh">&dagger; 共同贡献 &middot; * 通讯作者</span></span>
+  <a href="{{ site.author.googlescholar | escape }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> <span class="lang-en"><span class="pub-legend-prefix">Full list on </span>Google Scholar</span><span class="lang-zh"><span class="pub-legend-prefix">完整列表见</span>谷歌学术</span></a>
+</div>
 
+<div class="pub-controls" hidden>
+  <div class="pub-role" role="group" aria-labelledby="pub-role-label">
+    <span class="visually-hidden" id="pub-role-label"><span class="lang-en">Authorship</span><span class="lang-zh">作者身份</span></span>
+    {% include publication-option.html filter="role" value="all" en="All" zh="全部" %}
+    {% include publication-option.html filter="role" value="first" en="First Author" zh="第一作者" %}
+    {% include publication-option.html filter="role" value="other" en="Co-authored" zh="合作论文" %}
+  </div>
+  <button class="pub-filter-toggle" type="button" aria-controls="pub-filters" aria-expanded="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M2 5h4m4 0h8M2 15h8m4 0h4"/>
+      <circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/>
+    </svg>
+    <span class="lang-en">Filters</span><span class="lang-zh">筛选</span>
+    <span class="pub-filter-count visually-hidden" hidden></span>
+  </button>
+  <div role="group" aria-labelledby="pub-view-label" class="pub-view">
+    <span class="visually-hidden" id="pub-view-label"><span class="lang-en">View</span><span class="lang-zh">显示方式</span></span>
+    <label>
+      <input class="visually-hidden" type="radio" name="pub-view" value="cards" checked>
+      <span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="2" y="2" width="6.3" height="6.3" rx="1.5"/><rect x="11.7" y="2" width="6.3" height="6.3" rx="1.5"/>
+          <rect x="2" y="11.7" width="6.3" height="6.3" rx="1.5"/><rect x="11.7" y="11.7" width="6.3" height="6.3" rx="1.5"/>
+        </svg>
+        <span class="lang-en">Cards</span><span class="lang-zh">卡片</span>
+      </span>
+    </label>
+    <label>
+      <input class="visually-hidden" type="radio" name="pub-view" value="list">
+      <span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 4h.8M2 10h.8M2 16h.8M6.5 4H18M6.5 10H18M6.5 16H18"/>
+        </svg>
+        <span class="lang-en">List</span><span class="lang-zh">列表</span>
+      </span>
+    </label>
+  </div>
+  <div id="pub-filters" hidden>
+    <div class="pub-type" role="group" aria-labelledby="pub-type-label">
+      <span id="pub-type-label"><span class="lang-en">Type</span><span class="lang-zh">类型</span></span>
+      {% include publication-option.html filter="type" value="all" en="All" zh="全部" %}
+      {% if journal_papers.size > 0 %}{% include publication-option.html filter="type" value="journal" en="Journal" zh="期刊" %}{% endif %}
+      {% if conference_papers.size > 0 %}{% include publication-option.html filter="type" value="conference" en="Conference" zh="会议" %}{% endif %}
+      {% if preprints.size > 0 %}{% include publication-option.html filter="type" value="preprints" en="Preprint" zh="预印本" %}{% endif %}
+    </div>
+    <div class="pub-year" role="group" aria-labelledby="pub-year-label">
+      <span id="pub-year-label"><span class="lang-en">Year</span><span class="lang-zh">年份</span></span>
+      {% include publication-option.html filter="year" value="all" en="All" zh="全部" %}
+      {% for year in years %}{% include publication-option.html filter="year" value=year %}{% endfor %}
+    </div>
+  </div>
+  <div class="pub-filter-summary" hidden>
+    <span class="visually-hidden" role="status">
+      <span class="lang-en">Showing </span><span class="lang-zh">显示 </span><span class="pub-matched"></span><span class="lang-en"> of {{ visible_papers.size }} papers</span><span class="lang-zh"> / {{ visible_papers.size }} 篇论文</span>
+    </span>
+    <button type="button" data-clear="type" hidden><span class="visually-hidden"><span class="lang-en">Remove type filter </span><span class="lang-zh">移除类型筛选 </span></span><span class="pub-chip-value"></span><span aria-hidden="true">×</span></button>
+    <button type="button" data-clear="year" hidden><span class="visually-hidden"><span class="lang-en">Remove year filter </span><span class="lang-zh">移除年份筛选 </span></span><span class="pub-chip-value"></span><span aria-hidden="true">×</span></button>
+    <button type="button" data-clear="all"><span class="lang-en">Clear all</span><span class="lang-zh">清除全部</span></button>
+  </div>
+</div>
+
+{% if journal_papers.size > 0 %}
+<section class="pub-group" id="journal">
+<h3><span class="lang-en">Journals</span><span class="lang-zh">期刊论文</span></h3>
 {% for pub in journal_papers %}
 {% include publication-card.html pub=pub show_venue_info=true %}
 {% endfor %}
+</section>
 {% endif %}
 
 {% if conference_papers.size > 0 %}
-## <span class="lang-en">Conference Papers</span><span class="lang-zh">会议论文</span>
-
+<section class="pub-group" id="conference">
+<h3><span class="lang-en">Conferences</span><span class="lang-zh">会议论文</span></h3>
 {% for pub in conference_papers %}
 {% include publication-card.html pub=pub show_venue_info=true %}
 {% endfor %}
+</section>
 {% endif %}
 
 {% if preprints.size > 0 %}
-## <span class="lang-en">Preprints</span><span class="lang-zh">预印本</span>
-
+<section class="pub-group" id="preprints">
+<h3><span class="lang-en">Preprints</span><span class="lang-zh">预印本</span></h3>
 {% for pub in preprints %}
 {% include publication-card.html pub=pub show_venue_info=false %}
 {% endfor %}
+</section>
 {% endif %}
+</div>

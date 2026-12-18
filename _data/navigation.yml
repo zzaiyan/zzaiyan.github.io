@@ -1,6 +1,5 @@
-# main links links
 main:
-  - title: "About Me"
+  - title: "About"
     title_zh: "关于我"
     url: "/#about-me"
 

@@ -1,15 +1,16 @@
-/* Homepage anchors, news, honors, and miscellaneous sections */
-$scroll-offset: 4.5em;
-
-h1,
-.anchor {
-  scroll-margin-top: $scroll-offset;
+h2[id], h3[id], .anchor, .pub-group, .paper-box[id] {
+  scroll-margin-top: 4.75rem;
 }
+
+.main--single h2 { font-size: $type-size-3; }
+.main--single h3 { font-size: $type-size-4; }
 
 .news-scroll {
   max-height: 240px;
   overflow-y: auto;
   padding-right: 4px;
+  scrollbar-color: var(--color-scrollbar) transparent;
+  scrollbar-width: thin;
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -62,7 +63,7 @@ details.misc-collapse > p {
 
 .misc-project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr));
   gap: 0.75em;
 }
 
@@ -101,7 +102,7 @@ details.misc-collapse > p {
   }
 
   .pub-btn {
-    min-height: 1.75em;
+    min-height: 2.1em;
     padding: 0.15em 0.62em;
     font-size: 0.78em;
   }
@@ -130,172 +131,152 @@ details.misc-collapse > p {
   line-height: 2;
 }
 
-li .pub-links {
-  display: inline-flex;
-  margin-top: 0;
-  vertical-align: middle;
+// Each connector runs from the first line of an entry to the next entry.
+.timeline {
+  --date-width: 4.5rem;
+  --date-gap: 1.3rem;
+  --axis: calc(var(--date-width) + var(--date-gap));
+  --node-top: 0.8rem;
+
+  &, ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li { margin: 0; }
+
+  > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--date-width) minmax(0, 1fr);
+    column-gap: calc(2 * var(--date-gap));
+    align-items: baseline;
+    line-height: 1.6rem;
+    padding-bottom: 1.05rem;
+
+    &:not(:last-child)::before, &::after {
+      content: "";
+      position: absolute;
+      left: var(--axis);
+      top: var(--node-top);
+      pointer-events: none;
+    }
+
+    &:not(:last-child)::before {
+      bottom: calc(-1 * var(--node-top));
+      width: 1px;
+      background: var(--color-border);
+    }
+
+    &::after {
+      width: 7px;
+      height: 7px;
+      margin: -3px 0 0 -3px;
+      border: 1.5px solid theme-alpha("color-card-border", 0.72);
+      border-radius: 50%;
+      background: var(--color-canvas);
+    }
+
+    &:first-child::after {
+      border-color: var(--palette-blue-text);
+      background: var(--palette-blue-text);
+      box-shadow: 0 0 0 4px theme-alpha("palette-blue-glow", 0.12);
+    }
+  }
+
+  time {
+    text-align: right;
+    font-size: 0.92em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-secondary);
+    white-space: nowrap;
+
+  }
+
+  > li:first-child time {
+    color: var(--color-link);
+    font-weight: 600;
+  }
 }
 
 .news-timeline {
-  margin: 0.4em 0 0;
-  padding: 0 0 0 1.2em;
-  list-style: none;
-}
-
-.news-timeline__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.4em 1fr;
-  gap: 0.65em;
-  margin: 0;
-  padding: 0.3em 0 0.65em 1em;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0.15em;
-    top: 0.85em;
-    width: 0.4em;
-    height: 0.4em;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--palette-violet-glow), var(--palette-cyan-glow) 55%, var(--palette-teal-glow));
-    box-shadow: 0 0 0 3px var(--palette-blue-soft);
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0.325em;
-    top: 1.45em;
-    bottom: 0;
-    width: 1px;
-    background: theme-alpha("color-link", 0.14);
-  }
-
-  &:last-child::after {
-    display: none;
-  }
-}
-
-@include breakpoint(max-width $small) {
-  .news-timeline__item {
-    grid-template-columns: 1fr;
-    gap: 0.1em;
-    padding-left: 0.95em;
-  }
-}
-
-.news-timeline__date {
-  color: var(--color-timeline-date);
-  font-style: italic;
-  white-space: nowrap;
-}
-
-.news-timeline__content {
-  min-width: 0;
-}
-
-.news-timeline__emoji {
-  display: inline-block;
-  width: 1.35em;
-  margin-right: 0.25em;
-  text-align: center;
+  padding-top: 8px;
+  > li { padding-bottom: 16px; }
+  > li:last-child { padding-bottom: 8px; }
+  > li > div { overflow-wrap: anywhere; }
 }
 
 .honors-timeline {
-  --honors-year-width: 3.2em;
-  --honors-gap: 2em;
-  --honors-axis: calc(var(--honors-year-width) + var(--honors-gap) * 0.5);
+  padding-top: 0.35rem;
+  time { font-size: 1em; font-weight: 600; }
+  > li:last-child { padding-bottom: 0; }
 
-  margin: 0.6em 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.honors-timeline__year-group {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--honors-year-width) minmax(0, 1fr);
-  column-gap: var(--honors-gap);
-  margin: 0;
-  padding: 0 0 1.05em;
-  line-height: 1.65;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: calc(var(--honors-axis) - 0.2em);
-    top: 0.625em;
-    width: 0.4em;
-    height: 0.4em;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--palette-violet-glow), var(--palette-cyan-glow) 55%, var(--palette-teal-glow));
-    box-shadow: 0 0 0 3px var(--palette-blue-soft);
-    z-index: 1;
+  ul > li {
+    display: flex;
+    gap: 0.75em;
+    align-items: baseline;
+    justify-content: space-between;
   }
 
-  &::after {
-    content: "";
-    position: absolute;
-    left: calc(var(--honors-axis) - 0.5px);
-    top: 0.825em;
-    bottom: -0.825em;
-    width: 1px;
-    background: theme-alpha("color-link", 0.14);
-  }
+  ul > li + li { margin-top: 0.42em; }
 
-  &:last-child {
-    padding-bottom: 0;
+  ul > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    font-size: 0.9em;
+    font-weight: 500;
+    white-space: nowrap;
 
-    &::after {
-      display: none;
+    svg {
+      width: 0.8em;
+      height: 0.8em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
   }
 }
 
-.honors-timeline__year {
-  color: var(--color-timeline-date);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+.award-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 1.5rem;
+  overflow: clip;
+  overflow-wrap: anywhere;
+  color: var(--color-heading);
 }
 
-.honors-timeline__awards {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+.award-details {
+  position: relative;
+  color: var(--color-text);
+  font-size: 0.92em;
+  strong { font-weight: 400; }
 
-.honors-timeline__award {
-  margin: 0;
-  overflow-wrap: break-word;
-
-  & + & {
-    margin-top: 0.35em;
+  // The separator sits in the column gap and is clipped when the text wraps.
+  &::before {
+    content: "|";
+    position: absolute;
+    left: -0.75rem;
+    transform: translateX(-50%);
+    color: theme-alpha("color-secondary", 0.4);
   }
 }
 
-.honors-timeline__institution {
+.award-institution {
   color: var(--color-secondary);
-  font-size: 0.9em;
-  font-weight: 400;
   white-space: nowrap;
 }
 
-.honors-timeline__translation {
-  color: inherit;
-  font-size: 0.9em;
-  font-weight: 400;
-
-  strong {
-    font-weight: inherit;
-  }
-}
-
 @include breakpoint(max-width $small) {
-  .honors-timeline {
-    --honors-year-width: 2.6em;
-    --honors-gap: 1.5em;
+  .timeline {
+    --date-width: 4.1rem;
+    --date-gap: 0.9rem;
   }
+  .honors-timeline ul > li > a { min-height: 1.8rem; }
 }

@@ -1,0 +1,7 @@
+<label>
+  <input class="visually-hidden" type="radio" name="pub-{{ include.filter }}" value="{{ include.value }}"{% if include.value == "all" %} checked{% endif %}>
+  <span>
+    <span class="pub-option-label">{% if include.en %}<span class="lang-en">{{ include.en }}</span><span class="lang-zh">{{ include.zh }}</span>{% else %}{{ include.value }}{% endif %}</span>
+    <span class="pub-count{% unless include.filter == 'role' %} visually-hidden{% endunless %}"></span>
+  </span>
+</label>

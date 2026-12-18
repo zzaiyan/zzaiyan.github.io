@@ -10,6 +10,11 @@ __pycache__/
 *.py[cod]
 .venv-scholar/
 
+# Local résumé files and generation templates
+/assets/*[Cc][Vv].pdf
+/assets/简历*.pptx
+/scripts/profile/
+
 # AI config files
 .claude/
 .codex/

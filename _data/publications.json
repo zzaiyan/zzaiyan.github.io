@@ -107,7 +107,7 @@
       "id": "wan2026adversemoe",
       "citation": {
         "type": "article-journal",
-        "title": "AdverseMoE: A Degradation-Semantic Information Fusion Framework for Weather-Invariant Aerial Object Detection",
+        "title": "AdverseMoE: A degradation-semantic information fusion framework for weather-invariant aerial object detection",
         "author": [
           ["Wan", "Yu"],
           ["Li", "Jie"],
@@ -119,16 +119,20 @@
           ["Zhang", "Liangpei"]
         ],
         "container-title": "Information Fusion",
+        "volume": "141",
+        "page": "105068",
         "publisher": "Elsevier BV",
-        "URL": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7284341",
-        "issued": {"date-parts": [[2026]]}
+        "DOI": "10.1016/j.inffus.2026.105068",
+        "issued": {"date-parts": [[2027, 5]]}
       },
       "display": {
         "venue_key": "Information Fusion",
         "badge": "Information Fusion",
         "image": "images/publications/adversemoe.webp",
         "tags": ["Adverse-Weather Aerial Object Detection", "Mixture of Experts"],
+        "author_roles": {"corresponding": [2]},
         "links": [
+          {"name": "PDF", "url": "assets/pubs/AdverseMoE.pdf"},
           {"name": "SSRN", "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7284341"},
           {"name": "Code", "url": "https://github.com/KIKYOUWY/AdverseMoE"}
         ]

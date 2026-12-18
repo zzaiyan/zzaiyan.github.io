@@ -10,37 +10,84 @@
 {% assign paper_citations = 0 %}
 {% if pub.scholar_id %}{% assign paper_citations = site.data.metrics.google_scholar.publications[pub.scholar_id].num_citations | default: 0 %}{% endif %}
 
-<article class="paper-box{% if compact %} paper-box--compact{% else %} paper-box--featured{% endif %}">
+<article id="{{ pub.id }}" data-year="{{ reference.issued.date-parts[0][0] }}" class="paper-box{% if compact %} paper-box--compact{% else %} paper-box--featured{% endif %}">
 {% unless compact %}
   <div class="paper-box-image">
-    <div class="publication-figure" style="--figure-image: url('{{ display.image | relative_url }}');">
-      {% if display.badge %}<span class="badge">{{ display.badge }}</span>{% endif %}
-      <img src="{{ display.image | relative_url }}" alt="{{ reference.title }}">
-    </div>
+    <a class="publication-figure" href="{{ display.image | relative_url }}" aria-haspopup="dialog">
+      <span class="visually-hidden"><span class="lang-en">Enlarge figure for </span><span class="lang-zh">放大插图：</span>{{ reference.title | escape }}</span>
+      {% if display.badge %}<span class="badge" aria-hidden="true">{{ display.badge }}</span>{% endif %}
+      <img src="{{ display.image | relative_url }}" loading="lazy" decoding="async" alt="">
+    </a>
   </div>
 {% endunless %}
   <div class="paper-box-text">
     <div class="pub-heading">
-      {% if pub_url %}<a class="pub-title" href="{{ pub_url }}">{{ reference.title }}</a>{% else %}<span class="pub-title">{{ reference.title }}</span>{% endif %}
+      {% if pub_url %}<a class="pub-title" href="{{ pub_url | escape }}" lang="en">{{ reference.title | escape }}</a>{% else %}<span class="pub-title">{{ reference.title | escape }}</span>{% endif %}
       {% if compact and display.badge %}<span class="badge badge--inline">{{ display.badge }}</span>{% endif %}
     </div>
     {% if reference.author %}
-    <div class="pub-authors">
+    <div class="pub-authors" lang="en">
       {%- for author in reference.author -%}
         {%- assign author_index = forloop.index -%}
         {%- assign family_name = author[0] | strip -%}
         {%- assign given_name = author[1] | strip -%}
-        <span{% if given_name == site.author.citation_name.given and family_name == site.author.citation_name.family %} class="pub-author--self"{% endif %}>{{ given_name }} {{ family_name }}</span>{% if equal_authors contains author_index %}<sup class="pub-author-marker" title="Equal contribution">&dagger;</sup>{% endif %}{% if corresponding_authors contains author_index %}<sup class="pub-author-marker" title="Corresponding author">*</sup>{% endif %}{% unless forloop.last %}, {% endunless %}
+        {%- if given_name == site.author.citation_name.given and family_name == site.author.citation_name.family -%}
+          <span class="pub-author--self"{% if forloop.first or equal_authors contains 1 and equal_authors contains author_index %} data-first-author{% endif %}>{{ given_name }} {{ family_name }}</span>
+        {%- else -%}
+          <span>{{ given_name }} {{ family_name }}</span>
+        {%- endif -%}
+        {%- if equal_authors contains author_index -%}
+          <sup class="pub-author-marker" title="Equal contribution">&dagger;</sup>
+        {%- endif -%}
+        {%- if corresponding_authors contains author_index -%}
+          <sup class="pub-author-marker" title="Corresponding author">*</sup>
+        {%- endif -%}
+        {% unless forloop.last %}, {% endunless %}
       {%- endfor -%}
     </div>
     {% endif %}
-    <div class="pub-venue"><em class="pub-venue-name">{{ display.venue | default: reference.container-title }}</em><span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span></div>
+    <div class="pub-venue">
+      <em class="pub-venue-name" lang="en">{{ display.venue | default: reference.container-title }}</em><span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span>
+      {%- if display.accepted -%}
+        <span class="pub-status"> · <span class="lang-en">Accepted</span><span class="lang-zh">已录用</span></span>
+      {%- endif %}
+    </div>
     <div class="pub-footer">
       <div class="pub-details">
-        {% if include.show_venue_info %}{% assign venue_info = site.data.venues[display.venue_key] %}{% if venue_info %}<span class="pub-metric-chip">{% if venue_info.rank %}{{ venue_info.rank }} &middot; {% endif %}IF {{ venue_info.IF }}</span>{% endif %}{% endif %}{% for tag in display.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+        {% if include.show_venue_info %}
+          {% assign venue_info = site.data.venues[display.venue_key] %}
+          {% if venue_info %}<span class="pub-metric-chip">
+            {% if venue_info.rank %}<span class="lang-en">{{ venue_info.rank }} &middot;&nbsp;</span><span class="lang-zh">{{ venue_info.rank_zh | default: venue_info.rank }} &middot;&nbsp;</span>{% endif %}IF {{ venue_info.IF }}
+          </span>{% endif %}
+        {% endif %}
+        {% for tag in display.tags %}<span class="pub-tag">{{ tag | escape }}</span>{% endfor %}
       </div>
       <div class="pub-links">
-        {% for link in display.links %}<a class="pub-btn" href="{{ link.url }}">{% if link.url contains 'github.com' %}<i class="fab fa-github"></i>{% elsif link.name == 'PDF' %}<i class="fas fa-file-pdf"></i>{% elsif link.name == 'arXiv' %}<i class="ai ai-arxiv"></i>{% else %}<i class="fas fa-link"></i>{% endif %} {{ link.name }}</a>{% endfor %}<a class="pub-btn" href="#citation-{{ pub.id }}"><i class="fas fa-quote-right"></i> Cite</a>{% if paper_citations > 0 %}<span class="show_paper_citations"><i class="ai ai-google-scholar" aria-hidden="true"></i>Citations: <strong>{{ paper_citations }}</strong></span>{% endif %}
+        {% for link in display.links %}
+          <a class="pub-btn" href="{{ link.url | escape }}">
+            {% if link.url contains 'github.com' %}
+              <i class="fab fa-github"></i>
+            {% elsif link.name == 'PDF' %}
+              <i class="fas fa-file-pdf"></i>
+            {% elsif link.name == 'arXiv' %}
+              <i class="ai ai-arxiv"></i>
+            {% else %}
+              <i class="fas fa-link"></i>
+            {% endif %}
+            {{ link.name | escape }}
+          </a>
+        {% endfor %}
+        <button type="button" class="pub-btn" data-cite="{{ pub.id }}" aria-haspopup="dialog">
+          <i class="fas fa-quote-right" aria-hidden="true"></i>
+          <span class="lang-en">Cite</span><span class="lang-zh">引用</span>
+        </button>
+        {% if paper_citations > 0 %}
+          <span class="show_paper_citations">
+            <i class="ai ai-google-scholar" aria-hidden="true"></i>
+            <span class="lang-en">Citations:</span><span class="lang-zh">引用次数</span>
+            <strong>{{ paper_citations }}</strong>
+          </span>
+        {% endif %}
       </div>
     </div>
   </div>

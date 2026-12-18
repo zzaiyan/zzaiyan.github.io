@@ -1,0 +1,34 @@
+<details class="misc-collapse">
+  <summary><span class="collapse-icon" aria-hidden="true">▶</span> <span class="lang-en">Collaborators &amp; Open Source Tools</span><span class="lang-zh">合作者与开源工具</span></summary>
+  <h3><span class="lang-en">🤝 Collaborators</span><span class="lang-zh">🤝 合作者</span></h3>
+  <p class="misc-collaborators">
+    {% for person in site.data.collaborators -%}
+      <a href="{{ person.url | escape }}"><span class="lang-en">{{ person.name | escape }}</span><span class="lang-zh">{{ person.name_zh | default: person.name | escape }}</span></a>{% unless forloop.last %}<span class="lang-en">, </span><span class="lang-zh">、</span>{% endunless %}
+    {%- endfor %}
+  </p>
+  <h3><span class="lang-en">🧰 Open Source Tools</span><span class="lang-zh">🧰 开源工具</span></h3>
+  <p class="lang-en">Tools I build and maintain for research and everyday work.</p>
+  <p class="lang-zh">我为科研与日常工作开发和维护的工具。</p>
+  <div class="misc-project-grid">
+    {% for project in site.data.projects %}
+    <article class="misc-project">
+      <div class="misc-project__heading">
+        <strong><a href="https://github.com/{{ project.repo | escape }}">{{ project.title | escape }}</a></strong>
+        <span class="lang-en">{{ project.subtitle | escape }}</span><span class="lang-zh">{{ project.subtitle_zh | escape }}</span>
+      </div>
+      <p class="lang-en">{{ project.description | escape }}</p>
+      <p class="lang-zh">{{ project.description_zh | escape }}</p>
+      <div class="pub-links">
+        {% include github-repo-button.html repo=project.repo %}
+        {% if project.docs %}
+          <span class="lang-en"><a class="pub-btn" href="{{ project.docs | escape }}"><i class="fas fa-book"></i> Docs</a></span>
+          <span class="lang-zh"><a class="pub-btn" href="{{ project.docs_zh | default: project.docs | escape }}"><i class="fas fa-book"></i> 文档</a></span>
+        {% endif %}
+        {% if project.demo %}
+          <a class="pub-btn" href="{{ project.demo | escape }}"><i class="fas fa-desktop"></i> <span class="lang-en">Demo</span><span class="lang-zh">演示</span></a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</details>

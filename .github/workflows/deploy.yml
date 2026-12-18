@@ -70,6 +70,9 @@ jobs:
             --baseurl "${{ steps.pages.outputs.base_path }}" \
             --trace
 
+      - name: Version compiled styles and scripts
+        run: node scripts/version-assets.mjs
+
       - name: Record deployment version
         run: |
           printf '{"commit":"%s","built_at":"%s"}\n' \

@@ -6,13 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <script>
-  // 保持主题原有 no-js -> js 切换
-  document.documentElement.className =
-    document.documentElement.className.replace(/\bno-js\b/g, "") + " js";
+  (() => {
+    const root = document.documentElement;
+    root.classList.replace("no-js", "js");
+    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try {
+      const saved = localStorage.getItem("homepage.theme");
+      if (saved === "dark" || saved === "light") theme = saved;
+      if (localStorage.getItem("homepage.lang") === "zh") {
+        root.lang = "zh-CN";
+        root.dataset.lang = "zh";
+      }
+    } catch {}
+    root.dataset.theme = theme;
+  })();
 </script>
 
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-<meta http-equiv="cleartype" content="on" />
-
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}{{ preview_version }}" />
 <base target="_blank" />

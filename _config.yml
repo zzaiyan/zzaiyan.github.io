@@ -11,8 +11,9 @@ url: "https://zzaiyan.com"
 baseurl: ""
 description: "Building AI for open-world Earth observation."
 description_zh: "构建面向开放世界地球观测的人工智能。"
-seo_title: "Zaiyan Zhang (张再筵) | Intelligent Earth Observation"
-seo_description: "Academic homepage of Zaiyan Zhang (张再筵), focusing on remote sensing image processing, open-world interpretation, multimodal foundation models, and AI agents for scientific discovery."
+share_image: "images/site/share.png"
+seo_title: "Zaiyan Zhang (张再筵) | AI for Earth Observation"
+seo_description: "Zaiyan Zhang (张再筵) studies AI for Earth observation at Wuhan University and Shanghai AI Laboratory, focusing on remote sensing image processing, open-world understanding, and spatiotemporal modeling."
 repository: "zzaiyan/zzaiyan.github.io"
 google_scholar:
   id: "ZpxXejIAAAAJ"
@@ -81,6 +82,7 @@ include:
 exclude:
   - docs
   - scripts
+  - "assets/简历*.pptx"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -95,9 +97,9 @@ exclude:
   - LICENSE
   - README
   - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
+  - .venv-scholar
+  - run_server.sh
+  - package-lock.json
   - config
   - gulpfile.js
   - log
