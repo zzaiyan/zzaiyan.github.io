@@ -19,8 +19,8 @@
   </div>
   <button class="pub-filter-toggle" type="button" aria-controls="pub-filters" aria-expanded="false">
     <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M2 5h4m4 0h8M2 15h8m4 0h4"/>
-      <circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/>
+      <path d="M2 5h16M2 15h16"/>
+      <circle cx="6" cy="5" r="2.2"/><circle cx="14" cy="15" r="2.2"/>
     </svg>
     <span class="lang-en">Filters</span><span class="lang-zh">筛选</span>
     <span class="pub-filter-count visually-hidden" hidden></span>
@@ -47,18 +47,20 @@
       </span>
     </label>
   </div>
-  <div id="pub-filters" hidden>
-    <div class="pub-type" role="group" aria-labelledby="pub-type-label">
-      <span id="pub-type-label"><span class="lang-en">Type</span><span class="lang-zh">类型</span></span>
-      {% include publication-option.html filter="type" value="all" en="All" zh="全部" %}
-      {% if journal_papers.size > 0 %}{% include publication-option.html filter="type" value="journal" en="Journal" zh="期刊" %}{% endif %}
-      {% if conference_papers.size > 0 %}{% include publication-option.html filter="type" value="conference" en="Conference" zh="会议" %}{% endif %}
-      {% if preprints.size > 0 %}{% include publication-option.html filter="type" value="preprints" en="Preprint" zh="预印本" %}{% endif %}
-    </div>
-    <div class="pub-year" role="group" aria-labelledby="pub-year-label">
-      <span id="pub-year-label"><span class="lang-en">Year</span><span class="lang-zh">年份</span></span>
-      {% include publication-option.html filter="year" value="all" en="All" zh="全部" %}
-      {% for year in years %}{% include publication-option.html filter="year" value=year %}{% endfor %}
+  <div id="pub-filters" inert>
+    <div class="pub-filter-options">
+      <div class="pub-type" role="group" aria-labelledby="pub-type-label">
+        <span id="pub-type-label"><span class="lang-en">Type</span><span class="lang-zh">类型</span></span>
+        {% include publication-option.html filter="type" value="all" en="All" zh="全部" %}
+        {% if journal_papers.size > 0 %}{% include publication-option.html filter="type" value="journal" en="Journal" zh="期刊" %}{% endif %}
+        {% if conference_papers.size > 0 %}{% include publication-option.html filter="type" value="conference" en="Conference" zh="会议" %}{% endif %}
+        {% if preprints.size > 0 %}{% include publication-option.html filter="type" value="preprints" en="Preprint" zh="预印本" %}{% endif %}
+      </div>
+      <div class="pub-year" role="group" aria-labelledby="pub-year-label">
+        <span id="pub-year-label"><span class="lang-en">Year</span><span class="lang-zh">年份</span></span>
+        {% include publication-option.html filter="year" value="all" en="All" zh="全部" %}
+        {% for year in years %}{% include publication-option.html filter="year" value=year %}{% endfor %}
+      </div>
     </div>
   </div>
   <div class="pub-filter-summary" hidden>

@@ -23,17 +23,30 @@
   // A pointer or keyboard hint can temporarily differ from the current section.
   let hint;
   let hintTimer;
+
+  function positionHint(slide) {
+    const inline = visible.contains(hint);
+    visible.classList.toggle("is-sliding", inline && slide);
+    visible.classList.toggle("has-hint", inline);
+    if (!inline) return;
+    visible.style.setProperty("--hint-x", hint.offsetLeft + "px");
+    visible.style.setProperty("--hint-width", hint.offsetWidth + "px");
+  }
+
   function showHint(link) {
     if (!link) return;
     if (hint !== link) {
+      const slide = visible.contains(hint);
       hint?.classList.remove("is-nav-hint");
       hint = link;
       hint.classList.add("is-nav-hint");
+      positionHint(slide);
     }
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => {
       hint.classList.remove("is-nav-hint");
       hint = null;
+      visible.classList.remove("has-hint", "is-sliding");
     }, 1800);
   }
 
@@ -60,8 +73,12 @@
   }
 
   const menuOpen = () => more.getAttribute("aria-expanded") === "true";
+  function setMenu(open) {
+    hidden.inert = !open;
+    more.setAttribute("aria-expanded", String(open));
+  }
   function closeMenu() {
-    if (menuOpen()) more.setAttribute("aria-expanded", "false");
+    if (menuOpen()) setMenu(false);
   }
 
   // Measure all links together before moving any into the dropdown.
@@ -90,11 +107,12 @@
     if (hidden.contains(focused)) more.focus({ preventScroll: true });
     else if (visible.contains(focused)) focused.focus({ preventScroll: true });
     if (current) updateMenuLabel();
+    if (hint) positionHint(false);
     measureSections();
   }
 
   more.addEventListener("click", () => {
-    more.setAttribute("aria-expanded", String(!menuOpen()));
+    setMenu(!menuOpen());
     showHint(current?.link);
   });
   document.addEventListener("click", event => {

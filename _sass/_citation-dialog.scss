@@ -35,7 +35,10 @@
   position: relative;
   z-index: 1;
   width: min(680px, 100%);
-  max-height: min(82vh, 720px);
+  display: grid;
+  grid-template-rows: auto minmax(7rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: min(32rem, 82dvh);
   overflow: auto;
   background:
     linear-gradient(145deg, theme-alpha("color-dialog-top", var(--dialog-top-opacity)), theme-alpha("color-dialog-bottom", 0.18)),
@@ -46,7 +49,7 @@
     var(--citation-edge-highlight);
   backdrop-filter: blur(16px) saturate(2) contrast(0.96);
   -webkit-backdrop-filter: blur(16px) saturate(2) contrast(0.96);
-  animation: citationPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: citationPanelIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .citation-modal__panel::after {
@@ -124,43 +127,64 @@
   position: relative;
   z-index: 1;
   min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.85rem;
   padding: 1rem 1.25rem;
 }
 
 .citation-format-tabs {
-  display: flex;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
-  flex-wrap: wrap;
-  padding-bottom: 2px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 3px;
+  gap: 2px;
+  border-radius: 12px;
+  background: theme-alpha("color-tag-surface", var(--tag-tint));
+
+  &::before {
+    content: "";
+    position: absolute;
+    grid-area: 1 / 1 / 2 / 2;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9px;
+    background: theme-alpha("color-white", var(--dialog-selection-opacity));
+    box-shadow: inset 0 0 0 1px theme-alpha("color-white", var(--dialog-rim-opacity)),
+                0 1px 3px theme-alpha("color-shadow", 0.08);
+    transform: translateX(calc((100% + 2px) * var(--tab-index)));
+    transition: transform var(--switch-motion);
+  }
 }
 
 .citation-format-tab {
-  flex: 0 0 auto;
-  padding: 0.34em 0.72em;
+  min-height: 2rem;
+  padding: 0.3em 0;
   color: var(--color-dialog-muted);
-  background: theme-alpha("color-link", 0.05);
-  border: 1px solid transparent;
-  border-radius: 5px;
-  font-size: 0.78em;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  transition: color var(--hover-motion), background-color var(--hover-motion);
 }
 
-.citation-format-tab:hover {
-  color: var(--color-dialog-action);
-  background: theme-alpha("color-link", 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .citation-format-tab:not([aria-selected="true"]):hover {
+    color: var(--color-dialog-action);
+    background: theme-alpha("color-link", var(--control-tint));
+  }
 }
 
 .citation-format-tab[aria-selected="true"] {
-  color: var(--color-dialog-action-text);
-  background: var(--color-dialog-action);
-  border-color: var(--color-dialog-action);
+  color: var(--color-nav-current);
 }
 
 .citation-code {
-  max-height: min(50vh, 430px);
+  min-height: 0;
   margin: 0;
   overflow: auto;
   padding: 1rem;
@@ -181,6 +205,7 @@
 .citation-code code {
   background: transparent;
   color: inherit;
+  font: inherit;
 }
 
 .citation-code[data-format="ieee"],
@@ -221,7 +246,7 @@
   padding: 0 1.25rem 1.1rem;
 }
 
-.citation-modal__footer button:not([hidden]) {
+.citation-modal__footer button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -232,7 +257,6 @@
   font-size: 0.84em;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .citation-copy-btn {
@@ -242,15 +266,16 @@
   border: 1px solid var(--color-dialog-action);
 }
 
-.citation-copy-btn:hover {
-  background: var(--color-dialog-action-hover);
-  border-color: var(--color-dialog-action-hover);
-  transform: translateY(-1px);
-}
-
 .citation-copy-btn.is-copied {
   background: var(--color-selection);
   border-color: var(--color-selection);
+}
+
+.citation-copy-btn.is-copied i { animation: copyCheck 180ms ease-out; }
+@keyframes copyCheck {
+  from { opacity: 0; transform: scale(0.75); }
+  70% { transform: scale(1.1); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .citation-copy-btn.is-error {
@@ -263,13 +288,18 @@
   color: var(--color-dialog-action);
   background: theme-alpha("color-link", var(--control-tint));
   border: 1px solid theme-alpha("color-link", 0.16);
+  &:disabled { visibility: hidden; opacity: 0; pointer-events: none; }
 }
 
-.citation-download-btn:hover {
-  color: var(--color-dialog-action-text);
-  background: var(--color-dialog-action);
-  border-color: var(--color-dialog-action);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .citation-copy-btn:not(.is-copied):not(.is-error):hover {
+    background: var(--color-dialog-action-hover);
+    border-color: var(--color-dialog-action-hover);
+  }
+  .citation-download-btn:enabled:hover {
+    background: theme-alpha("color-dialog-action", var(--control-hover-tint));
+    border-color: theme-alpha("color-dialog-action", 0.25);
+  }
 }
 
 .citation-modal.is-closing::before {
@@ -294,7 +324,14 @@ html[data-theme="dark"] {
 
   .citation-modal__panel {
     width: 100%;
-    max-height: calc(100dvh - 20px);
+    height: min(36rem, 90dvh);
+  }
+
+  .citation-format-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    &::before {
+      transform: translate(calc((100% + 2px) * var(--tab-col)), calc((100% + 2px) * var(--tab-row)));
+    }
   }
 
   .citation-modal__header {
@@ -306,24 +343,22 @@ html[data-theme="dark"] {
   }
 
   .citation-code {
-    max-height: 52dvh;
     padding: 0.85rem;
     font-size: 0.75rem;
   }
 
   .citation-modal__footer {
     padding: 0 1rem 1rem;
-    flex-wrap: wrap;
-
-    button { width: 100%; }
+    button { flex: 1; min-width: 0; min-height: 2.5rem; }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .citation-modal::before,
-  .citation-modal__panel {
+  .citation-modal__panel, .citation-copy-btn.is-copied i {
     animation: none !important;
   }
+  .citation-format-tabs::before { transition: none; }
 }
 
 @keyframes citationBackdropIn {

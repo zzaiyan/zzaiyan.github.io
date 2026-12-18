@@ -11,11 +11,13 @@
         </ul>
         <div class="greedy-nav__dropdown" hidden>
           <button class="greedy-nav__more" type="button" aria-label="More links" aria-controls="site-nav-more-links" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
-          <ul id="site-nav-more-links" class="hidden-links"></ul>
+          <ul id="site-nav-more-links" class="hidden-links" inert></ul>
         </div>
       </nav>
       <div class="masthead__toolbar">
-        <button id="theme-toggle" class="toolbar-btn" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <button id="theme-toggle" class="toolbar-btn" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
         <button id="lang-toggle" class="toolbar-btn" aria-label="Switch language">中文</button>
       </div>
     </div>

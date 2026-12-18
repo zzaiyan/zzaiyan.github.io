@@ -11,7 +11,6 @@
     lang.setAttribute("aria-label", chinese ? "Switch to English" : "切换到中文");
     theme.setAttribute("aria-label", chinese ? "深色模式" : "Dark mode");
     theme.setAttribute("aria-pressed", String(dark));
-    theme.querySelector("i").className = dark ? "fas fa-sun" : "fas fa-moon";
     document.querySelector('meta[name="theme-color"]').content = dark ? "#181818" : "#ffffff";
   }
 

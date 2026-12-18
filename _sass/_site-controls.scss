@@ -27,12 +27,55 @@ html:not([data-lang]) .lang-zh {
   background: theme-alpha("color-link", var(--control-tint));
   border: none;
   border-radius: 6px;
-  transition: background 0.2s, color 0.2s;
   white-space: nowrap;
   line-height: 1.4;
+}
 
-  &:hover {
-    background: var(--color-link);
-    color: var(--color-action-text);
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  i {
+    grid-area: 1 / 1;
+    transition: transform var(--switch-motion), opacity 180ms;
+  }
+  html:not([data-theme="dark"]) & .fa-sun { opacity: 0; transform: rotate(-30deg); }
+  html[data-theme="dark"] & .fa-moon { opacity: 0; transform: rotate(30deg); }
+}
+
+// Keep the foreground readable throughout the transition.
+@media (hover: hover) and (pointer: fine) {
+  .toolbar-btn:hover, .pub-btn:hover {
+    background-color: theme-alpha("color-link", var(--control-hover-tint));
+    color: var(--color-link-hover);
+  }
+
+  .toolbar-btn:hover, .pub-btn:hover, .google-scholar-badge:hover,
+  .citation-modal__footer button:hover {
+    box-shadow: 0 2px 5px theme-alpha("color-shadow", 0.09);
+  }
+}
+
+.toolbar-btn, .pub-btn, .google-scholar-badge, .about-section .author__urls a,
+.citation-modal__footer button, .citation-dismiss-btn, .figure-viewer button {
+  transition: background-color var(--hover-motion), color var(--hover-motion),
+              border-color var(--hover-motion), box-shadow var(--hover-motion),
+              opacity 150ms, visibility 150ms, transform var(--switch-motion);
+  &:active {
+    transform: scale(0.97);
+    box-shadow: none;
+    transition-duration: 80ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead *, .visible-links::before, .misc-collapse .collapse-icon,
+  .timeline time, .timeline > li::after, .citation-modal button,
+  .author__urls a, .author__urls a::before,
+  .pub-btn, .google-scholar-badge, .figure-viewer button, .page__footer a {
+    transition: none !important;
+  }
+  .pub-btn, .google-scholar-badge, .author__urls a,
+  .toolbar-btn, .citation-modal button, .figure-viewer button {
+    transform: none !important;
   }
 }

@@ -372,13 +372,15 @@ $compact-card-padding-block: 0.9em;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 1rem;
+  column-gap: 1rem;
   font-size: 0.9rem;
 
   [role="group"], .pub-filter-summary:not([hidden]) {
     display: flex;
     align-items: center;
   }
+  // Only the outer control should transition its text color.
+  span, input { transition: none; }
   button { border: 0; background: none; }
   label > span, button:not([hidden]) {
     display: flex;
@@ -387,13 +389,13 @@ $compact-card-padding-block: 0.9em;
     gap: 0.48em;
     min-height: 1.95rem;
     padding: 0 0.85em;
-    border-radius: 7px;
+    border-radius: 8px;
     color: var(--color-nav-text);
     font-weight: 500;
     line-height: 1.3;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    transition: background-color 0.15s, color 0.15s;
   }
   svg {
     width: 1.05rem;
@@ -404,15 +406,12 @@ $compact-card-padding-block: 0.9em;
     stroke-linecap: round;
   }
 
-  label:hover input:enabled + span, button:not([hidden]):hover {
+  label:hover input:enabled:not(:checked) + span, button:not([hidden]):hover {
     color: var(--color-link);
     background: theme-alpha("color-link", var(--control-tint));
   }
   input:disabled + span { opacity: 0.48; cursor: default; }
-  input:checked + span, .pub-filter-toggle[aria-expanded="true"] {
-    color: var(--color-nav-current);
-    font-weight: 600;
-  }
+  input:checked + span, .pub-filter-toggle[aria-expanded="true"] { color: var(--color-nav-current); }
   input:focus-visible + span {
     outline: 2px solid var(--color-focus);
     outline-offset: 1px;
@@ -420,23 +419,42 @@ $compact-card-padding-block: 0.9em;
 
   // A single inset track groups mutually exclusive options.
   .pub-role, .pub-view {
+    position: relative;
+    isolation: isolate;
     padding: 3px;
     gap: 2px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: theme-alpha("color-tag-surface", var(--tag-tint));
 
-    input:checked + span {
-      background: var(--color-surface);
-      box-shadow: 0 1px 3px theme-alpha("color-shadow", 0.14),
-                  0 0 0 1px theme-alpha("color-shadow", 0.04);
-    }
+    label > span { border-radius: 9px; font-weight: 550; }
+  }
+  .pub-selection {
+    position: absolute;
+    inset: 3px auto 3px 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 9px;
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px theme-alpha("color-shadow", 0.14),
+                0 0 0 1px theme-alpha("color-shadow", 0.04);
+    transition: transform var(--switch-motion), width var(--switch-motion);
   }
   .pub-role { margin-right: auto; }
   .pub-count { font-size: 0.88em; font-variant-numeric: tabular-nums; opacity: 0.82; }
   .pub-filter-toggle, .pub-view { order: 1; }
   .pub-view label { flex: 1; }
   .pub-view label > span { min-width: 5.2rem; }
-  .pub-filter-toggle[aria-expanded="true"] { background: theme-alpha("color-link", var(--control-tint)); }
+  .pub-filter-toggle {
+    circle {
+      fill: var(--color-canvas);
+      transition: transform var(--switch-motion);
+    }
+    &[aria-expanded="true"] {
+      background: theme-alpha("color-link", var(--control-tint));
+      circle:first-of-type { transform: translateX(8px); }
+      circle:last-of-type { transform: translateX(-8px); }
+    }
+  }
 
   .pub-filter-summary {
     gap: 0.35rem;
@@ -444,15 +462,32 @@ $compact-card-padding-block: 0.9em;
     .pub-chip-value + span { font-size: 1.12em; color: var(--color-secondary); }
   }
 
-  #pub-filters:not([hidden]) {
+  #pub-filters {
     order: 2;
+    flex-basis: 100%;
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--switch-motion), opacity 180ms;
+    &[inert] { grid-template-rows: 0fr; opacity: 0; }
+  }
+
+  .pub-filter-options {
+    min-height: 0;
+    overflow: clip;
     display: flex;
     flex-wrap: wrap;
-    flex-basis: 100%;
-    gap: 0.25rem 2.1rem;
-    [role="group"] { flex-wrap: wrap; gap: 0.18rem; }
+    column-gap: 2.1rem;
+    [role="group"] { flex-wrap: wrap; gap: 0.18rem; margin-top: 0.4rem; }
     [role="group"] > span { color: var(--color-muted); min-width: 2.9em; }
-    input:checked + span { background: theme-alpha("color-link", var(--control-tint)); }
+    label:hover input:enabled:not(:checked) + span {
+      color: var(--color-nav-hover);
+      background-color: theme-alpha("color-link", 0.04);
+    }
+    input:checked + span {
+      background-color: theme-alpha("color-link", var(--control-tint));
+      @media (prefers-reduced-motion: no-preference) { transition-duration: 180ms; }
+    }
+    input:focus-visible + span { outline-offset: -2px; }
   }
 
   @include breakpoint(max-width 880px) {
@@ -468,18 +503,27 @@ $compact-card-padding-block: 0.9em;
   }
 
   @include breakpoint(max-width 720px) {
-    gap: 0.2rem 0.45rem;
+    column-gap: 0.45rem;
     font-size: 0.88rem;
     label > span, button:not([hidden]) { min-height: 2.15rem; padding-inline: 0.65em; }
     .pub-filter-toggle { min-height: 2.5rem; }
     .pub-view label > span { min-width: 2.35rem; }
-    #pub-filters:not([hidden]) { display: contents; }
-    .pub-type, .pub-year { order: 1; }
+    .pub-filter-options [role="group"] { margin-top: 0.2rem; }
     .pub-type { flex-basis: 100%; }
-    .pub-year { margin-right: auto; }
-    .pub-filter-summary:not([hidden]) { order: 2; }
+    .pub-filter-summary:not([hidden]) {
+      order: 3;
+      flex-basis: 100%;
+      margin-top: 0.2rem;
+      transition: margin-top var(--switch-motion);
+    }
     .pub-filter-summary [data-clear="all"] { margin-left: auto; }
-    #pub-filters[hidden] + .pub-filter-summary { flex-basis: 100%; }
+    // Share the last filter row with Clear all, including during the transition.
+    .pub-year { padding-right: 5.5rem; }
+    #pub-filters:not([inert]) + .pub-filter-summary {
+      margin-top: -2.15rem;
+      pointer-events: none;
+      button { pointer-events: auto; }
+    }
   }
 
   @include breakpoint(max-width 435px) {
@@ -503,11 +547,16 @@ $compact-card-padding-block: 0.9em;
 }
 
 html[data-theme="dark"] .pub-controls {
+  .pub-selection { background: theme-alpha("color-white", 0.16); }
   .pub-role, .pub-view {
-    input:checked + span {
-      background: theme-alpha("color-white", 0.16);
-      color: var(--color-heading);
-    }
+    input:checked + span { color: var(--color-heading); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-controls:not([hidden]) {
+    label > span, button:not([hidden]), .pub-selection, .pub-filter-toggle circle,
+    #pub-filters, .pub-filter-summary:not([hidden]) { transition: none; }
   }
 }
 
@@ -569,20 +618,12 @@ html[data-theme="dark"] .pub-controls {
   font-family: inherit;
   padding: 0.2em 0.75em;
   font-size: 0.85em;
-  color: var(--color-link) !important;
+  color: var(--color-link);
   background: theme-alpha("color-link", var(--control-tint));
   border: none;
   border-radius: 999px;
   text-decoration: none !important;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
   white-space: nowrap;
-
-  &:hover {
-    background: var(--color-link);
-    color: var(--color-action-text) !important;
-    text-decoration: none !important;
-    transform: translateY(-1px);
-  }
 
   i,
   .ai {
@@ -615,6 +656,22 @@ html[data-theme="dark"] .pub-controls {
   }
 
   &::backdrop { background: rgba(0, 0, 0, 0.68); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &, &::backdrop {
+      opacity: 0;
+      transition: opacity 160ms, transform 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
+    }
+    &:not([open]) { transform: scale(0.97); }
+    &[open], &[open]::backdrop {
+      opacity: 1;
+      transition-duration: 240ms;
+    }
+    @starting-style {
+      &[open], &[open]::backdrop { opacity: 0; }
+      &[open] { transform: scale(0.97); }
+    }
+  }
   img { display: block; cursor: zoom-out; max-height: calc(92dvh - 3.25rem); object-fit: contain; }
   button {
     position: absolute;
@@ -649,13 +706,12 @@ html[data-theme="dark"] .pub-controls {
   border-radius: 999px;
   text-decoration: none !important;
   white-space: nowrap;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
 
-  &:hover {
-    background: var(--color-scholar-hover);
-    border-color: theme-alpha("color-scholar", 0.28);
-    text-decoration: none !important;
-    transform: translateY(-1px);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-scholar-hover);
+      border-color: theme-alpha("color-scholar", 0.28);
+    }
   }
 
   .ai {
@@ -688,7 +744,9 @@ html[data-theme="dark"] .pub-controls {
   text-decoration-color: transparent !important;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.18em;
-  transition: text-decoration-color 0.2s;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color var(--surface-motion), text-decoration-color 0.2s;
+  }
 
   &:hover {
     text-decoration-color: var(--color-link) !important;

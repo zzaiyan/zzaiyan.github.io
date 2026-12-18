@@ -9,6 +9,7 @@
   const dismiss = modal.querySelector(".citation-dismiss-btn");
   const download = modal.querySelector(".citation-download-btn");
   const copy = modal.querySelector(".citation-copy-btn");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let entry;
   let trigger;
   let selected;
@@ -32,7 +33,12 @@
   }
 
   function selectTab(tab) {
+    const changed = modal.open && tab !== selected;
     selected = tab;
+    const index = tabs.indexOf(tab);
+    tablist.style.setProperty("--tab-index", index);
+    tablist.style.setProperty("--tab-col", index % 3);
+    tablist.style.setProperty("--tab-row", Math.floor(index / 3));
     for (const item of tabs) {
       item.tabIndex = item === tab ? 0 : -1;
       item.setAttribute("aria-selected", String(item === tab));
@@ -42,7 +48,10 @@
     content.setAttribute("aria-labelledby", tab.id);
     code.textContent = entry.formats[format];
     content.scrollTo(0, 0);
-    download.hidden = !extension;
+    download.disabled = !extension;
+    if (changed && !reducedMotion.matches) {
+      content.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
+    }
     setCopyState("idle");
   }
 

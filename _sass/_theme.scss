@@ -12,7 +12,6 @@
     color-code: if($dark, neutral(code-dark), neutral(code)),
     color-link: $link,
     color-link-hover: if($dark, palette("blue", highlight), mix(neutral(black), $link, 25%)),
-    color-action-text: if($dark, neutral(canvas-dark), neutral(white)),
     color-focus: if($dark, #94afd3, #607fa8),
     color-nav-text: if($dark, #ccc, #535e67),
     color-nav-hover: if($dark, palette("blue", highlight), mix(neutral(black), neutral(gray), 25%)),
@@ -56,6 +55,7 @@
   }
 
   --control-tint: #{if($dark, 0.1, 0.07)};
+  --control-hover-tint: #{if($dark, 0.2, 0.14)};
   --nav-hint-tint: #{if($dark, 0.17, 0.12)};
   --nav-rim-opacity: #{if($dark, 0.09, 0.5)};
   --nav-surface-opacity: #{if($dark, 0.24, 0.36)};
@@ -70,11 +70,16 @@
   --dialog-top-opacity: #{if($dark, 0.3, 0.36)};
   --dialog-surface-opacity: #{if($dark, 0.56, 0.5)};
   --dialog-code-opacity: #{if($dark, 0.56, 0.62)};
+  --dialog-selection-opacity: #{if($dark, 0.14, 0.48)};
   --dialog-shadow-opacity: #{if($dark, 0.52, 0.24)};
   --dialog-rim-opacity: #{if($dark, 0.12, 0.36)};
 }
 
 :root {
+  --switch-motion: 240ms cubic-bezier(0.22, 0.78, 0.25, 1);
+  --hover-motion: 200ms cubic-bezier(0.25, 0.6, 0.3, 1);
+  --surface-motion: 220ms ease;
+  --palette-blue-soft: #{theme-alpha("palette-blue-glow", 0.13)};
   @include color-token(color-white, neutral(white));
   @include color-token(color-black, neutral(black));
   @include color-token(color-image-surface, #f7f8fa);

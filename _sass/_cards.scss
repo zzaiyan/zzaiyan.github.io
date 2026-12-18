@@ -5,7 +5,8 @@
   border-radius: 8px;
   background: var(--card-fill);
   box-shadow: var(--card-shadow);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: background-color var(--surface-motion), border-color var(--surface-motion),
+              box-shadow 180ms ease, transform 180ms ease;
 }
 
 .paper-box--compact {

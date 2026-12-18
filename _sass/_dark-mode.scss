@@ -16,10 +16,11 @@ html[data-theme="dark"] {
   .author__bio,
   .author__description,
   .author__location,
-  .author__urls li,
-  .author__urls a {
+  .author__urls li {
     color: var(--color-secondary) !important;
   }
+
+  .author__urls a { color: var(--color-secondary); }
 
   .sidebar p,
   .sidebar li { color: var(--color-secondary); }

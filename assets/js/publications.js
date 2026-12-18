@@ -8,6 +8,8 @@
   const badge = toggle.querySelector(".pub-filter-count");
   const summary = controls.querySelector(".pub-filter-summary");
   const matched = summary.querySelector(".pub-matched");
+  const authorship = controls.querySelector(".pub-role");
+  const view = controls.querySelector(".pub-view");
   const papers = Array.from(publications.querySelectorAll("article"), element => ({
     element,
     role: element.querySelector("[data-first-author]") ? "first" : "other",
@@ -20,12 +22,30 @@
     chip: summary.querySelector(`[data-clear="${key}"]`)
   }));
 
+  // Segment widths depend on the language, the loaded font and the current counts.
+  function alignSelection(group) {
+    const label = group.querySelector("input:checked").parentElement;
+    const indicator = group.querySelector(".pub-selection");
+    indicator.style.transform = `translateX(${label.offsetLeft}px)`;
+    indicator.style.width = `${label.offsetWidth}px`;
+  }
+
+  const sizes = new ResizeObserver(entries => {
+    for (const group of new Set(entries.map(entry => entry.target.parentElement))) alignSelection(group);
+  });
+  for (const group of [authorship, view]) {
+    const indicator = document.createElement("span");
+    indicator.className = "pub-selection";
+    group.prepend(indicator);
+    for (const label of group.querySelectorAll("label")) sizes.observe(label);
+  }
+
   function updateSummary() {
     let count = 0;
     for (const { inputs, chip } of filters) {
       if (!chip) continue;
       const selected = inputs.find(input => input.checked);
-      chip.hidden = selected.value === "all" || !panel.hidden;
+      chip.hidden = selected.value === "all" || !panel.inert;
       if (selected.value !== "all") count++;
       if (!chip.hidden) {
         const label = selected.parentElement.querySelector(".pub-option-label");
@@ -69,6 +89,7 @@
       group.hidden = !group.querySelector("article:not([hidden])");
     }
     updateSummary();
+    alignSelection(authorship);
   }
 
   function clear(key) {
@@ -78,8 +99,8 @@
     update();
   }
   toggle.addEventListener("click", () => {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    panel.inert = !panel.inert;
+    toggle.setAttribute("aria-expanded", String(!panel.inert));
     updateSummary();
   });
   summary.addEventListener("click", event => {
@@ -91,14 +112,15 @@
   const list = controls.querySelector('[name="pub-view"][value="list"]');
   function updateView() {
     publications.classList.toggle("is-list", list.checked);
+    alignSelection(view);
   }
   controls.addEventListener("change", event => {
     if (event.target.name === "pub-view") updateView();
     else update();
   });
+  controls.hidden = !papers.length;
   updateView();
   update();
-  controls.hidden = !papers.length;
 
   // Reveal the destination before native anchor navigation, even for a repeated hash.
   function reveal(hash) {
@@ -109,7 +131,14 @@
   }
   document.addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
-    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(link.hash);
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    reveal(link.hash);
+    if (!link.closest(".news-timeline") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const paper = document.getElementById(link.hash.slice(1));
+    if (!paper?.matches(".pub-group article")) return;
+    const target = list.checked ? paper.querySelector(".pub-title") : paper;
+    const highlight = { backgroundColor: "var(--palette-blue-soft)", borderColor: "var(--palette-blue-text)" };
+    target.animate([highlight, { ...highlight, offset: 0.22 }, {}], { duration: 1200 });
   });
   window.addEventListener("hashchange", () => reveal(location.hash)?.scrollIntoView());
 })();

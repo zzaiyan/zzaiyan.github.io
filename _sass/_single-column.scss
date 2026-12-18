@@ -197,6 +197,8 @@ $about-gap: 3.5rem;
 }
 
 .about-section .author__urls a {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -212,9 +214,28 @@ $about-gap: 3.5rem;
   text-decoration: none;
   pointer-events: auto;
 
-  &:hover {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--hover-motion);
     background: linear-gradient(135deg, theme-alpha("palette-violet-glow", 0.16), theme-alpha("palette-cyan-glow", 0.14), theme-alpha("palette-teal-glow", 0.12));
+  }
+
+  &:focus-visible {
     color: var(--color-link-hover);
+    &::before { opacity: 1; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-1.5px);
+      color: var(--color-link-hover);
+      &::before { opacity: 1; }
+    }
   }
 }
 
