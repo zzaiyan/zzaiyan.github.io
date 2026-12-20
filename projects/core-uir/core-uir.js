@@ -33,6 +33,7 @@
     active = next;
   }
   window.addEventListener("scroll", markSection, { passive: true });
+  window.addEventListener("scrollend", markSection);
   window.addEventListener("resize", markSection);
   new ResizeObserver(markSection).observe(document.querySelector("main"));
   markSection();
@@ -107,6 +108,163 @@
   mobile.addEventListener("change", () => show(current));
   show(0);
   split(ranges[0].valueAsNumber);
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function reveal(element) {
+    if (reduced.matches) return;
+    element.getAnimations().forEach(animation => animation.cancel());
+    element.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+  }
+  document.querySelectorAll(".arrows button, .thumbnails button").forEach(button => {
+    button.addEventListener("click", () => reveal(gallery.querySelector(".examples")));
+  });
+
+  const matrix = document.querySelector(".matrix");
+  const cases = [...matrix.querySelectorAll("[data-case]")];
+  const baseline = document.getElementById("baseline");
+  const cells = [...matrix.querySelectorAll("[data-column]")];
+  const status = matrix.querySelector(".matrix-status");
+  let currentCase = cases[0];
+  let method = "baryir";
+  let requested = currentCase;
+  let revision = 0;
+  function cropSource(condition, row, key) {
+    return `compound/${condition}-${row}-${key}.png`;
+  }
+
+  // Commit a complete decoded group together. Slow responses cannot mix experiments.
+  async function comparePatches(button) {
+    requested = button;
+    const ticket = ++revision;
+    const chosen = baseline.selectedOptions[0];
+    const updates = cells.filter(img =>
+      currentCase !== button || (img.dataset.column === "baseline" && chosen.value !== method));
+    matrix.setAttribute("aria-busy", "true");
+    status.classList.add("visually-hidden");
+    try {
+      const ready = await Promise.all(updates.map(async img => {
+        const row = img.closest(".crop-row").dataset.crop;
+        const key = img.dataset.column;
+        const next = new Image(427, 427);
+        next.src = cropSource(button.dataset.case, row, key === "baseline" ? chosen.value : key);
+        await next.decode();
+        return [img, next];
+      }));
+      if (ticket !== revision) return;
+      for (const [img, next] of ready) {
+        img.src = next.src;
+        if (img.dataset.column === "baseline") img.alt = chosen.text;
+        reveal(img);
+      }
+      method = chosen.value;
+      currentCase = button;
+      matrix.querySelectorAll("[data-method]").forEach(label => { label.textContent = chosen.text; });
+      cases.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      matrix.querySelectorAll("[data-detail]").forEach(detail => {
+        detail.hidden = detail.dataset.detail !== button.dataset.case;
+      });
+      status.textContent = button.innerText + " · " + chosen.text;
+    } catch {
+      if (ticket !== revision) return;
+      requested = currentCase;
+      baseline.value = method;
+      status.textContent = document.documentElement.dataset.lang === "zh"
+        ? "加载失败，已保留上一组图像。请重试。" : "Could not load this comparison. Previous images retained. Please retry.";
+      status.classList.remove("visually-hidden");
+    } finally {
+      if (ticket === revision) matrix.removeAttribute("aria-busy");
+    }
+  }
+  cases.forEach(button => button.addEventListener("click", () => comparePatches(button)));
+  baseline.addEventListener("change", () => comparePatches(requested));
+  window.addEventListener("pageshow", () => {
+    if (baseline.value !== method) comparePatches(requested);
+    split(ranges[current].valueAsNumber);
+    markSection();
+  });
+  const rowButtons = matrix.querySelectorAll("[data-row]");
+  rowButtons.forEach(button => button.addEventListener("click", () => {
+    matrix.dataset.row = button.dataset.row;
+    rowButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    reveal(matrix.querySelector(`[data-crop="${button.dataset.row}"]`));
+  }));
+
+  // Zoom around the chosen point in the original image, not the viewport origin.
+  const viewer = document.getElementById("viewer");
+  const pan = viewer.querySelector(".pan");
+  const smaller = document.getElementById("smaller");
+  const larger = document.getElementById("larger");
+  const fit = document.getElementById("fit");
+  const pointers = new Map();
+  let scale = 1;
+  let image;
+  let trigger;
+  function zoom(value, x = pan.clientWidth / 2, y = pan.clientHeight / 2) {
+    const factor = Math.max(1, Math.min(5, value)) / scale;
+    scale *= factor;
+    const px = (pan.scrollLeft + x) * factor - x;
+    const py = (pan.scrollTop + y) * factor - y;
+    image.style.width = (100 * scale) + "%";
+    pan.scrollTo(px, py);
+    smaller.disabled = scale <= 1;
+    larger.disabled = scale >= 5;
+  }
+  document.querySelectorAll(".zoomable").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || !viewer.showModal) return;
+      event.preventDefault();
+      trigger = link;
+      image = link.querySelector("img").cloneNode();
+      image.loading = "eager";
+      image.draggable = false;
+      viewer.querySelector("strong").textContent = link.closest(".router-figure") ? "PG-Router" : "CoRE-UIR";
+      pan.replaceChildren(image);
+      viewer.showModal();
+      scale = 1;
+      pan.scrollTo(0, 0);
+      zoom(mobile.matches ? 2.25 : 1);
+    });
+  });
+  viewer.addEventListener("close", () => {
+    pointers.clear();
+    trigger.focus({ preventScroll: true });
+  });
+  viewer.addEventListener("click", event => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+  viewer.querySelector("#dismiss").onclick = () => viewer.close();
+  larger.onclick = () => zoom(scale * 1.4);
+  smaller.onclick = () => zoom(scale / 1.4);
+  fit.onclick = () => zoom(1);
+  viewer.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey) return;
+    if (event.key === "+" || event.key === "=") larger.click();
+    if (event.key === "-") smaller.click();
+    if (event.key === "0") fit.click();
+  });
+  pan.addEventListener("pointerdown", event => {
+    if (event.button || pointers.size >= 2) return;
+    pan.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, event);
+  });
+  pan.addEventListener("pointermove", event => {
+    const prev = pointers.get(event.pointerId);
+    if (!prev) return;
+    pointers.set(event.pointerId, event);
+    const dx = prev.clientX - event.clientX;
+    const dy = prev.clientY - event.clientY;
+    if (pointers.size === 1) return pan.scrollBy(dx, dy);
+    const other = [...pointers.values()].find(p => p !== event);
+    const distance = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
+    const rect = pan.getBoundingClientRect();
+    zoom(scale * distance(event) / Math.max(1, distance(prev)),
+      (prev.clientX + other.clientX) / 2 - rect.left, (prev.clientY + other.clientY) / 2 - rect.top);
+    pan.scrollBy(dx / 2, dy / 2);
+  });
+  pan.addEventListener("lostpointercapture", e => pointers.delete(e.pointerId));
 
   const copy = document.getElementById("copy");
   const bib = document.getElementById("bib");

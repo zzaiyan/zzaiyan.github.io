@@ -15,6 +15,11 @@ affiliations:
   - [School of Artificial Intelligence, 人工智能学院]
   - ["State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing", 测绘遥感信息工程国家重点实验室]
 author_units: [0, 0, 0, 0, 0, 0, 1, 2]
+compounds:
+  - [fog-motion, Fog + motion blur, 雾 + 运动模糊, Bus windshield, 公交车前窗, Sign border, 标牌边框]
+  - [dust-motion, Dust + motion blur, 沙尘 + 运动模糊, Van roofline, 车顶轮廓, Roadside car, 路旁车辆]
+  - [rain-dark, Rain + low light, 雨 + 低照度, Parked vans, 停放的车辆, Car and shadow, 车身与阴影]
+  - [fog-dark, Fog + low light, 雾 + 低照度, Building columns, 建筑立柱, Adjacent cars, 并排车辆]
 samples:
   - {id: dust, en: Dust, zh: 沙尘, fig: 6, detail: 'Look at the color of the courts.', detail_zh: '观察球场和跑道的颜色。'}
   - {id: rain, en: Rain, zh: 雨纹, fig: 6, detail: 'Trace the railing through the rain.', detail_zh: '沿着雨中的桥面辨认栏杆。'}
@@ -32,7 +37,7 @@ samples:
 <!doctype html>
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
 <head>
-  {% assign preview_version = '?v=4' %}
+  {% assign preview_version = '?v=5' %}
   {% include head.html %}
   {% include head/custom.html %}
 </head>
@@ -168,17 +173,105 @@ samples:
       </div>
       <div>
         <h3><span class="lang-en">Route the residual</span><span class="lang-zh">局部残差补偿</span></h3>
-        <p class="lang-en">A prototype-guided router selects low-rank experts for each region. Their weighted corrections refine the common output. The UAV configuration activates three of six experts.</p>
-        <p class="lang-zh">原型引导的路由器为各区域选择低秩专家，将加权后的残差叠加到通用专家输出上。无人机模型每次从六个残差专家中选择三个。</p>
+        <p class="lang-en">A prototype-guided router selects low-rank experts for each input image. Their weighted corrections refine the common output. The UAV configuration activates three of six experts.</p>
+        <p class="lang-zh">原型引导的路由器为每张输入图像选择低秩专家，将加权后的残差叠加到通用专家输出上。无人机模型每次从六个残差专家中选择三个。</p>
       </div>
     </div>
     <figure class="architecture media">
-      <a href="framework.webp"><img src="framework.webp" width="2200" height="1417" alt="CoRE-UIR network with DPE, GFM and a common expert alongside routed residual experts" loading="lazy"></a>
-      <figcaption><a href="framework.webp"><i class="fas fa-search-plus"></i> <span class="lang-en">Full size</span><span class="lang-zh">查看原图</span></a><span class="lang-en">Fig. 1 &nbsp; The same degradation prior guides global modulation and local expert selection.</span><span class="lang-zh">图 1 &nbsp; 同一退化先验引导全局调制和局部专家选择。</span></figcaption>
+      <a class="zoomable" href="framework.webp" aria-haspopup="dialog"><img src="framework.webp" width="2200" height="1417" alt="CoRE-UIR architecture" loading="lazy"><i class="fas fa-expand" aria-hidden="true"></i></a>
+      <figcaption><a href="{{ pdf }}#page=4"><span class="lang-en">Fig. 1 · PDF p. 4</span><span class="lang-zh">图 1 · PDF 第 4 页</span> ↗</a><span class="lang-en">The same prior guides global feature modulation and expert selection.</span><span class="lang-zh">同一先验引导全局特征调制与专家选择。</span></figcaption>
+    </figure>
+    <div class="reading" id="router">
+      <div class="eyebrow">PG-Router</div>
+      <h2><span class="lang-en">Which experts contribute?</span><span class="lang-zh">哪些专家参与了复原？</span></h2>
+      <p class="lang-en">Follow the purple and blue paths. The router projects the image’s degradation prior into a query and scores its cosine similarity to each learned prototype. Only the top <em>k</em> scores enter the softmax. Their weights determine how much each residual expert adds to the shared features.</p>
+      <p class="lang-zh">沿图中的紫色和蓝色路径看。路由器将图像的退化先验映射为查询向量，计算它与各个学习到的原型之间的余弦相似度。只有得分最高的 <em>k</em> 项参与 Softmax 归一化。选中专家的残差按权重求和，再加到共享特征上。</p>
+    </div>
+    <figure class="architecture router-figure media">
+      <a class="zoomable" href="pg-router.png" aria-haspopup="dialog">
+        <img src="pg-router.png" width="2001" height="1065" loading="lazy" alt="PG-Router top-k selection and residual addition">
+        <i class="fas fa-expand" aria-hidden="true"></i>
+      </a>
+      <figcaption>
+        <a href="{{ pdf }}#page=5"><span class="lang-en">Fig. 3 · PDF p. 5</span><span class="lang-zh">图 3 · PDF 第 5 页</span> ↗</a>
+        <span class="lang-en">The diagram illustrates two active paths. Dotted paths contribute nothing. The MDVD-108K configuration selects three of six experts per image. The bars are illustrative, with no measured weights shown.</span>
+        <span class="lang-zh">示意图用两条实线演示选中的路径，虚线路径不参与求和。MDVD-108K 配置为每张图选择六个专家中的三个。图中条形仅作示意，未给出实测权重。</span>
+      </figcaption>
     </figure>
   </section>
 
   <section class="chapter wide" id="results">
+    <div class="reading">
+      <div class="eyebrow"><span class="lang-en">Results &nbsp; / &nbsp; Synthetic pairs</span><span class="lang-zh">实验结果 &nbsp; / &nbsp; 合成配对样本</span></div>
+      <h2><span class="lang-en">When degradations overlap</span><span class="lang-zh">当两种退化同时出现</span></h2>
+      <p class="lang-en">Compare the same detail across two models and the clean reference. Each scene combines two synthetic degradations.</p>
+      <p class="lang-zh">每幅图叠加两种合成退化。对照清晰参考图，比较两种模型对同一处细节的复原效果。</p>
+    </div>
+    <figure class="matrix media">
+      <div class="case-picker">
+        {% for case in page.compounds %}
+        <button data-case="{{ case[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          <span class="lang-en">{{ case[1] }}</span><span class="lang-zh">{{ case[2] }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="matrix-tools">
+        <label><span class="lang-en">Baseline</span><span class="lang-zh">对比方法</span>
+          <select id="baseline">
+            <option value="baryir">BaryIR</option>
+            <option value="moce">MoCE-IR</option>
+            <option value="daclip">DACLIP-UIR</option>
+            <option value="idr">IDR</option>
+            <option value="promptir">PromptIR</option>
+          </select>
+        </label>
+        <div class="row-picker">
+          {% for row in (1..2) %}
+          <button data-row="{{ row }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="lang-en">Crop</span><span class="lang-zh">局部</span> {{ row }}</button>
+          {% endfor %}
+        </div>
+        <span class="matrix-key">MDVD-108K &nbsp;·&nbsp; <span class="lang-en">Matched crops</span><span class="lang-zh">同位置局部</span></span>
+      </div>
+      <div class="grid-head" aria-hidden="true">
+        <span><span class="lang-en">Input</span><span class="lang-zh">输入</span></span>
+        <span data-method>BaryIR</span><strong>CoRE-UIR</strong>
+        <span><span class="lang-en">Clean reference</span><span class="lang-zh">清晰参考图</span></span>
+      </div>
+      {% assign cols = "input,baseline,ours,gt" | split: "," %}
+      {% for row in (1..2) %}
+      <div class="crop-row" data-crop="{{ row }}">
+        <div class="crop-name">
+          {% for case in page.compounds %}
+          <span data-detail="{{ case[0] }}"{% unless forloop.first %} hidden{% endunless %}>
+            <span class="lang-en">{% if row == 1 %}{{ case[3] }}{% else %}{{ case[5] }}{% endif %}</span>
+            <span class="lang-zh">{% if row == 1 %}{{ case[4] }}{% else %}{{ case[6] }}{% endif %}</span>
+          </span>
+          {% endfor %}
+          <small><span class="lang-en">Row</span><span class="lang-zh">图中第</span> {{ row }}<span class="lang-zh"> 行</span></small>
+        </div>
+        {% for col in cols %}
+        <div class="patch">
+          <img width="427" height="427" loading="lazy" data-column="{{ col }}" src="compound/fog-motion-{{ row }}-{{ col | replace: 'baseline', 'baryir' }}.png" alt="{{ col | replace: 'baseline', 'BaryIR' | replace: 'ours', 'CoRE-UIR' | replace: 'gt', 'clean reference' }}">
+          <div>{% case col %}
+            {% when "input" %}<span class="lang-en">Input</span><span class="lang-zh">输入</span>
+            {% when "baseline" %}<span data-method>BaryIR</span>
+            {% when "ours" %}<strong>CoRE-UIR</strong>
+            {% when "gt" %}<span class="lang-en">Clean reference</span><span class="lang-zh">清晰参考图</span>
+          {% endcase %}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <div role="status" class="matrix-status visually-hidden"></div>
+      <figcaption>
+        <a href="{{ pdf }}#page=10"><span class="lang-en">Fig. 8 · PDF p. 10</span><span class="lang-zh">图 8 · PDF 第 10 页</span> ↗</a>
+        <span data-detail="fog-motion"><span class="lang-en">The bus windshield is clearer after restoration, but the sign lettering remains hard to read.</span><span class="lang-zh">复原后公交车前窗轮廓更清晰，标牌文字仍难以辨认。</span></span>
+        <span data-detail="dust-motion" hidden><span class="lang-en">Check the van roofline and the gap between the distant car and the barrier.</span><span class="lang-zh">观察面包车车顶轮廓，以及远处车辆与护栏之间的间隙。</span></span>
+        <span data-detail="rain-dark" hidden><span class="lang-en">Compare the roof edges of the parked vans and the shadow beside the white car.</span><span class="lang-zh">比较停放车辆的车顶边缘，以及白色轿车旁的阴影。</span></span>
+        <span data-detail="fog-dark" hidden><span class="lang-en">Look for the vertical pillar and the narrow space between two parked cars.</span><span class="lang-zh">观察建筑立柱的垂直边缘和两辆车之间的狭窄空隙。</span></span>
+        <div>MDVD-108K · <span class="lang-en">Two crops per scene. The clean reference is ground truth. Individual examples do not establish a ranking.</span><span class="lang-zh">每个场景两处局部。清晰参考图为原始真值，个例不能代表整体排名。</span></div>
+      </figcaption>
+    </figure>
     <div class="reading">
       <div class="eyebrow"><span class="lang-en">Real-world results</span><span class="lang-zh">实拍结果</span></div>
       <h2><span class="lang-en">A closer look at low-light traffic</span><span class="lang-zh">看清暗处的车流</span></h2>
@@ -240,11 +333,22 @@ samples:
     <pre id="bib">{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}</pre>
   </section>
 </main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="zoom-tools">
+    <strong id="viewer-title"></strong>
+    <button id="smaller" aria-label="Zoom out / 缩小">−</button>
+    <button id="fit"><span class="lang-en">Fit</span><span class="lang-zh">全图</span></button>
+    <button id="larger" aria-label="Zoom in / 放大">+</button>
+    <button id="dismiss" autofocus aria-label="Close / 关闭">×</button>
+  </div>
+  <div class="pan" tabindex="0" role="region" aria-labelledby="viewer-title"></div>
+  <div class="note"><span class="lang-en">Drag to pan · Pinch or use + / − to zoom</span><span class="lang-zh">拖动平移 · 双指或 + / − 缩放</span></div>
+</dialog>
 <footer class="reading">
   <a href="{{ '/' | relative_url }}" target="_self"><span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span> ↗</a>
   <a href="#top" target="_self"><span class="lang-en">Back to top</span><span class="lang-zh">回到顶部</span> ↑</a>
 </footer>
 {% include scripts.html %}
-<script src="core-uir.js?v=4" defer></script>
+<script src="core-uir.js?v=5" defer></script>
 </body>
 </html>
