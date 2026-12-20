@@ -26,6 +26,7 @@
         "venue_key": "ISPRS J PRS",
         "badge": "ISPRS J PRS",
         "image": "images/publications/core-uir.webp",
+        "project": "/core-uir/",
         "tags": ["All-in-One Image Restoration"],
         "author_roles": {"corresponding": [2]},
         "links": [

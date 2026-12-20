@@ -3,7 +3,8 @@
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
         <ul class="visible-links">
-          {% for link in site.data.navigation.main %}
+          {% assign navigation = page.navigation | default: site.data.navigation.main %}
+          {% for link in navigation %}
           <li class="masthead__menu-item">
             <a target="_self" href="{{ link.url | relative_url }}"><span class="lang-en">{{ link.title }}</span><span class="lang-zh">{{ link.title_zh | default: link.title }}</span></a>
           </li>

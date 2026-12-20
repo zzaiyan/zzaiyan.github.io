@@ -1,0 +1,107 @@
+---
+layout: default
+single_column: true
+permalink: /core-uir/
+title: CoRE-UIR
+seo_title: CoRE-UIR | All-in-One Remote Sensing Image Restoration
+description: Compare CoRE-UIR restoration results on UAV and satellite images and access the ISPRS paper, source code, checkpoints and MDVD-108K dataset.
+navigation:
+  - {title: '← Zaiyan Zhang', title_zh: '← 张再筵', url: '/'}
+  - {title: Compare, title_zh: 效果, url: '/core-uir/#compare'}
+  - {title: Results, title_zh: 结果, url: '/core-uir/#results'}
+  - {title: Method, title_zh: 方法, url: '/core-uir/#method'}
+  - {title: Cite, title_zh: 引用, url: '/core-uir/#cite'}
+samples:
+  - {id: dust, en: Dust, zh: 沙尘, fig: 6, scene: Campus, scene_zh: 校园}
+  - {id: fog, en: Fog, zh: 雾, fig: 6, scene: Rooftops, scene_zh: 城区屋顶}
+  - {id: rain, en: Rain, zh: 雨, fig: 6, scene: Footbridge, scene_zh: 人行桥}
+  - {id: motion, en: Motion, zh: 运动模糊, fig: 7, scene: Motion blur, scene_zh: 城市干道}
+  - {id: traffic, en: Real, zh: 实拍, fig: 9, scene: Traffic, scene_zh: 车流}
+  - {id: haze, en: Haze, zh: 薄雾, fig: 10, scene: Valley, scene_zh: 山谷}
+---
+{% assign paper = site.data.publications.journal | where: "id", "zhang2026coreuir" | first %}
+{% assign ref = paper.citation %}
+<div class="core">
+  <section id="compare" class="core-hero">
+    <header>
+      <a class="core-journal" href="https://doi.org/{{ ref.DOI }}">ISPRS JPRS &nbsp; / &nbsp; 2026 <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      <h1>CoRE-UIR</h1>
+      <p class="core-title"><span class="lang-en">Prior-Guided Common and Residual Experts for Efficient All-in-One Remote Sensing Image Restoration</span><span class="lang-zh">先验引导的通用与残差专家模型，面向高效一体化遥感图像复原</span></p>
+    </header>
+
+    <div class="core-viewer">
+      <div class="core-frame">
+        <img class="core-output" src="dust-ours.png" alt="CoRE-UIR" fetchpriority="high">
+        <img class="core-input" src="dust-input.png" alt="Input" fetchpriority="high">
+        <span class="core-label"><span class="lang-en">Input</span><span class="lang-zh">输入</span></span>
+        <span class="core-label core-right">CoRE-UIR</span>
+        <span class="core-divider" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></span>
+        <label class="visually-hidden" for="core-range"><span class="lang-en">Input width in percent</span><span class="lang-zh">输入图显示宽度百分比</span></label>
+        <input id="core-range" type="range" min="0" max="100" value="45">
+      </div>
+      <div class="core-samples">
+        {% for sample in page.samples %}
+        <button type="button" data-sample="{{ sample.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          <img src="{{ sample.id }}-ours.png" alt="">
+          <span class="lang-en">{{ sample.en }}</span><span class="lang-zh">{{ sample.zh }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <span id="core-error" role="alert" hidden><span class="lang-en">Could not load this pair. Try again.</span><span class="lang-zh">图片加载失败，请重试。</span></span>
+      <div class="core-caption" aria-live="polite">
+        {% for sample in page.samples %}
+        <span data-caption="{{ sample.id }}"{% unless forloop.first %} hidden{% endunless %}>
+          <span class="lang-en">{{ sample.scene }} · {% if sample.id == 'traffic' %}Real UAV crop{% elsif sample.id == 'haze' %}MDRS-Landsat · Synthetic{% else %}MDVD-108K · Synthetic{% endif %}</span>
+          <span class="lang-zh">{{ sample.scene_zh }} · {% if sample.id == 'traffic' %}无人机实拍局部{% elsif sample.id == 'haze' %}MDRS-Landsat · 合成退化{% else %}MDVD-108K · 合成退化{% endif %}</span>
+          · <a href="https://arxiv.org/pdf/2607.27898"><span class="lang-en">Fig.</span><span class="lang-zh">图</span> {{ sample.fig }}</a>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="core-info">
+      <p class="core-summary"><span class="lang-en">One network corrects color and contrast across the scene, then routes local details to experts for blur, rain and other degradations.</span><span class="lang-zh">同一网络先校正整幅图像的色彩和对比度，再按区域选择专家，处理模糊、雨纹等局部退化。</span></p>
+      <p class="core-authors" lang="en">{% for author in ref.author %}<span>{{ author[1] }} {{ author[0] }}{% if paper.display.author_roles.corresponding contains forloop.index %}*{% endif %}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      <p class="core-note"><span class="lang-en">Wuhan University · * Corresponding author</span><span class="lang-zh">武汉大学 · * 通讯作者</span></p>
+      <div class="pub-links">
+        <a class="pub-btn" href="{{ '/assets/pubs/coreuir.pdf' | relative_url }}"><i class="fas fa-file-pdf"></i><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
+        <a class="pub-btn" href="https://github.com/zzaiyan/CoRE-UIR"><i class="fab fa-github"></i><span class="lang-en">Code</span><span class="lang-zh">代码</span></a>
+        <a class="pub-btn" href="https://huggingface.co/zzaiyan/CoRE-UIR"><i class="fas fa-download"></i><span class="lang-en">Weights</span><span class="lang-zh">权重</span></a>
+        <a class="pub-btn" href="https://huggingface.co/datasets/zzaiyan/MDVD-108K"><i class="fas fa-database"></i>MDVD-108K</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2><span class="lang-en">Restoration quality and speed</span><span class="lang-zh">复原质量与速度</span></h2>
+    <div class="core-stats">
+      <div><strong>+1.05 <small>dB</small></strong><span class="lang-en">PSNR gain</span><span class="lang-zh">PSNR 提升</span></div>
+      <div><strong>11.83×</strong><span class="lang-en">Speedup</span><span class="lang-zh">推理加速比</span></div>
+      <div><strong>−85.3%</strong><span class="lang-en">Peak memory</span><span class="lang-zh">峰值显存变化</span></div>
+    </div>
+    <p class="core-note"><span class="lang-en">MDVD-108K · CoRE-UIR vs. BaryIR (Table 8). PSNR increased from 29.62 to 30.67 dB. Time per image fell from 265.58 to 22.44 ms and peak memory from 9.85 to 1.45 GB on one RTX 4090 with a batch size of 4.</span><span class="lang-zh">MDVD-108K · 与 BaryIR 对比（表 8）。PSNR 从 29.62 提升至 30.67 dB。在单张 RTX 4090 上，每批 4 张，平均单图耗时从 265.58 降至 22.44 ms，峰值显存从 9.85 降至 1.45 GB。</span></p>
+    <p><span class="lang-en">MDVD-108K covers six single and six compound degradations. Its 108,000 synthetic pairs support quantitative evaluation. The 500 real UAV images are for visual comparison only. On the four satellite tasks in <a href="https://github.com/colacomo/Ada4DIR">MDRS-Landsat</a>, the separately trained model averages 40.22 dB PSNR and 0.9426 SSIM (Table 4).</span><span class="lang-zh">MDVD-108K 覆盖 6 种单一退化和 6 种复合退化，包含 108,000 对合成样本，另有 500 张真实无人机影像仅用于定性比较。在 <a href="https://github.com/colacomo/Ada4DIR">MDRS-Landsat</a> 的四项卫星影像任务中，单独训练的模型平均 PSNR 为 40.22 dB，SSIM 为 0.9426（表 4）。</span></p>
+  </section>
+
+  <section id="method">
+    <h2><span class="lang-en">How the experts share the work</span><span class="lang-zh">专家如何分工</span></h2>
+    <p><span class="lang-en">The degradation prior encoder (DPE) reads the whole image and local crops using frozen CLIP features. Global feature modulation (GFM) uses this prior to align feature statistics. Inside each CoRE block, a dense expert processes every region. A prototype-guided router selects a few low-rank experts to correct the remaining local errors.</span><span class="lang-zh">退化先验编码器（DPE）用冻结的 CLIP 提取整图和局部特征。全局特征调制模块（GFM）根据先验调整特征统计量。每个 CoRE 模块都由一个稠密专家处理所有区域，再由原型引导的路由器为各区域选择少量低秩专家，补偿局部残差。</span></p>
+    <a class="core-architecture" href="framework.webp">
+      <img src="framework.webp" width="2200" height="1417" loading="lazy" alt="CoRE-UIR architecture with DPE, GFM and routed residual experts">
+      <i class="fas fa-search-plus" aria-hidden="true"></i> <span class="lang-en">Full-size architecture</span><span class="lang-zh">查看网络结构原图</span>
+    </a>
+  </section>
+
+  <section id="cite">
+    <div class="core-cite-head">
+      <h2><span class="lang-en">Citation</span><span class="lang-zh">引用</span></h2>
+      <button class="pub-btn" type="button" id="core-copy" aria-live="polite"><i class="fas fa-copy"></i><span class="lang-en">Copy BibTeX</span><span class="lang-zh">复制 BibTeX</span></button>
+    </div>
+    <p>{{ ref.container-title }}, {{ ref.volume }} (2026), 410–429<br>
+      <a href="https://doi.org/{{ ref.DOI }}">{{ ref.DOI }}</a> · <a href="https://arxiv.org/abs/2607.27898">arXiv</a>
+    </p>
+    <pre id="core-bib">{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}</pre>
+  </section>
+</div>
+<script src="{{ '/assets/js/navigation-hints.js' | relative_url }}" defer></script>
+<script src="core-uir.js" defer></script>
