@@ -10,22 +10,26 @@ chapters:
   - [results, Results, 结果]
   - [cite, Citation, 引用]
 units:
-  - [School of Geodesy and Geomatics, Wuhan University, 测绘学院, 武汉大学]
-  - [School of Remote Sensing Information and Engineering, Wuhan University, 遥感信息工程学院, 武汉大学]
-  - [School of Artificial Intelligence, Wuhan University, 人工智能学院, 武汉大学]
-  - [School of Computer Science, China University of Geosciences (Wuhan), 计算机学院, 中国地质大学（武汉）]
-  - [School of Computer Science and Artificial Intelligence, Zhengzhou University, 计算机与人工智能学院, 郑州大学]
+  - [School of Geodesy and Geomatics, Wuhan University, 测绘学院, 武汉大学, SGG, 测绘院]
+  - [School of Remote Sensing Information and Engineering, Wuhan University, 遥感信息工程学院, 武汉大学, SRSIE, 遥感院]
+  - [School of Artificial Intelligence, Wuhan University, 人工智能学院, 武汉大学, SAI, 人工智能学院]
+  - [School of Computer Science, China University of Geosciences (Wuhan), 计算机学院, 中国地质大学（武汉）, SCS, 计算机学院]
+  - [School of Computer Science and Artificial Intelligence, Zhengzhou University, 计算机与人工智能学院, 郑州大学, SCSAI, 计算机与人工智能学院]
 authors: [0, 0, 1, 3, 4, 2, 0]
 scenes:
   - [a, Suburbs, 城郊, Follow the road across the fields into the built-up area on the right., 沿着横穿农田的道路，观察右侧建筑群的轮廓。]
   - [b, Roads, 道路, Trace the curved road below the cloud. Compare the junction with the reference., 沿弯道看向云层下方，对照参考图中的路口。]
   - [c, Bare land, 裸地, Trace the dark diagonal ridge through the bright clouds and their shadows., 对照明亮的云层与云影，辨认斜穿画面的深色山脊。]
-  - [d, Farmland, 农田, Compare the large central field and the finer boundaries that disappear under dense cloud., 对照中央的大块农田，观察浓云下哪些细小田界未能恢复。]
+  - [d, Farmland, 农田, Trace the central field and compare its edges with the clear reference., 沿着中央田块的边缘，与无云参考图中的田界对照。]
 panels:
   - [cloudy, Cloudy optical, 有云光学, S2]
   - [sar, Radar, 雷达, S1]
   - [full, Prediction, 模型预测, Full]
   - [label, Clear reference, 无云参考, S2]
+rows:
+  - [sar, SAR, 雷达, S1 input, S1 输入]
+  - [cloudy, Cloudy, 有云光学, S2 input, S2 输入]
+  - [full, Full, Full, Prediction, 预测]
 coverage:
   - [0–20, 36.75, "0.960"]
   - [20–40, 33.73, 0.943]
@@ -41,10 +45,10 @@ coverage:
 <!doctype html>
 <html class="no-js" lang="en" data-theme="light" data-lang="en">
 <head>
-  {% assign preview_version = '?v=ecr1' %}
+  {% assign preview_version = '?v=ecr2' %}
   {% include head.html %}
   {% include head/custom.html %}
-  <link rel="stylesheet" href="ecrformer.css?v=1">
+  <link rel="stylesheet" href="ecrformer.css?v=2">
 </head>
 <body id="top">
 <nav>
@@ -77,7 +81,7 @@ coverage:
     <div class="units">
       <div class="lang-en"><sup>abc</sup> Wuhan University · <sup>d</sup> China University of Geosciences (Wuhan) · <sup>e</sup> Zhengzhou University · * Corresponding authors</div>
       <div class="lang-zh"><sup>abc</sup> 武汉大学 · <sup>d</sup> 中国地质大学（武汉） · <sup>e</sup> 郑州大学 · * 通讯作者</div>
-      {% for u in page.units %}<div id="unit-{{ forloop.index0 }}" hidden><span class="lang-en">{{ u[0] }}, {{ u[1] }}</span><span class="lang-zh">{{ u[3] }}{{ u[2] }}</span></div>{% endfor %}
+      {% for u in page.units %}<div id="unit-{{ forloop.index0 }}" hidden><span class="lang-en" title="{{ u[0] }}">{{ u[4] }}, {{ u[1] }}</span><span class="lang-zh" title="{{ u[2] }}">{{ u[3] }}{{ u[5] }}</span></div>{% endfor %}
     </div>
     <div class="resources">
       <a href="{{ pdf }}"><i class="fas fa-file-pdf"></i> <span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
@@ -113,31 +117,57 @@ coverage:
       {% endfor %}
     </div>
     <div class="caption" aria-live="polite">
-      {% for s in page.scenes %}<div data-info="{{ s[0] }}" {% unless s[0] == 'b' %}hidden{% endunless %}><a href="{{ pdf }}#page=8">Fig. 5{{ s[0] }} ↗</a> <span class="lang-en">{{ s[3] }}</span><span class="lang-zh">{{ s[4] }}</span></div>{% endfor %}
+      {% for s in page.scenes %}<div data-info="{{ s[0] }}" {% unless s[0] == 'b' %}hidden{% endunless %}><a href="{{ pdf }}#page=8">Fig. 5{{ s[0] }} · <span class="lang-en">PDF p. 8</span><span class="lang-zh">PDF 第 8 页</span> ↗</a> <span class="lang-en">{{ s[3] }}</span><span class="lang-zh">{{ s[4] }}</span></div>{% endfor %}
       <div class="guide"><span class="lang-en">Tap to zoom together · Drag or use arrow keys to pan</span><span class="lang-zh">点按联动放大 · 拖动或按方向键平移</span></div>
     </div>
   </section>
   <div class="source">
-    <span class="lang-en">Published SEN12MS-CR test scenes. All four views show the same patch. The first two views are inputs. The reference is a separate clear observation. Zoom enlarges the printed detail.</span>
-    <span class="lang-zh">来自论文的 SEN12MS-CR 测试样例。四幅图对应同一地块，前两幅为输入，参考图为另一次无云观测。放大仅展示论文原图细节。</span>
+    <span class="lang-en">Published SEN12MS-CR test scenes. All four views show the same patch. The first two views are inputs. The reference is a separate clear observation. Zoom all four views to compare the same location.</span>
+    <span class="lang-zh">来自论文的 SEN12MS-CR 测试样例。四幅图对应同一地块，前两幅为输入，参考图为另一次无云观测。联动放大可对照同一位置的细节。</span>
   </div>
 
   <section class="reading" id="method">
     <div class="kicker">01 &nbsp; / &nbsp; SDFL</div>
     <h2><span class="lang-en">Structure first, then texture</span><span class="lang-zh">先恢复结构，再还原纹理</span></h2>
-    <p class="lang-en">Radar sees field boundaries through clouds, but it cannot measure the missing optical colors. ECRformer combines two Sentinel-1 radar channels with 13 cloudy Sentinel-2 bands to predict 13 optical bands. Cross-covariance attention mixes channels. Multi-dilation windows capture both narrow roads and wider patterns of land use.</p>
-    <p class="lang-zh">雷达能穿透云层，勾勒农田边界，却无法直接测得被遮挡的光学色彩。ECRformer 融合 Sentinel-1 的两个雷达通道与 Sentinel-2 的 13 个有云光学波段，预测 13 个光学波段。交叉协方差注意力在通道间融合信息，多膨胀率窗口同时捕捉狭窄道路和大片农田的空间特征。</p>
-    <button id="network" aria-haspopup="dialog"><img src="network.webp" loading="lazy" width="2300" height="957" alt="ECRformer encoder, decoder and intermediate supervision"><i class="fas fa-expand"></i></button>
-    <div class="source"><a href="{{ pdf }}#page=4">Fig. 2 ↗</a> <span class="lang-en">Select the diagram to enlarge it.</span><span class="lang-zh">点按放大网络结构图。</span></div>
+    <p class="lang-en">Radar traces field boundaries through clouds. Clear parts of the optical image supply color and texture. ECRformer combines two Sentinel-1 radar channels with 13 cloudy Sentinel-2 bands to predict 13 optical bands. During training, the intermediate images along the bottom of the diagram guide the network.</p>
+    <p class="lang-zh">雷达能穿透云层，勾勒农田边界。光学影像的清晰区域提供色彩和纹理线索。ECRformer 融合 Sentinel-1 的两个雷达通道与 Sentinel-2 的 13 个有云光学波段，预测 13 个光学波段。训练时，图下方的中间输出用于分阶段监督。</p>
+    <button id="network" class="diagram" aria-haspopup="dialog"><img src="network.webp" loading="lazy" width="2300" height="957" alt="ECRformer encoder, decoder and intermediate supervision"><i class="fas fa-expand"></i></button>
+    <div class="source"><a href="{{ pdf }}#page=4">Fig. 2 · <span class="lang-en">PDF p. 4</span><span class="lang-zh">PDF 第 4 页</span> ↗</a> <span class="lang-en">Select the diagram to enlarge it.</span><span class="lang-zh">点按放大网络结构图。</span></div>
     <p class="lang-en">Semantic-Decoupled Feature Learning (SDFL) gives the encoder and decoder different training targets. The encoder emphasizes structural similarity (SSIM). The decoder gives more weight to pixel differences (L1) to refine texture. In <a href="{{ pdf }}#page=11">Table 4</a>, this order reached 33.37 dB PSNR, compared with 32.90 dB for the reverse order and 32.51 dB without auxiliary supervision.</p>
     <p class="lang-zh">语义解耦特征学习（SDFL）为编码器和解码器设置了不同的辅助监督。编码器侧重结构相似性（SSIM），解码器提高像素差异（L1）的权重来细化纹理。<a href="{{ pdf }}#page=11">表 4</a> 中，这种顺序的 PSNR 为 33.37 dB，反向监督为 32.90 dB，去掉辅助监督后为 32.51 dB。</p>
+
+    <h3 id="block-title"><span class="lang-en">Inside an ECRformer block</span><span class="lang-zh">一个 ECRformer 模块如何融合信息？</span></h3>
+    <p class="lang-en">Follow (a) → (b) → (c). The block first mixes channels, then gathers spatial context, then filters the combined features.</p>
+    <p class="lang-zh">按 (a) → (b) → (c) 阅读。模块先融合通道信息，再聚合不同尺度的空间线索，最后筛选融合后的特征。</p>
+    <button id="block" class="diagram" aria-haspopup="dialog">
+      <img src="block.webp" width="2125" height="1265" loading="lazy" alt="ECRformer Block · XCA → MDWA → SGFN">
+      <i aria-hidden="true" class="fas fa-expand"></i>
+    </button>
+    <div class="source">
+      <a href="{{ pdf }}#page=4">Fig. 3 · <span class="lang-en">PDF p. 4</span><span class="lang-zh">PDF 第 4 页</span> ↗</a>
+      <span class="lang-en">Architecture schematic. Select a step, then drag or use arrow keys to pan.</span><span class="lang-zh">模块结构示意。点选步骤后，拖动或按方向键平移。</span>
+    </div>
+    <div class="steps">
+      <button data-step="a" aria-haspopup="dialog">
+        <strong>(a) XCA <i class="fas fa-search-plus" aria-hidden="true"></i></strong>
+        <span class="lang-en">Cross-covariance attention mixes sensor features through the channel matrix.</span><span class="lang-zh">交叉协方差注意力通过通道关系矩阵融合雷达和光学特征。</span>
+      </button>
+      <button data-step="b" aria-haspopup="dialog">
+        <strong>(b) MDWA <i class="fas fa-search-plus" aria-hidden="true"></i></strong>
+        <span class="lang-en">Multi-dilation windows vary the spacing of samples to capture near and distant features.</span><span class="lang-zh">多膨胀率窗口通过改变采样点间距，兼顾近处和远处的结构。</span>
+      </button>
+      <button data-step="c" aria-haspopup="dialog">
+        <strong>(c) SGFN <i class="fas fa-search-plus" aria-hidden="true"></i></strong>
+        <span class="lang-en">At the dot, one branch gates the other by element-wise multiplication.</span><span class="lang-zh">在圆点处，两路特征逐元素相乘，其中一路控制另一路的信息通过量。</span>
+      </button>
+    </div>
   </section>
 
   <section class="reading" id="results">
     <div class="kicker">02 &nbsp; / &nbsp; <span class="lang-en">Paper results</span><span class="lang-zh">论文结果</span></div>
-    <h2><span class="lang-en">What does a smaller model give up?</span><span class="lang-zh">轻量模型的取舍</span></h2>
-    <p class="lang-en">On SEN12MS-CR, Light cuts the parameter count from 11.29 M to 3.70 M at a cost of 0.62 dB PSNR. Both models also transfer to <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a>, evaluated without retraining.</p>
-    <p class="lang-zh">在 SEN12MS-CR 上，Light 将参数量从 1129 万降到 370 万，PSNR 下降 0.62 dB。两个模型还直接在 <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a> 上做了跨域测试，未重新训练。</p>
+    <h2><span class="lang-en">How much compute does Light save?</span><span class="lang-zh">轻量版节省了多少计算量？</span></h2>
+    <p class="lang-en">Light uses 35.78 G FLOPs compared with 102.47 G for Full. On SEN12MS-CR, the two models reach 32.75 and 33.37 dB PSNR, respectively. The paper also reports cross-domain results on <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a>.</p>
+    <p class="lang-zh">Light 将计算量从 Full 的 102.47 G FLOPs 降至 35.78 G FLOPs。在 SEN12MS-CR 上，Light 和 Full 的 PSNR 分别为 32.75 和 33.37 dB。下表也列出两种模型在 <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a> 上的跨域测试结果。</p>
     <table>
       <thead><tr><th><span class="lang-en">Metric</span><span class="lang-zh">指标</span></th><th>EMRDM</th><th>Light</th><th>Full</th></tr></thead>
       <tbody>
@@ -151,13 +181,39 @@ coverage:
       </tbody>
     </table>
     <div class="source"><a href="{{ pdf }}#page=7">Table 1</a> · <a href="{{ pdf }}#page=13">Table 5</a> · PSNR (dB) · <span class="lang-en">Experiments on a server with four NVIDIA RTX 4090 GPUs. GPU hours measure training cost.</span><span class="lang-zh">实验服务器配备四张 NVIDIA RTX 4090。GPU 小时衡量训练成本。</span></div>
-    <h3><span class="lang-en">What remains hidden under thick cloud?</span><span class="lang-zh">浓云下还会丢失哪些细节？</span></h3>
-    <div class="coverage">
-      {% for bin in page.coverage %}<div><span>{{ bin[0] }}%</span><b>{{ bin[1] }}</b><small>{{ bin[2] }}</small></div>{% endfor %}
+    <h3 id="cloud-cover"><span class="lang-en">How much can radar reveal under dense cloud?</span><span class="lang-zh">云层越密，雷达还能揭示哪些结构？</span></h3>
+    <p class="lang-en">Each range shows a different scene. In (e), clouds fill almost the entire optical image. Trace the field boundaries from the SAR input to the Full prediction.</p>
+    <p class="lang-zh">每档云量展示一个场景。在 (e) 中，云层几乎覆盖整幅光学影像。沿着雷达图中的田块边界，可以在 Full 的预测中找到相应轮廓。</p>
+    <div class="cloud-card">
+      <div class="bar">
+        <strong>SEN12MS-CR · ECRformer</strong>
+        <span><i class="fas fa-search-plus" aria-hidden="true"></i> <span class="lang-en">Select a range to enlarge</span><span class="lang-zh">点选云量档位放大</span></span>
+      </div>
+      <div class="matrix">
+        <div class="axis">
+          <strong><span class="lang-en">Cloud cover</span><span class="lang-zh">云量</span></strong>
+          {% for row in page.rows %}
+          <span><b class="lang-en">{{ row[1] }}</b><b class="lang-zh">{{ row[2] }}</b><small class="lang-en">{{ row[3] }}</small><small class="lang-zh">{{ row[4] }}</small></span>
+          {% endfor %}
+          <span class="measure">PSNR (dB) ↑<br>SSIM ↑</span>
+        </div>
+        {% for bin in page.coverage %}
+        {% assign letter = 'abcde' | slice: forloop.index0 %}
+        <button class="bin" aria-haspopup="dialog" aria-describedby="bin-note">
+          <strong>({{ letter }}) {{ bin[0] }}%</strong>
+          {% for row in page.rows %}<img loading="lazy" width="256" height="256" src="cloud/{{ letter }}-{{ row[0] }}.jpg" alt="{{ row[1] }} · {{ row[3] }}">{% endfor %}
+          <span class="measure"><b>{{ bin[1] }}<span> dB</span></b><small><span>SSIM </span>{{ bin[2] }}</small></span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="source" id="bin-note">
+        <a href="{{ pdf }}#page=10">Fig. 7 · Table 2 · <span class="lang-en">PDF p. 10</span><span class="lang-zh">PDF 第 10 页</span> ↗</a>
+        <span class="lang-en">PSNR and SSIM are averages over all test patches in each range.</span>
+        <span class="lang-zh">PSNR 和 SSIM 为各档云量下测试样本的均值。</span>
+      </div>
     </div>
-    <div class="source"><a href="{{ pdf }}#page=10">Table 2 ↗</a> · SEN12MS-CR · Full · <span class="lang-en">Cloud cover / PSNR (dB) / SSIM</span><span class="lang-zh">云量 / PSNR（dB）/ SSIM</span></div>
-    <p class="lang-en">Across the lowest and highest cloud-cover groups, PSNR drops from 36.75 to 30.09 dB. Small field boundaries can disappear even when the large fields look plausible. Shifting the radar input also reduces accuracy (<a href="{{ pdf }}#page=14">Fig. 15</a>). Verify fine details against an independent observation.</p>
-    <p class="lang-zh">从最低云量组到最高云量组，PSNR 从 36.75 降至 30.09 dB。即使大块农田看似完整，细小的田界仍可能丢失。雷达输入的配准偏移也会降低精度（<a href="{{ pdf }}#page=14">图 15</a>）。使用细节前，应结合独立观测核对。</p>
+    <p class="lang-en">Full reaches 36.75 dB PSNR at 0–20% cloud cover and 30.09 dB at 80–100%, where EMRDM reaches 29.89 dB. Accurate alignment matters for tracing edges. In the registration experiment (<a href="{{ pdf }}#page=14">Fig. 15</a>), PSNR and SSIM decrease as the radar input shifts.</p>
+    <p class="lang-zh">云量为 0–20% 时，Full 的 PSNR 为 36.75 dB。云量为 80–100% 时，Full 达到 30.09 dB，EMRDM 为 29.89 dB。<a href="{{ pdf }}#page=14">图 15</a> 的配准实验还显示，随着雷达影像偏移增大，PSNR 和 SSIM 随之降低。</p>
   </section>
 
   <section class="reading" id="cite">
@@ -170,8 +226,34 @@ coverage:
   </section>
 </main>
 <footer class="reading"><a target="_self" href="{{ '/' | relative_url }}#{{ paper.id }}">← <span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span></a><a href="#top" target="_self"><span class="lang-en">Top</span><span class="lang-zh">顶部</span> ↑</a></footer>
-<dialog aria-label="ECRformer · Fig. 2"><form method="dialog"><button aria-label="Close">×</button></form><div tabindex="0"><img alt="ECRformer · Fig. 2" src="network.webp" loading="lazy"></div></dialog>
+<dialog id="figure-dialog" aria-labelledby="figure-name">
+  <div class="bar">
+    <strong id="figure-name"></strong>
+    <div class="tools">
+      <button id="fit"><span class="lang-en">Fit</span><span class="lang-zh">全图</span></button>
+      <button id="enlarge"><span class="lang-en">Detail</span><span class="lang-zh">细节</span></button>
+      <button class="close" autofocus><span class="lang-en" aria-label="Close">×</span><span class="lang-zh" aria-label="关闭">×</span></button>
+    </div>
+  </div>
+  <div class="diagram-scroll" tabindex="0"><img alt="" draggable="false"></div>
+</dialog>
+<dialog id="cloud-dialog" aria-labelledby="cloud-name">
+  <div class="bar">
+    <strong id="cloud-name" aria-live="polite"></strong>
+    <div class="tools">
+      <button id="prev"><span class="lang-en">Prev</span><span class="lang-zh">上一档</span></button>
+      <button id="next"><span class="lang-en">Next</span><span class="lang-zh">下一档</span></button>
+      <button class="close" autofocus><span class="lang-en" aria-label="Close">×</span><span class="lang-zh" aria-label="关闭">×</span></button>
+    </div>
+  </div>
+  <div class="triplet">
+    {% for row in page.rows %}
+    <figure><figcaption><span class="lang-en">{{ row[1] }} · {{ row[3] }}</span><span class="lang-zh">{{ row[2] }} · {{ row[4] }}</span></figcaption><img width="256" height="256" alt="{{ row[1] }}"></figure>
+    {% endfor %}
+  </div>
+  <div class="source"><span class="lang-en">Fig. 7 · SAR and cloudy optical inputs · ECRformer prediction</span><span class="lang-zh">图 7 · 雷达与有云光学输入 · ECRformer 预测</span></div>
+</dialog>
 {% include scripts.html %}
-<script defer src="ecrformer.js?v=1"></script>
+<script defer src="ecrformer.js?v=2"></script>
 </body>
 </html>

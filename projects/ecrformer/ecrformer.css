@@ -60,7 +60,7 @@ sup { margin-left:2px; font-size:.72em; font-weight:bold }
 .resources a { padding:10px 21px; color:var(--ink); border-radius:28px; font-size:16px; font-weight:700 }
 .resources a:first-child,.resources a:hover,.switch [aria-pressed=true],#zoom[aria-pressed=true],#copy { background:var(--ink); color:var(--paper); text-decoration:none }
 .resources i { margin-right:5px }
-section { scroll-margin-top:88px }
+section,h3[id] { scroll-margin-top:88px }
 .viewer { width:min(1120px,94%); border-radius:26px; margin:auto; padding:19px 22px 18px; }
 .switch { gap:2px; background:var(--base); border-radius:27px; padding:3px; font-size:15px }
 .tools { gap:12px }
@@ -74,7 +74,14 @@ section { scroll-margin-top:88px }
 .zoomed .tile { touch-action:none; cursor:grab }
 .zoomed .tile:active { cursor:grabbing }
 .zoomed .tile img { transform:scale(2) }
-.caption { gap:8px; flex-wrap:wrap }
+.caption { display:grid; grid-template-columns:1fr auto; gap:8px }
+.caption [data-info] { grid-area:1/1 }
+.caption [data-info][hidden] { display:block!important; visibility:hidden }
+.guide { grid-area:1/2 }
+@media(max-width:1000px) {
+  .caption { grid-template-columns:1fr }
+  .guide { grid-area:2/1 }
+}
 .caption a,.source a { margin-right:5px }
 .guide { font-size:13px }
 .source { margin:13px auto 0; line-height:1.5 }
@@ -84,27 +91,16 @@ h2,h3 { color:var(--ink); letter-spacing:-.03em; text-wrap:balance; line-height:
 h2 { margin:10px 0 18px; font-size:clamp(31px,4vw,48px) }
 h3 { font-size:clamp(23px,3vw,32px); margin:42px 0 18px }
 .reading p { line-height:1.65; font-size:18px; margin:20px 0 }
-#network { display:block; position:relative; background:white; padding:14px; border-radius:16px; box-shadow:var(--shadow); cursor:zoom-in; width:100% }
-#network img { width:100%; height:auto; display:block; margin:0 }
-#network i { position:absolute; top:6px; right:6px; padding:9px; border-radius:50%; background:#123641; color:#fff }
-dialog { width:min(96vw,1650px); padding:0; border:0; background:#fff; color:#123641; border-radius:18px }
-dialog::backdrop { background:#061318c4 }
-dialog form { margin:0; padding:0; text-align:right; background:white }
-dialog button { width:44px; font-size:30px; line-height:42px }
-dialog div { overflow:auto; max-height:75dvh }
-dialog img { min-width:1040px; width:100%; height:auto; display:block; max-width:none; margin:0 }
-body:has(dialog[open]) { overflow:hidden }
-table,.coverage,pre { background:var(--paper); border-radius:16px; box-shadow:var(--shadow); font-variant-numeric:tabular-nums }
+.diagram { display:block; position:relative; background:white; padding:14px; border-radius:16px; box-shadow:var(--shadow); cursor:zoom-in; width:100% }
+.diagram img { width:100%; height:auto; display:block; margin:0 }
+.diagram i { position:absolute; top:-6px; right:-6px; padding:9px; border-radius:50%; background:#123641; color:#fff }
+table,pre { background:var(--paper); border-radius:16px; box-shadow:var(--shadow); font-variant-numeric:tabular-nums }
 table { display:table; width:100%; border-collapse:separate; border-spacing:0; margin:0; font-size:16px; overflow:hidden }
 table :is(thead,tbody,tr,td,th) { background:transparent; border:none; color:inherit }
 table :is(td,th) { padding:11px 16px; text-align:right; line-height:1.4 }
 table th:first-child { text-align:left }
 table tr:not(:last-child)>* { border-bottom:1px solid var(--rule) }
 table thead,table tr>:last-child { background:var(--wash); color:var(--accent); font-weight:bold }
-.coverage { display:grid; grid-template-columns:repeat(5,1fr); padding:18px 0; text-align:center; font-size:15px }
-.coverage div+div { border-left:1px solid var(--rule) }
-.coverage b { display:block; color:var(--accent); font-size:26px }
-.coverage small { font-size:14px; color:var(--muted) }
 pre#bib { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.6 monospace; padding:22px; color:var(--text); margin:18px 0 0 }
 footer.reading { margin-top:48px; padding:25px 0 40px; border-top:1px solid var(--rule) }
 @media(max-width:880px) {
@@ -140,20 +136,110 @@ footer.reading { margin-top:48px; padding:25px 0 40px; border-top:1px solid var(
   .reading p { font-size:16px }
   table { font-size:13px }
   table :is(th,td) { padding:9px 4px }
-  .coverage,.coverage small { font-size:12px }
-  .coverage b { font-size:18px }
-  #network { padding:5px }
+  .diagram { padding:5px }
   #copy { font-size:14px }
   pre#bib { font-size:12px; padding:14px }
-  section { scroll-margin-top:94px }
+  section,h3[id] { scroll-margin-top:94px }
 }
 @media(max-width:370px) {
   .resources i,.panels small { display:none }
-  .scenes button,.coverage { font-size:11px }
-  .coverage b { font-size:15px }
+  .scenes button { font-size:11px }
   table { font-size:12px }
+}
+/* Keep the diagram key visible and the expanded figure scrollable. */
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px }
+.steps button { border:1px solid var(--rule); border-radius:14px; padding:14px; text-align:left; background:var(--paper); font-size:15px; align-content:start }
+.steps strong { display:block; color:var(--ink); margin-bottom:6px; font-size:17px }
+.steps strong::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; background:#8cb679 }
+.steps button:nth-child(2) strong::before { background:#83a6d7 }
+.steps button:nth-child(3) strong::before { background:#db8f97 }
+.steps i { float:right; font-size:13px; color:var(--muted); margin-top:6px }
+dialog { width:min(96vw,1500px); padding:0; border:0; background:var(--paper); color:var(--ink); border-radius:18px; box-shadow:var(--shadow); max-height:94dvh }
+dialog::backdrop { background:#061318c4; backdrop-filter:blur(3px) }
+dialog .bar { padding:8px 12px 8px 18px; font-size:17px }
+dialog .tools { gap:5px; width:auto }
+dialog button { min-width:42px; height:42px; padding:0 10px; font-size:14px; background:var(--wash); border-radius:24px; font-weight:650 }
+dialog button.close { font-size:26px; line-height:1; background:transparent }
+dialog button:disabled { opacity:.45; cursor:default }
+.diagram-scroll { scroll-behavior:auto; background:white; overflow:auto; max-height:80dvh; overscroll-behavior:contain }
+.diagram-scroll img { display:block; max-width:none; width:100%; height:auto; user-select:none; margin:auto }
+.diagram-scroll.detail { cursor:grab }
+.diagram-scroll:active { cursor:grabbing }
+.diagram-scroll:focus-visible { outline-offset:-4px }
+html:has(dialog[open]) { overflow:hidden }
+#cloud-dialog { width:min(94vw,960px); padding-bottom:14px }
+.triplet { display:flex; gap:12px; padding-inline:16px }
+.triplet figure { display:block; flex:1; min-width:0; text-align:center }
+.triplet figcaption { margin:0 0 6px; color:var(--text); font:inherit; font-weight:600 }
+.triplet img { display:block; border-radius:10px; width:100%; height:auto; margin:0 }
+#cloud-dialog .source { text-align:center; margin:12px 10px 0 }
+.cloud-card { background:var(--paper); box-shadow:var(--shadow); border-radius:20px; padding:18px; font-variant-numeric:tabular-nums }
+.cloud-card .bar { gap:3px; color:var(--muted); font-size:14px; margin:0 3px 10px }
+.cloud-card .bar strong { color:var(--accent); font-size:16px }
+.matrix { display:grid; grid-template-columns:94px repeat(5,minmax(0,1fr)); gap:4px }
+.bin,.axis { display:grid; grid-template-rows:34px repeat(3,1fr) 62px; gap:6px; align-items:center; padding:4px; border-radius:12px; color:var(--ink) }
+.axis { text-align:left; font-size:15px }
+.axis span { line-height:1.4 }
+.axis small,.bin small { display:block; color:var(--muted); font-size:13px }
+.bin { text-align:center; cursor:zoom-in; background:var(--base); position:relative }
+.bin img { width:100%; aspect-ratio:1; height:auto; border-radius:7px; margin:0 }
+.measure { border-top:1px solid var(--rule); padding-top:8px; font-size:14px }
+.bin .measure b { color:var(--accent); font-size:18px }
+.bin .measure span { display:none }
+.bin small { font-size:15px }
+#bin-note { margin:14px 3px 1px }
+@media(max-width:740px) {
+  .steps { grid-template-columns:1fr; gap:8px }
+  .steps button { padding:10px 13px }
+  .steps strong { margin-bottom:2px }
+  .cloud-card { padding:12px }
+  .matrix { display:block }
+  .bin,.axis { width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto; gap:5px; font-size:14px; padding:6px }
+  .axis { text-align:center; font-size:14px }
+  .axis strong,.axis .measure { display:none }
+  .bin { margin-top:8px }
+  .bin strong,.bin .measure { grid-row:1; grid-column:1 / -1 }
+  .bin strong { justify-self:start }
+  .bin .measure { border:none; padding:0; justify-self:end }
+  .bin .measure span,.bin .measure small { display:inline }
+  .bin .measure b,.bin .measure small { font-size:13px }
+  .bin .measure small { margin-left:8px }
+}
+@media(max-width:600px) {
+  .triplet { flex-direction:column; gap:6px; padding:0 9px }
+  .triplet figure { display:flex; align-items:center; justify-content:center; gap:10px }
+  .triplet figcaption { width:82px; font-size:13px; text-align:left }
+  .triplet img { width:min(22dvh,54vw); height:auto }
+  dialog .bar { padding:7px 10px; font-size:14px; gap:0; flex-wrap:nowrap }
+  dialog button { padding-inline:7px; font-size:13px }
+  .diagram i { font-size:12px; padding:7px }
+  .cloud-card .bar { font-size:13px; margin-bottom:4px }
+  .cloud-card .bar strong { font-size:14px }
+}
+@media(max-width:370px) {
+  .bin,.axis { font-size:12px }
+  dialog .bar { font-size:13px }
+  dialog button { min-width:36px; padding-inline:5px; font-size:12px }
+  .bin .measure b,.bin .measure small,.axis small { font-size:11px }
+}
+.chapters { position:relative; isolation:isolate }
+.chapters::before { content:""; position:absolute; inset:0 auto 0 0; border-radius:24px; background:var(--wash); z-index:-1; width:var(--tab-w,0); transform:translateX(var(--tab-x,0)); transition:transform var(--switch-motion),width var(--switch-motion) }
+.chapters a[aria-current] { background:transparent; color:var(--accent) }
+@media(hover:hover) {
+  .steps button:hover,.bin:hover,dialog button:not(:disabled):hover { background:var(--wash); box-shadow:inset 0 0 0 1px var(--accent) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  button:not(.tile),.resources a,.chapters a { transition:background-color var(--hover-motion),color var(--hover-motion),box-shadow var(--hover-motion),transform var(--switch-motion) }
+  button:not(.tile):active,.resources a:active,.chapters a:active { transform:scale(.97); transition-duration:80ms }
+  .tile img { transition:transform var(--switch-motion) }
+  dialog,dialog::backdrop { transition:opacity 160ms ease-in,display 160ms allow-discrete,overlay 160ms allow-discrete; opacity:0 }
+  dialog[open],dialog[open]::backdrop { opacity:1; transition:opacity 200ms ease-out }
+  dialog[open] { animation:open-figure 260ms cubic-bezier(.22,1,.36,1) }
+  @starting-style { dialog[open],dialog[open]::backdrop { opacity:0 } }
+  @keyframes open-figure { from { transform:translateY(10px) scale(.98) } }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
-  * { transition:none!important; animation:none!important }
+  *,*::before,*::after,dialog::backdrop { transition:none!important; animation:none!important }
 }
