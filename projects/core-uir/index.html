@@ -6,10 +6,16 @@ seo_title: CoRE-UIR | All-in-One Remote Sensing Image Restoration
 description: Compare CoRE-UIR restoration results on UAV and satellite images and access the ISPRS paper, source code, checkpoints and MDVD-108K dataset.
 chapters:
   - [compare, Examples, 样例]
+  - [overview, Overview, 总览]
   - [method, Method, 方法]
   - [results, Results, 结果]
   - [resources, Resources, 资源]
   - [cite, BibTeX, 引用]
+affiliations:
+  - [School of Geodesy and Geomatics, 测绘学院]
+  - [School of Artificial Intelligence, 人工智能学院]
+  - ["State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing", 测绘遥感信息工程国家重点实验室]
+author_units: [0, 0, 0, 0, 0, 0, 1, 2]
 samples:
   - {id: dust, en: Dust, zh: 沙尘, fig: 6, detail: 'Look at the color of the courts.', detail_zh: '观察球场和跑道的颜色。'}
   - {id: rain, en: Rain, zh: 雨纹, fig: 6, detail: 'Trace the railing through the rain.', detail_zh: '沿着雨中的桥面辨认栏杆。'}
@@ -27,7 +33,7 @@ samples:
 <!doctype html>
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
 <head>
-  {% assign preview_version = '?v=2' %}
+  {% assign preview_version = '?v=3' %}
   {% include head.html %}
   {% include head/custom.html %}
 </head>
@@ -72,9 +78,16 @@ samples:
         <span class="lang-en">Prior-Guided Common and Residual Experts for Efficient All-in-One Remote Sensing Image Restoration</span>
         <span class="lang-zh">先验引导的通用与残差专家模型<br>面向高效一体化遥感图像复原</span>
       </h1>
-      <div class="authors" lang="en">
+      <div class="authors">
         {% for author in ref.author %}
-          <span>{% if forloop.first %}<a href="{{ '/' | relative_url }}">{% endif %}{{ author[1] }} {{ author[0] }}{% if forloop.first %}</a>{% endif %}{% if paper.display.author_roles.corresponding contains forloop.index %}<sup>*</sup>{% endif %}{% unless forloop.last %},{% endunless %}</span>
+          {% assign unit = page.author_units[forloop.index0] %}
+          {% assign org = page.affiliations[unit] %}
+          <span class="author">
+            <button lang="en" aria-describedby="unit-{{ forloop.index }}">{{ author[1] }} {{ author[0] }}{% if paper.display.author_roles.corresponding contains forloop.index %}<sup>*</sup>{% endif %}</button>{% unless forloop.last %},{% endunless %}
+            <span class="unit" id="unit-{{ forloop.index }}" role="tooltip" hidden>
+              <span class="lang-en">{{ org[0] }}<br>Wuhan University</span><span class="lang-zh">武汉大学{{ org[1] }}</span>
+            </span>
+          </span>
         {% endfor %}
       </div>
       <div class="affiliation"><span class="lang-en">Wuhan University &nbsp; · &nbsp; * Corresponding author</span><span class="lang-zh">武汉大学 &nbsp; · &nbsp; * 通讯作者</span></div>
@@ -136,17 +149,29 @@ samples:
     </section>
   </div>
 
-  <section class="chapter wide" id="method">
+  <section class="chapter wide" id="overview">
     <div class="reading">
-      <div class="eyebrow"><span class="lang-en">01 &nbsp; / &nbsp; Method</span><span class="lang-zh">01 &nbsp; / &nbsp; 方法</span></div>
+      <div class="eyebrow"><span class="lang-en">Overview</span><span class="lang-zh">总览</span></div>
       <h2><span class="lang-en">What can different degradations share?</span><span class="lang-zh">不同退化的复原任务能共享什么？</span></h2>
       <p class="lang-en">Dust changes the color of an entire scene. Rain obscures individual edges. Both images still need a model that can recover structure. CoRE-UIR shares that work across tasks and assigns the remaining corrections to a few specialists.</p>
       <p class="lang-zh">沙尘会改变整幅图的色调，雨纹则会遮挡局部边缘。两种情况下，模型都需要恢复地物结构。CoRE-UIR 让所有任务共享这部分计算，再交给少量专家补偿各自的残差。</p>
     </div>
-    <figure class="architecture">
-      <a href="framework.webp"><img src="framework.webp" width="2200" height="1417" alt="CoRE-UIR network with DPE, GFM and a common expert alongside routed residual experts" loading="lazy"></a>
-      <figcaption><a href="framework.webp"><i class="fas fa-search-plus"></i> <span class="lang-en">Full size</span><span class="lang-zh">查看原图</span></a><span class="lang-en">Fig. 1 &nbsp; The same degradation prior guides global modulation and local expert selection.</span><span class="lang-zh">图 1 &nbsp; 同一退化先验引导全局调制和局部专家选择。</span></figcaption>
+    <figure class="overview media">
+      <a href="banner.png" id="expand" aria-haspopup="dialog">
+        <img src="banner.png" loading="lazy" width="2804" height="561" alt="CoRE-UIR handles fog, dust, rain, low light, motion blur and defocus blur">
+        <span><i class="fas fa-expand"></i> <span class="lang-en">Explore diagram</span><span class="lang-zh">放大查看</span></span>
+      </a>
+      <figcaption><span class="lang-en"><strong>Method illustration.</strong> These six degradation types illustrate the model’s scope. The examples above come from separate UAV and satellite experiments.</span><span class="lang-zh"><strong>方法示意图。</strong>图中列出六类输入退化，上方交互样例则选自无人机与卫星实验，两者并非一一对应。</span></figcaption>
     </figure>
+  </section>
+
+  <section class="chapter wide" id="method">
+    <div class="reading">
+      <div class="eyebrow"><span class="lang-en">Method</span><span class="lang-zh">方法</span></div>
+      <h2><span class="lang-en">One backbone, two expert paths</span><span class="lang-zh">一个主干，两条专家路径</span></h2>
+      <p class="lang-en">CoRE-UIR uses the same degradation prior to adjust the full scene and to select experts for individual regions.</p>
+      <p class="lang-zh">CoRE-UIR 用同一退化先验调整全局特征，并为局部区域选择专家。</p>
+    </div>
     <div class="steps">
       <div>
         <h3><span class="lang-en">Read the scene</span><span class="lang-zh">感知退化</span></h3>
@@ -164,25 +189,35 @@ samples:
         <p class="lang-zh">原型引导的路由器为各区域选择低秩专家，将加权后的残差叠加到通用专家输出上。无人机模型每次从六个残差专家中选择三个。</p>
       </div>
     </div>
+    <figure class="architecture media">
+      <a href="framework.webp"><img src="framework.webp" width="2200" height="1417" alt="CoRE-UIR network with DPE, GFM and a common expert alongside routed residual experts" loading="lazy"></a>
+      <figcaption><a href="framework.webp"><i class="fas fa-search-plus"></i> <span class="lang-en">Full size</span><span class="lang-zh">查看原图</span></a><span class="lang-en">Fig. 1 &nbsp; The same degradation prior guides global modulation and local expert selection.</span><span class="lang-zh">图 1 &nbsp; 同一退化先验引导全局调制和局部专家选择。</span></figcaption>
+    </figure>
   </section>
 
   <section class="chapter wide" id="results">
     <div class="reading">
-      <div class="eyebrow"><span class="lang-en">02 &nbsp; / &nbsp; Results</span><span class="lang-zh">02 &nbsp; / &nbsp; 实验结果</span></div>
-      <h2><span class="lang-en">What changes in a real scene?</span><span class="lang-zh">在真实场景中，哪些细节变得可见？</span></h2>
+      <div class="eyebrow"><span class="lang-en">Real-world results</span><span class="lang-zh">实拍结果</span></div>
+      <h2><span class="lang-en">A closer look at low-light traffic</span><span class="lang-zh">看清暗处的车流</span></h2>
       <p class="lang-en">Look just above the nearest cars. In this low-light drone image, the restored crop separates the orange cones from the road and makes the vehicles behind them easier to distinguish.</p>
       <p class="lang-zh">观察近处车辆的上方。这张低照度无人机影像经过复原后，橙色锥桶与路面更容易区分，锥桶后方的车辆也更清晰。</p>
     </div>
-    <figure class="real">
+    <figure class="real media">
       <div><img src="traffic-scene.png" width="598" height="598" loading="lazy" alt="Low-light UAV scene"><span class="lang-en">Full scene</span><span class="lang-zh">实拍全景</span></div>
       <div><img src="traffic-input.png" width="285" height="285" alt="Low-light traffic detail"><span class="lang-en">Input crop</span><span class="lang-zh">输入局部</span></div>
       <div><img src="traffic-ours.png" width="285" height="285" alt="Restored traffic detail">CoRE-UIR</div>
       <figcaption><a href="{{ pdf }}#page=11"><span class="lang-en">Fig. 9</span><span class="lang-zh">图 9</span> ↗</a><span class="lang-en">MDVD-108K includes 500 real UAV images without clean references. These examples support visual assessment only.</span><span class="lang-zh">MDVD-108K 中的 500 张实拍无人机影像没有无退化参考图，仅用于定性比较。</span></figcaption>
     </figure>
     <div class="reading">
+      <div class="eyebrow"><span class="lang-en">Benchmark</span><span class="lang-zh">量化评测</span></div>
       <h2><span class="lang-en">Quality and inference cost</span><span class="lang-zh">复原质量与推理成本</span></h2>
-      <p class="lang-en">MDVD-108K contains 108,000 synthetic pairs across six single and six compound degradations. On its paired test set, CoRE-UIR gains <strong>1.05 dB</strong> in average PSNR over BaryIR while running <strong>11.83× faster</strong> and using <strong>85.3% less</strong> peak GPU memory.</p>
-      <p class="lang-zh">MDVD-108K 包含 108,000 对合成样本，覆盖六种单一退化和六种复合退化。在配对测试集上，相比 BaryIR，CoRE-UIR 平均 PSNR 提升 <strong>1.05 dB</strong>，推理加速 <strong>11.83 倍</strong>，峰值显存降低 <strong>85.3%</strong>。</p>
+      <p class="lang-en">MDVD-108K contains 108,000 synthetic pairs across six single and six compound degradations. Here is how CoRE-UIR compares with BaryIR on the paired test set.</p>
+      <p class="lang-zh">MDVD-108K 包含 108,000 对合成样本，覆盖六种单一退化和六种复合退化。以下为 CoRE-UIR 相比 BaryIR 在配对测试集上的变化。</p>
+      <div class="metrics media">
+        <div><strong>+1.05 <small>dB</small></strong><span class="lang-en">Average PSNR</span><span class="lang-zh">平均 PSNR</span></div>
+        <div><strong>11.83×</strong><span class="lang-en">Inference speedup</span><span class="lang-zh">推理加速比</span></div>
+        <div><strong>−85.3%</strong><span class="lang-en">Peak GPU memory</span><span class="lang-zh">峰值显存</span></div>
+      </div>
       <table>
         <caption>MDVD-108K &nbsp;·&nbsp; <a href="{{ pdf }}#page=15"><span class="lang-en">Table 8</span><span class="lang-zh">表 8</span> ↗</a></caption>
         <thead><tr><th scope="col"><span class="lang-en">Metric</span><span class="lang-zh">指标</span></th><th scope="col">BaryIR</th><th scope="col">CoRE-UIR</th></tr></thead>
@@ -202,17 +237,18 @@ samples:
   </section>
 
   <section class="chapter reading" id="resources">
-    <div class="eyebrow"><span class="lang-en">03 &nbsp; / &nbsp; Resources</span><span class="lang-zh">03 &nbsp; / &nbsp; 资源</span></div>
+    <div class="eyebrow"><span class="lang-en">Resources</span><span class="lang-zh">资源</span></div>
     <h2><span class="lang-en">Reproduce the experiments</span><span class="lang-zh">复现实验</span></h2>
     <p class="lang-en">Choose a benchmark and use its matching DPE and restoration checkpoints. The <a href="{{ repo }}#-quick-start">evaluation guide</a> includes the commands for both configurations.</p>
     <p class="lang-zh">先选择基准，再配对使用该基准的 DPE 和复原模型权重。两套配置的运行命令均见<a href="{{ repo }}#-quick-start">评测指南</a>。</p>
-    <div class="downloads">
+    <div class="downloads media">
       <div><strong>MDVD-108K</strong> <a href="{{ dataset }}"><span class="lang-en">UAV data</span><span class="lang-zh">无人机数据</span> ↗</a><a href="{{ repo }}/blob/main/configs/core_uir_mdvd.yml"><span class="lang-en">Config</span><span class="lang-zh">配置</span> ↗</a></div>
       <div><strong>MDRS-Landsat</strong> <a href="https://github.com/colacomo/Ada4DIR"><span class="lang-en">Satellite data</span><span class="lang-zh">卫星数据</span> ↗</a><a href="{{ repo }}/blob/main/configs/core_uir_mdrs.yml"><span class="lang-en">Config</span><span class="lang-zh">配置</span> ↗</a></div>
       <div><strong>CoRE-UIR</strong> <a href="{{ model }}/tree/main"><span class="lang-en">Checkpoints</span><span class="lang-zh">模型权重</span> ↗</a><a href="{{ repo }}"><span class="lang-en">Code</span><span class="lang-zh">代码</span> ↗</a></div>
     </div>
   </section>
   <section class="chapter reading" id="cite">
+    <div class="eyebrow">BibTeX</div>
     <div class="cite-head">
       <h2><span class="lang-en">Citation</span><span class="lang-zh">引用</span></h2>
       <button id="copy" aria-live="polite"><i class="fas fa-copy"></i> <span class="lang-en">Copy BibTeX</span><span class="lang-zh">复制 BibTeX</span></button>
@@ -225,7 +261,25 @@ samples:
   <a href="{{ '/' | relative_url }}" target="_self"><span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span> ↗</a>
   <a href="#top" target="_self"><span class="lang-en">Back to top</span><span class="lang-zh">回到顶部</span> ↑</a>
 </footer>
+<dialog id="diagram" aria-labelledby="diagram-title">
+  <div class="dialog-bar">
+    <h3 id="diagram-title"><span class="lang-en">Method illustration</span><span class="lang-zh">方法示意图</span></h3>
+    <button id="minus" aria-label="Zoom out / 缩小"><i class="fas fa-minus"></i></button>
+    <button id="fit"><span class="lang-en">Fit</span><span class="lang-zh">全图</span></button>
+    <button id="plus" aria-label="Zoom in / 放大"><i class="fas fa-plus"></i></button>
+    <button id="dismiss" autofocus aria-label="Close / 关闭"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="pan" tabindex="0" role="region" aria-labelledby="diagram-title">
+    <img src="banner.png" loading="lazy" width="2804" height="561" alt="CoRE-UIR method" draggable="false">
+  </div>
+  <div class="jump">
+    <button data-position="0"><span class="lang-en">Inputs</span><span class="lang-zh">输入</span></button>
+    <button data-position=".5"><span class="lang-en">Overview</span><span class="lang-zh">总览</span></button>
+    <button data-position="1"><span class="lang-en">Experts</span><span class="lang-zh">专家</span></button>
+  </div>
+  <p class="note"><span class="lang-en">Drag to pan or choose a detail. Use + and − to zoom.</span><span class="lang-zh">拖动查看细节，或点选上方区域。使用 + 和 − 缩放。</span></p>
+</dialog>
 {% include scripts.html %}
-<script src="core-uir.js?v=2" defer></script>
+<script src="core-uir.js?v=3" defer></script>
 </body>
 </html>
