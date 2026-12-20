@@ -6,7 +6,6 @@ seo_title: CoRE-UIR | All-in-One Remote Sensing Image Restoration
 description: Compare CoRE-UIR restoration results on UAV and satellite images and access the ISPRS paper, source code, checkpoints and MDVD-108K dataset.
 chapters:
   - [compare, Examples, 样例]
-  - [overview, Overview, 总览]
   - [method, Method, 方法]
   - [results, Results, 结果]
   - [resources, Resources, 资源]
@@ -33,7 +32,7 @@ samples:
 <!doctype html>
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
 <head>
-  {% assign preview_version = '?v=3' %}
+  {% assign preview_version = '?v=4' %}
   {% include head.html %}
   {% include head/custom.html %}
 </head>
@@ -149,28 +148,12 @@ samples:
     </section>
   </div>
 
-  <section class="chapter wide" id="overview">
-    <div class="reading">
-      <div class="eyebrow"><span class="lang-en">Overview</span><span class="lang-zh">总览</span></div>
-      <h2><span class="lang-en">What can different degradations share?</span><span class="lang-zh">不同退化的复原任务能共享什么？</span></h2>
-      <p class="lang-en">Dust changes the color of an entire scene. Rain obscures individual edges. Both images still need a model that can recover structure. CoRE-UIR shares that work across tasks and assigns the remaining corrections to a few specialists.</p>
-      <p class="lang-zh">沙尘会改变整幅图的色调，雨纹则会遮挡局部边缘。两种情况下，模型都需要恢复地物结构。CoRE-UIR 让所有任务共享这部分计算，再交给少量专家补偿各自的残差。</p>
-    </div>
-    <figure class="overview media">
-      <a href="banner.png" id="expand" aria-haspopup="dialog">
-        <img src="banner.png" loading="lazy" width="2804" height="561" alt="CoRE-UIR handles fog, dust, rain, low light, motion blur and defocus blur">
-        <span><i class="fas fa-expand"></i> <span class="lang-en">Explore diagram</span><span class="lang-zh">放大查看</span></span>
-      </a>
-      <figcaption><span class="lang-en"><strong>Method illustration.</strong> These six degradation types illustrate the model’s scope. The examples above come from separate UAV and satellite experiments.</span><span class="lang-zh"><strong>方法示意图。</strong>图中列出六类输入退化，上方交互样例则选自无人机与卫星实验，两者并非一一对应。</span></figcaption>
-    </figure>
-  </section>
-
   <section class="chapter wide" id="method">
     <div class="reading">
       <div class="eyebrow"><span class="lang-en">Method</span><span class="lang-zh">方法</span></div>
       <h2><span class="lang-en">One backbone, two expert paths</span><span class="lang-zh">一个主干，两条专家路径</span></h2>
-      <p class="lang-en">CoRE-UIR uses the same degradation prior to adjust the full scene and to select experts for individual regions.</p>
-      <p class="lang-zh">CoRE-UIR 用同一退化先验调整全局特征，并为局部区域选择专家。</p>
+      <p class="lang-en">Dust changes the color of an entire scene. Rain obscures individual edges. CoRE-UIR shares the work of recovering structure across tasks, then selects specialists to correct local errors.</p>
+      <p class="lang-zh">沙尘会改变整幅图的色调，雨纹则会遮挡局部边缘。CoRE-UIR 让不同任务共享恢复地物结构的计算，再选择少量专家补偿局部残差。</p>
     </div>
     <div class="steps">
       <div>
@@ -261,25 +244,7 @@ samples:
   <a href="{{ '/' | relative_url }}" target="_self"><span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span> ↗</a>
   <a href="#top" target="_self"><span class="lang-en">Back to top</span><span class="lang-zh">回到顶部</span> ↑</a>
 </footer>
-<dialog id="diagram" aria-labelledby="diagram-title">
-  <div class="dialog-bar">
-    <h3 id="diagram-title"><span class="lang-en">Method illustration</span><span class="lang-zh">方法示意图</span></h3>
-    <button id="minus" aria-label="Zoom out / 缩小"><i class="fas fa-minus"></i></button>
-    <button id="fit"><span class="lang-en">Fit</span><span class="lang-zh">全图</span></button>
-    <button id="plus" aria-label="Zoom in / 放大"><i class="fas fa-plus"></i></button>
-    <button id="dismiss" autofocus aria-label="Close / 关闭"><i class="fas fa-times"></i></button>
-  </div>
-  <div class="pan" tabindex="0" role="region" aria-labelledby="diagram-title">
-    <img src="banner.png" loading="lazy" width="2804" height="561" alt="CoRE-UIR method" draggable="false">
-  </div>
-  <div class="jump">
-    <button data-position="0"><span class="lang-en">Inputs</span><span class="lang-zh">输入</span></button>
-    <button data-position=".5"><span class="lang-en">Overview</span><span class="lang-zh">总览</span></button>
-    <button data-position="1"><span class="lang-en">Experts</span><span class="lang-zh">专家</span></button>
-  </div>
-  <p class="note"><span class="lang-en">Drag to pan or choose a detail. Use + and − to zoom.</span><span class="lang-zh">拖动查看细节，或点选上方区域。使用 + 和 − 缩放。</span></p>
-</dialog>
 {% include scripts.html %}
-<script src="core-uir.js?v=3" defer></script>
+<script src="core-uir.js?v=4" defer></script>
 </body>
 </html>

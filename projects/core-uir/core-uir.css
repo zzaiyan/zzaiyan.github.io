@@ -105,7 +105,7 @@ nav {
   border-radius: 22px;
   color: var(--secondary);
 }
-#chapters a:hover, .jump button:hover { background: var(--tint); text-decoration: none; }
+#chapters a:hover { background: var(--tint); text-decoration: none; }
 #chapters a[aria-current] {
   background: color-mix(in srgb, var(--sea) 14%, transparent);
   color: var(--ink);
@@ -298,23 +298,6 @@ figcaption small { display: block; font-size: 12px; margin-top: 3px; letter-spac
   margin: 0 10px 4px 0;
   background: currentColor;
 }
-.overview { margin: 26px auto 0; }
-#expand { position: relative; cursor: zoom-in; }
-#expand > span {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  position: absolute;
-  top: calc(100% + 11px);
-  right: 0;
-  padding: 7px 12px;
-  border-radius: 20px;
-  background: var(--tint);
-  color: var(--blue);
-  font-size: 13px;
-}
-#expand:hover { text-decoration: none; }
-.overview figcaption { padding-right: 162px; min-height: 36px; }
 .eyebrow { margin-bottom: 12px; font-size: 13px; color: var(--sea); font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
 .chapter p { text-wrap: pretty; font-size: 18px; line-height: 1.62; margin-top: 18px; color: var(--color-secondary); }
 .chapter p strong { color: var(--sea); }
@@ -390,8 +373,6 @@ footer a { color: inherit; }
   .metrics div { font-size: 12px; padding: 0 5px; }
   .metrics strong { font-size: clamp(21px,6vw,25px); }
   .downloads { padding-block: 2px; }
-  #expand > span { position: static; border-radius: 0; background: none; justify-content: center; color: var(--blue); padding-bottom: 0; }
-  .overview figcaption { margin-top: 6px; padding-right: 0; }
   .authors { position: relative; }
   .author { position: static; }
   .unit { font-size: 13px; left: 50% !important; }
@@ -458,62 +439,13 @@ footer a { color: inherit; }
   .line { background: CanvasText; }
 }
 
-/* Diagram viewer */
-html:has(dialog[open]) { overflow: hidden; }
-dialog {
-  width: min(95vw,1680px);
-  max-width: none;
-  max-height: 94dvh;
-  padding: 16px;
-  color: var(--ink);
-  background: var(--mist);
-  border: 1px solid var(--rim);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-}
-dialog::backdrop { background: #0d1d32ac; backdrop-filter: blur(8px); }
-.dialog-bar, .jump { display: flex; align-items: center; gap: 5px; }
-.dialog-bar h3 { margin-right: auto; }
-dialog button {
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: 30px;
-  background: var(--glass);
-  font-size: 14px;
-  font-weight: 600;
-}
-dialog button:disabled { opacity: .42; cursor: default; }
-dialog button:enabled:hover { background: var(--tint); color: var(--blue); }
-#dismiss { background: var(--action); color: var(--action-text); margin-left: 6px; }
-.pan {
-  margin: 12px auto;
-  background: white;
-  border-radius: 14px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  max-height: 62dvh;
-  cursor: grab;
-}
-.pan:active { cursor: grabbing; }
-.pan img { display: block; max-width: none; height: auto; user-select: none; }
-.jump { justify-content: center; gap: 10px; }
-.jump button { padding-inline: 18px; box-shadow: 0 1px 4px #1737531c; }
-dialog p { margin-top: 12px; text-align: center; }
-@media (max-width: 720px) {
-  dialog { padding: 10px; }
-  .dialog-bar h3 { font-size: 16px; }
-  .dialog-bar { gap: 2px; }
-  .jump { gap: 5px; }
-  .jump button { padding-inline: 12px; }
-}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .links a, .arrows button, .thumbnails button, #expand > span {
+  .links a, .arrows button, .thumbnails button {
     transition: transform .2s, background-color .2s, box-shadow .2s;
   }
   @media (hover: hover) {
     .links a:hover, .arrows button:hover, .thumbnails button:hover { transform: translateY(-2px); }
-    #expand:hover > span { transform: scale(1.05); }
   }
   #chapters a { transition: color .2s, background-color .2s; }
 }
