@@ -1,0 +1,218 @@
+---
+layout: none
+permalink: /sciovs/
+title: SciOVS
+seo_title: "SciOVS: Benchmarking Open-Vocabulary Segmentation for Scientific Applications in Earth Observation"
+description: Explore scientific targets in Earth observation and compare 30 models on SciOVS, from zero-shot segmentation to five-shot adaptation.
+chapters:
+  - [explore, Examples, 样例]
+  - [benchmark, Benchmark, 基准]
+  - [diagnosis, Diagnosis, 诊断]
+  - [method, SciAdapt, 方法]
+  - [results, Results, 结果]
+  - [citation, BibTeX, 引用]
+units: ["1,2","1","3","4","5","6","7","2","2","1","2","1"]
+affiliations:
+  - [WHU, Wuhan University, 武汉大学]
+  - [Shanghai AI Lab, Shanghai AI Laboratory, 上海人工智能实验室]
+  - [HKU, The University of Hong Kong, 香港大学]
+  - [HKUST(GZ), The Hong Kong University of Science and Technology (Guangzhou), 香港科技大学（广州）]
+  - [UCAS, University of Chinese Academy of Sciences, 中国科学院大学]
+  - [NTU, Nanyang Technological University, 南洋理工大学]
+  - ["IGSNRR, CAS", "Institute of Geographic Sciences and Natural Resources Research, Chinese Academy of Sciences", 中国科学院地理科学与资源研究所]
+---
+{% assign paper = site.data.publications.preprint | where: "id", "zhang2026sciovs" | first %}
+<!doctype html>
+<html lang="en" class="no-js" data-lang="en" data-theme="light">
+<head>
+  {% assign preview_version = '?v=sci2' %}
+  {% include head.html %}
+  {% include head/custom.html %}
+  <link rel="stylesheet" href="sciovs.css?v=3">
+</head>
+<body id="top">
+<nav>
+  <a class="mark" href="#top" target="_self">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="var(--sea)" stroke-width="2" aria-hidden="true">
+      <circle cx="20" cy="20" r="15"/>
+      <g transform="rotate(28 20 20)"><ellipse cx="20" cy="20" rx="8" ry="15"/><path d="M5 20h30M8 11q12 5 24 0M8 29q12-5 24 0"/></g>
+      <ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-32 20 20)"/>
+      <circle cx="34" cy="8" r="3" fill="#ed9246" stroke="none"/>
+    </svg>SciOVS
+  </a>
+  <button id="menu" aria-controls="chapters" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i><span class="visually-hidden"><span class="lang-en">Sections</span><span class="lang-zh">章节</span></span></button>
+  <div id="chapters">
+    {% for item in page.chapters %}
+    <a href="#{{ item[0] }}" target="_self"><span class="lang-en">{{ item[1] }}</span><span class="lang-zh">{{ item[2] }}</span></a>
+    {% endfor %}
+  </div>
+  <div class="controls">
+    <button id="theme-toggle" class="toolbar-btn" aria-label="Dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
+    <button id="lang-toggle" class="toolbar-btn">中文</button>
+  </div>
+</nav>
+
+<main>
+<div class="opening">
+  <svg class="terrain" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+    <defs>
+      <path id="boundary" d="M-131 -79C-70 -105 -71 -146 6 -145S69 -73 113 -65 158 -10 127 19 60 32 52 91 5 147 -38 113 -114 118 -143 70 -118 35 -125 7 -175 -52 -131 -79Z"/>
+      <g id="island">
+        {% for n in (1..24) %}<use href="#boundary" transform="scale({{ n | times: 0.124 }}) rotate({{ n | times: 1.65 }})"/>{% endfor %}
+      </g>
+    </defs>
+    <use href="#island" transform="translate(16 201) rotate(-32)"/>
+    <use href="#island" transform="translate(1436 193) rotate(110)"/>
+  </svg>
+  <header>
+    <a class="journal" href="https://arxiv.org/abs/2612.03538">arXiv 2612.03538v1 <span>· 2026</span></a>
+    <h1>
+      <span class="wordmark">SciOVS</span>
+      <span class="lang-en">{{ paper.citation.title | remove_first: "SciOVS: " }}</span>
+      <span class="lang-zh">面向对地观测科学应用的开放词汇分割基准</span>
+    </h1>
+    <div class="authors">
+      {% for author in paper.citation.author %}
+      {% assign ids = page.units[forloop.index0] | split: ',' %}
+      <span class="author">
+        <button aria-describedby="unit-{{ forloop.index }}">{{ author[1] }} {{ author[0] }}<sup>{{ page.units[forloop.index0] }}{% if paper.display.author_roles.corresponding contains forloop.index %}*{% endif %}</sup></button>
+        <span class="unit" role="tooltip" id="unit-{{ forloop.index }}" hidden>
+          {% for id in ids %}{% assign pos = id | minus: 1 %}{% assign org = page.affiliations[pos] %}
+            <span class="lang-en">{{ org[1] }}</span><span class="lang-zh">{{ org[2] }}</span>{% unless forloop.last %}<br>{% endunless %}
+          {% endfor %}
+        </span>
+      </span>
+      {% endfor %}
+    </div>
+    <div class="affiliation">
+      {% for org in page.affiliations %}<span><sup>{{ forloop.index }}</sup>{{ org[0] }}</span> {% endfor %}
+      <span class="lang-en">* Corresponding authors</span><span class="lang-zh">* 通讯作者</span>
+    </div>
+    <div class="links">
+      <a href="https://arxiv.org/pdf/2612.03538"><i class="fas fa-file-pdf"></i><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
+      <a href="https://arxiv.org/abs/2612.03538"><i class="ai ai-arxiv"></i>arXiv</a>
+      <a href="https://huggingface.co/datasets/zzaiyan/SciOVS-Bench"><i class="fas fa-database"></i><span class="lang-en">Request data access</span><span class="lang-zh">申请数据访问</span></a>
+    </div>
+  </header>
+  <section id="explore" class="viewer">
+    <div class="row prompt">
+      <strong id="query" aria-live="polite"></strong>
+      <span id="domain"></span>
+      <button id="enlarge"><i class="fas fa-expand-arrows-alt"></i></button>
+    </div>
+    <div class="board">
+      <div class="pair">
+        <div class="pairhead"><span class="lang-en">Image + ground truth</span><span class="lang-zh">影像与真值边界</span></div>
+        <div class="pairhead"><select id="model"><option>Sa2VA-4B</option><option selected>X2SAM-4B</option><option>UniPixel-7B</option><option>SkySense-O</option><option>Pi-Seg-L</option><option>CAT-Seg-L</option></select></div>
+        <img class="gt" src="c1-f0.webp?v=1" alt="Flooded roads"><img class="pred" src="c1-f2.webp?v=1" alt="X2SAM-4B">
+      </div>
+      <div class="picker">
+        <div class="pairhead"><span class="lang-en">Choose a domain</span><span class="lang-zh">切换科学领域</span></div>
+        <div id="targets"></div>
+      </div>
+    </div>
+<div class="legend">
+<span><i></i><span lang="en">GT boundary</span><span lang="zh">真值边界</span></span>
+<span><i></i><span lang="en">Correct</span><span lang="zh">正确</span></span>
+<span><i></i><span lang="en">Extra</span><span lang="zh">误分</span></span>
+<span><i></i><span lang="en">Missed</span><span lang="zh">漏分</span></span>
+</div>
+    <div class="note">
+      <a href="https://arxiv.org/pdf/2612.03538#page=28" id="source"></a> · <span class="lang-en">Zero-shot · Positive query · Full-image IoU over valid pixels</span><span class="lang-zh">零样本 · 正查询 · IoU 按整图有效像素计算</span>
+      <span id="credit"></span>
+    </div>
+  </section>
+</div>
+<figure id="overview" class="wide">
+  <button class="plate" aria-haspopup="dialog">
+    <img class="overview-art" src="overview.webp?v=1" width="2718" height="1374" alt="Fig. 1 · SciOVS overview">
+    <i class="fas fa-expand-arrows-alt" aria-hidden="true"></i>
+  </button>
+  <figcaption>
+    <a href="https://arxiv.org/pdf/2612.03538#page=2">Fig. 1 ↗</a> ·
+    <span class="lang-en">Across six domains, SciOVS tests zero-shot segmentation, traces mask errors and measures what five examples per task can improve.</span>
+    <span class="lang-zh">SciOVS 在六个领域评测零样本分割，追踪掩膜误差，并检验每项任务用五张标注样例能带来多大提升。</span>
+  </figcaption>
+</figure>
+<section id="benchmark" class="wrap chapter">
+<div class="eyebrow">01 &nbsp; / &nbsp; SciOVS-Bench</div>
+<h2><span lang="en">What counts as a target?</span><span lang="zh">哪些像素算作目标？</span></h2>
+<p lang="en">Which roads are under water? A query for flooded roads selects the affected road surface. A query for flooded buildings gives a different mask on the same image. Each SciOVS task pairs a dataset with a target.</p>
+<p lang="zh">哪些道路被洪水淹没？在同一张航拍图里，查询“被淹道路”需要圈出受淹路面，查询“被淹建筑”则要圈出建筑。SciOVS 把一个数据源与一个指定目标配成一项任务。</p>
+<div class="stats">
+{% assign stats = '6,Domains,科学领域|24,Datasets,数据源|30,Tasks,任务|6 933,RGB images,RGB 影像|7 072,Queries,评测查询' | split: '|' %}
+{% for item in stats %}{% assign stat = item | split: ',' %}<div><b>{{ stat[0] | replace: ' ', ',' }}</b><span lang="en">{{ stat[1] }}</span><span lang="zh">{{ stat[2] }}</span></div>{% endfor %}
+</div>
+<figure>
+<button class="plate"><img src="construction.webp?v=1" width="1828" height="648" alt="SciOVS · Figure 2"><i class="fas fa-expand-arrows-alt"></i></button>
+<figcaption><a href="https://arxiv.org/pdf/2612.03538#page=4">Fig. 2</a> · <span lang="en">Source labels are aligned with the requested extent and reviewed. A separate pool holds 150 annotated patches, five per task, spatially disjoint from evaluation.</span><span lang="zh">按目标范围统一源标注并复核。另设 150 张带标注的支持图块，每任务 5 张，与评测区域空间隔离。</span></figcaption>
+</figure>
+<div class="split">
+<div><h3><span lang="en">6,100 positive queries</span><span lang="zh">6,100 条正查询</span></h3><span lang="en">The target occurs in the valid region. S@50 measures the fraction of positive queries with complete-mask IoU ≥ 0.5.</span><span lang="zh">有效区域内存在目标。S@50 统计正查询中完整掩膜 IoU ≥ 0.5 的比例。</span></div>
+<div><h3><span lang="en">972 verified negatives</span><span lang="zh">972 条已核验负查询</span></h3><span lang="en">Across 22 tasks, the target is confirmed absent in the valid region. An empty mask is correct. FPR measures the fraction of valid negative pixels marked as foreground.</span><span lang="zh">覆盖 22 项任务，有效区域内已确认无目标。此时应输出空掩膜。FPR 衡量这些负查询的有效像素中被误判为前景的比例。</span></div>
+</div>
+<details class="protocol"><summary><span lang="en">How are scores combined?</span><span lang="zh">如何汇总得分？</span></summary>
+<p lang="en">Models share the same images, target names and windows. Overlapping predictions are averaged on the original grid, excluding label 255. Each task pools valid pixels across both query types for IoU = TP / (TP + FP + FN). Average task IoUs within each domain, then weight all six domains equally. S@50 and FPR use the same hierarchy for eligible queries.</p>
+<p lang="zh">各模型使用相同影像、目标名和窗口。重叠预测在原图上取平均，忽略标签 255。每项任务汇总正负查询的有效像素，计算 IoU = TP / (TP + FP + FN)。先在领域内平均任务 IoU，再对六个领域等权平均。S@50 和 FPR 在各自适用的查询上分层汇总。</p>
+<a href="https://arxiv.org/pdf/2612.03538#page=5">§ 3.3 ↗</a> · <a href="https://huggingface.co/datasets/zzaiyan/SciOVS-Bench"><span lang="en">Dataset card · Access by manual approval</span><span lang="zh">数据卡 · 访问需人工审批</span></a></details>
+</section>
+<section id="diagnosis" class="wrap chapter">
+<div class="eyebrow">02 &nbsp; / &nbsp; <span lang="en">Diagnosis</span><span lang="zh">失效诊断</span></div>
+<h2><span lang="en">Where does the mask go wrong?</span><span lang="zh">从响应到掩膜，哪一步出了错？</span></h2>
+<div class="diagnostic">
+<figure><button class="plate"><img src="response.webp?v=1" width="1164" height="820" alt="SciOVS · Figure 5"><i class="fas fa-expand-arrows-alt"></i></button>
+<figcaption><a href="https://arxiv.org/pdf/2612.03538#page=9">Fig. 5</a> · <span lang="en">Pixel AP measures ranking, IoU measures mask overlap. Each map has its own scale. WasteDump YREB (Shen et al.).</span><span lang="zh">像素 AP 衡量排序，IoU 衡量掩膜重叠。各得分图色标独立。垃圾倾倒区来自 WasteDump YREB（Shen 等）。</span></figcaption></figure>
+<div><h3><span lang="en">Solar panels · Pi-Seg-L</span><span lang="zh">光伏板 · Pi-Seg-L</span></h3>
+<p lang="en">The initial response follows the panels. Spatial aggregation spreads it across the roof. Pixel AP falls from 94.72% to 12.95%, and mask IoU is 5.91%.</p><p lang="zh">初始响应沿光伏板分布，空间聚合后扩散至屋顶。像素 AP 从 94.72% 降至 12.95%，最终掩膜 IoU 仅为 5.91%。</p>
+<h3><span lang="en">Waste dumps · SkySense-O</span><span lang="zh">垃圾倾倒区 · SkySense-O</span></h3>
+<p lang="en">The target pixels rank highly, with 99.96% final AP. Every score stays at or below zero, so no pixel passes the foreground threshold. The empty mask scores 0% IoU.</p><p lang="zh">目标像素排在前列，最终 AP 达 99.96%。但得分都不高于零，没有像素越过前景阈值，模型交出空掩膜，IoU 为 0%。</p>
+</div></div>
+</section>
+<section id="method" class="wrap chapter">
+<div class="eyebrow">03 &nbsp; / &nbsp; SciAdapt</div>
+<h2><span lang="en">Five examples guide the mask</span><span lang="zh">用五张标注样例引导分割</span></h2>
+<p lang="en">SciAdapt uses five annotated patches per task to learn which pixels belong to the target. It adjusts image–text matches before spatial aggregation, keeping the pretrained model frozen.</p>
+<p lang="zh">SciAdapt 从每项任务的五张标注图块中学习如何区分目标和背景。它在空间聚合前调整图文匹配结果，保持预训练模型的权重不变。</p>
+<figure>
+<button class="plate"><img src="sciadapt.webp?v=1" width="1996" height="940" alt="SciAdapt · Figure D1"><i class="fas fa-expand-arrows-alt"></i></button>
+<figcaption><a href="https://arxiv.org/pdf/2612.03538#page=34">Fig. D1</a> · <span lang="en">In the tailings example, mask IoU rises from 9.78% to 80.55%.</span><span lang="zh">右侧尾矿库样例的掩膜 IoU 从 9.78% 提高到 80.55%。</span></figcaption>
+</figure>
+<div class="steps">
+<div><h3><span lang="en">Learn the boundary</span><span lang="zh">区分目标与背景</span></h3><span lang="en">A Fisher discriminant separates target features from background features in the annotated patches.</span><span lang="zh">用标注图块中目标与背景像素的特征，估计 Fisher 判别方向。</span></div>
+<div><h3><span lang="en">Fit 128 weights</span><span lang="zh">学习 128 个权重</span></h3><span lang="en">Mask overlap on the five examples guides the fit of a single 128-channel vector.</span><span lang="zh">根据预测与标注掩膜的重叠程度，学习一个 128 维通道向量。</span></div>
+<div><h3><span lang="en">Guide each query</span><span lang="zh">引导新影像分割</span></h3><span lang="en">Each new image gets a pixel score map. The channel weights turn those scores into opposite adjustments for target and background.</span><span lang="zh">对新影像逐像素打分，用通道权重将得分转为修正量，分别加到目标特征上、从背景特征中减去。</span></div>
+</div>
+</section>
+<section id="results" class="wrap chapter">
+<div class="eyebrow">04 &nbsp; / &nbsp; <span lang="en">Results</span><span lang="zh">评测结果</span></div>
+<h2><span lang="en">Accuracy and false alarms</span><span lang="zh">分割精度与误报</span></h2>
+<div class="row filters"><div class="toggle"><button id="zero" aria-pressed="true"><span lang="en">Zero-shot</span><span lang="zh">零样本</span></button><button id="five" aria-pressed="false"><span lang="en">5-shot</span><span lang="zh">五样本</span></button></div>
+<select id="metric"></select></div>
+<p id="finding" aria-live="polite"></p>
+<div id="scale"></div>
+<div id="chart"></div>
+<button id="more"></button>
+<div class="note" id="scope"></div>
+</section>
+<section id="citation" class="wrap chapter">
+<div class="eyebrow">BibTeX</div>
+<div class="row"><h2><span lang="en">Cite SciOVS</span><span lang="zh">引用 SciOVS</span></h2>
+<button class="solid" id="copy"><span lang="en">Copy BibTeX</span><span lang="zh">复制 BibTeX</span></button></div>
+<pre id="bib">@misc{zhang2026sciovs,
+  title = &#123;{{ paper.citation.title }}&#125;,
+  author = &#123;{% for a in paper.citation.author %}{{ a[0] }}, {{ a[1] }}{% unless forloop.last %} and {% endunless %}{% endfor %}&#125;,
+  year = {2026},
+  eprint = {2612.03538},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.03538}
+}</pre>
+<div role="status" id="status"></div>
+</section>
+</main>
+<dialog aria-labelledby="caption"><div class="row"><strong id="caption"></strong><button id="close">×</button></div><div id="zoom" tabindex="0"></div></dialog>
+<script src="{{ '/assets/js/lang-toggle.js' | relative_url }}{{ preview_version }}" defer></script>
+<script src="scores.js?v=1" defer></script>
+<script src="sciovs.js?v=3" defer></script>
+</body>
+</html>

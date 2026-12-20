@@ -332,6 +332,7 @@
         "venue_key": "arXiv",
         "badge": "arXiv",
         "image": "images/publications/sciovs.webp",
+        "project": "/sciovs/",
         "tags": ["Open-Vocabulary Segmentation", "Scientific Earth Observation"],
         "author_roles": {"corresponding": [11, 12]},
         "links": [
