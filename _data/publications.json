@@ -62,6 +62,7 @@
         "venue_key": "ISPRS J PRS",
         "badge": "ISPRS J PRS",
         "image": "images/publications/ecrformer.webp",
+        "project": "/ecrformer/",
         "tags": ["Cloud Removal", "Multimodal Fusion"],
         "author_roles": {"corresponding": [2, 7]},
         "links": [

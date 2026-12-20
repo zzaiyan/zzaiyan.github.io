@@ -1,0 +1,177 @@
+---
+layout: none
+permalink: /ecrformer/
+title: ECRformer
+seo_title: ECRformer | Optical and SAR cloud removal
+description: Inspect paired Sentinel-1 and Sentinel-2 images, compare ECRformer predictions against clear observations and explore semantic-decoupled learning.
+chapters:
+  - [compare, Scenes, 场景]
+  - [method, Method, 方法]
+  - [results, Results, 结果]
+  - [cite, Citation, 引用]
+units:
+  - [School of Geodesy and Geomatics, Wuhan University, 测绘学院, 武汉大学]
+  - [School of Remote Sensing Information and Engineering, Wuhan University, 遥感信息工程学院, 武汉大学]
+  - [School of Artificial Intelligence, Wuhan University, 人工智能学院, 武汉大学]
+  - [School of Computer Science, China University of Geosciences (Wuhan), 计算机学院, 中国地质大学（武汉）]
+  - [School of Computer Science and Artificial Intelligence, Zhengzhou University, 计算机与人工智能学院, 郑州大学]
+authors: [0, 0, 1, 3, 4, 2, 0]
+scenes:
+  - [a, Suburbs, 城郊, Follow the road across the fields into the built-up area on the right., 沿着横穿农田的道路，观察右侧建筑群的轮廓。]
+  - [b, Roads, 道路, Trace the curved road below the cloud. Compare the junction with the reference., 沿弯道看向云层下方，对照参考图中的路口。]
+  - [c, Bare land, 裸地, Trace the dark diagonal ridge through the bright clouds and their shadows., 对照明亮的云层与云影，辨认斜穿画面的深色山脊。]
+  - [d, Farmland, 农田, Compare the large central field and the finer boundaries that disappear under dense cloud., 对照中央的大块农田，观察浓云下哪些细小田界未能恢复。]
+panels:
+  - [cloudy, Cloudy optical, 有云光学, S2]
+  - [sar, Radar, 雷达, S1]
+  - [full, Prediction, 模型预测, Full]
+  - [label, Clear reference, 无云参考, S2]
+coverage:
+  - [0–20, 36.75, "0.960"]
+  - [20–40, 33.73, 0.943]
+  - [40–60, 33.66, 0.937]
+  - [60–80, 32.73, 0.927]
+  - [80–100, 30.09, 0.893]
+---
+{% assign paper = site.data.publications.journal | where: "id", "zhang2026ecrformer" | first %}
+{% assign ref = paper.citation %}
+{% assign pdf = '/assets/pubs/ecrformer.pdf' | relative_url %}
+{% assign repo = 'https://github.com/zzaiyan/ECRformer' %}
+{% assign data = 'https://patricktum.github.io/cloud_removal/sen12mscr/' %}
+<!doctype html>
+<html class="no-js" lang="en" data-theme="light" data-lang="en">
+<head>
+  {% assign preview_version = '?v=ecr1' %}
+  {% include head.html %}
+  {% include head/custom.html %}
+  <link rel="stylesheet" href="ecrformer.css?v=1">
+</head>
+<body id="top">
+<nav>
+  <a class="brand" target="_self" href="#top">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="12" fill="currentColor"/>
+      <path d="M5 15 Q11 9 16 15 T27 15 M6 20 Q11 14 16 20 T26 20" fill="none" stroke="var(--paper)" stroke-width="2"/>
+      <ellipse cx="16" cy="16" rx="17" ry="6" transform="rotate(-41 16 16)" stroke="var(--accent)" fill="none" stroke-width="1.7"/>
+    </svg>ECRformer
+  </a>
+  <div class="chapters">
+    {% for c in page.chapters %}<a target="_self" href="#{{ c[0] }}"><span class="lang-en">{{ c[1] }}</span><span class="lang-zh">{{ c[2] }}</span></a>{% endfor %}
+  </div>
+  <div class="prefs">
+    <button id="theme-toggle" aria-label="Dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+    <button id="lang-toggle">中文</button>
+  </div>
+</nav>
+<main>
+  <header>
+    <a class="kicker" href="https://doi.org/{{ ref.DOI }}">ISPRS Journal of Photogrammetry and Remote Sensing · 2026 ↗</a>
+    <h1><span>ECRformer</span></h1>
+    <p class="subtitle"><span class="lang-en">{{ ref.title | remove_first: "ECRformer: " | replace: "semantic-decoupled", "semantic‑decoupled" }}</span><span class="lang-zh">面向多模态卫星影像的语义解耦学习与高效去云 Transformer</span></p>
+    <div class="authors">
+      {% for a in ref.author %}
+        {% assign i = page.authors[forloop.index0] %}
+        <button aria-controls="unit-{{ i }}" aria-expanded="false">{{ a[1] }} {{ a[0] }}<sup>{{ 'abcde' | slice: i }}{% if paper.display.author_roles.corresponding contains forloop.index %}*{% endif %}</sup></button>
+      {% endfor %}
+    </div>
+    <div class="units">
+      <div class="lang-en"><sup>abc</sup> Wuhan University · <sup>d</sup> China University of Geosciences (Wuhan) · <sup>e</sup> Zhengzhou University · * Corresponding authors</div>
+      <div class="lang-zh"><sup>abc</sup> 武汉大学 · <sup>d</sup> 中国地质大学（武汉） · <sup>e</sup> 郑州大学 · * 通讯作者</div>
+      {% for u in page.units %}<div id="unit-{{ forloop.index0 }}" hidden><span class="lang-en">{{ u[0] }}, {{ u[1] }}</span><span class="lang-zh">{{ u[3] }}{{ u[2] }}</span></div>{% endfor %}
+    </div>
+    <div class="resources">
+      <a href="{{ pdf }}"><i class="fas fa-file-pdf"></i> <span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
+      <a href="{{ repo }}"><i class="fab fa-github"></i> <span class="lang-en">Code</span><span class="lang-zh">代码</span></a>
+      <a href="{{ repo }}/tree/master/pretrained"><i class="fas fa-cube"></i> <span class="lang-en">Weights</span><span class="lang-zh">权重</span></a>
+      <a href="{{ data }}"><i class="fas fa-database"></i> <span class="lang-en">Data</span><span class="lang-zh">数据</span></a>
+    </div>
+  </header>
+
+  <section id="compare" class="viewer" aria-label="SEN12MS-CR">
+    <div class="bar">
+      <div class="switch scenes">
+        {% for s in page.scenes %}
+        <button data-scene="{{ s[0] }}" aria-pressed="{% if s[0] == 'b' %}true{% else %}false{% endif %}"><span class="lang-en">{{ s[1] }}</span><span class="lang-zh">{{ s[2] }}</span></button>
+        {% endfor %}
+      </div>
+      <div class="tools">
+        <div class="switch variants">
+          <button data-model="full" aria-pressed="true">Full</button>
+          <button data-model="light" aria-pressed="false">Light</button>
+        </div>
+        <button id="zoom" aria-pressed="false"><i class="fas fa-search-plus"></i> 2×</button>
+      </div>
+    </div>
+    <div class="panels">
+      {% for p in page.panels %}
+      <figure>
+        <figcaption><span class="lang-en">{{ p[1] }}</span><span class="lang-zh">{{ p[2] }}</span><small>{{ p[3] }}</small></figcaption>
+        <button class="tile" aria-pressed="false" aria-label="{{ p[1] }} · 2×" data-panel="{{ p[0] }}">
+          <img width="180" height="180" src="b-{{ p[0] }}.webp" draggable="false" alt="{{ p[1] }}">
+        </button>
+      </figure>
+      {% endfor %}
+    </div>
+    <div class="caption" aria-live="polite">
+      {% for s in page.scenes %}<div data-info="{{ s[0] }}" {% unless s[0] == 'b' %}hidden{% endunless %}><a href="{{ pdf }}#page=8">Fig. 5{{ s[0] }} ↗</a> <span class="lang-en">{{ s[3] }}</span><span class="lang-zh">{{ s[4] }}</span></div>{% endfor %}
+      <div class="guide"><span class="lang-en">Tap to zoom together · Drag or use arrow keys to pan</span><span class="lang-zh">点按联动放大 · 拖动或按方向键平移</span></div>
+    </div>
+  </section>
+  <div class="source">
+    <span class="lang-en">Published SEN12MS-CR test scenes. All four views show the same patch. The first two views are inputs. The reference is a separate clear observation. Zoom enlarges the printed detail.</span>
+    <span class="lang-zh">来自论文的 SEN12MS-CR 测试样例。四幅图对应同一地块，前两幅为输入，参考图为另一次无云观测。放大仅展示论文原图细节。</span>
+  </div>
+
+  <section class="reading" id="method">
+    <div class="kicker">01 &nbsp; / &nbsp; SDFL</div>
+    <h2><span class="lang-en">Structure first, then texture</span><span class="lang-zh">先恢复结构，再还原纹理</span></h2>
+    <p class="lang-en">Radar sees field boundaries through clouds, but it cannot measure the missing optical colors. ECRformer combines two Sentinel-1 radar channels with 13 cloudy Sentinel-2 bands to predict 13 optical bands. Cross-covariance attention mixes channels. Multi-dilation windows capture both narrow roads and wider patterns of land use.</p>
+    <p class="lang-zh">雷达能穿透云层，勾勒农田边界，却无法直接测得被遮挡的光学色彩。ECRformer 融合 Sentinel-1 的两个雷达通道与 Sentinel-2 的 13 个有云光学波段，预测 13 个光学波段。交叉协方差注意力在通道间融合信息，多膨胀率窗口同时捕捉狭窄道路和大片农田的空间特征。</p>
+    <button id="network" aria-haspopup="dialog"><img src="network.webp" loading="lazy" width="2300" height="957" alt="ECRformer encoder, decoder and intermediate supervision"><i class="fas fa-expand"></i></button>
+    <div class="source"><a href="{{ pdf }}#page=4">Fig. 2 ↗</a> <span class="lang-en">Select the diagram to enlarge it.</span><span class="lang-zh">点按放大网络结构图。</span></div>
+    <p class="lang-en">Semantic-Decoupled Feature Learning (SDFL) gives the encoder and decoder different training targets. The encoder emphasizes structural similarity (SSIM). The decoder gives more weight to pixel differences (L1) to refine texture. In <a href="{{ pdf }}#page=11">Table 4</a>, this order reached 33.37 dB PSNR, compared with 32.90 dB for the reverse order and 32.51 dB without auxiliary supervision.</p>
+    <p class="lang-zh">语义解耦特征学习（SDFL）为编码器和解码器设置了不同的辅助监督。编码器侧重结构相似性（SSIM），解码器提高像素差异（L1）的权重来细化纹理。<a href="{{ pdf }}#page=11">表 4</a> 中，这种顺序的 PSNR 为 33.37 dB，反向监督为 32.90 dB，去掉辅助监督后为 32.51 dB。</p>
+  </section>
+
+  <section class="reading" id="results">
+    <div class="kicker">02 &nbsp; / &nbsp; <span class="lang-en">Paper results</span><span class="lang-zh">论文结果</span></div>
+    <h2><span class="lang-en">What does a smaller model give up?</span><span class="lang-zh">轻量模型的取舍</span></h2>
+    <p class="lang-en">On SEN12MS-CR, Light cuts the parameter count from 11.29 M to 3.70 M at a cost of 0.62 dB PSNR. Both models also transfer to <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a>, evaluated without retraining.</p>
+    <p class="lang-zh">在 SEN12MS-CR 上，Light 将参数量从 1129 万降到 370 万，PSNR 下降 0.62 dB。两个模型还直接在 <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a> 上做了跨域测试，未重新训练。</p>
+    <table>
+      <thead><tr><th><span class="lang-en">Metric</span><span class="lang-zh">指标</span></th><th>EMRDM</th><th>Light</th><th>Full</th></tr></thead>
+      <tbody>
+        <tr><th>SEN12MS-CR · PSNR ↑</th><td>32.14</td><td>32.75</td><td>33.37</td></tr>
+        <tr><th>SEN12MS-CR · SSIM ↑</th><td>0.924</td><td>0.920</td><td>0.932</td></tr>
+        <tr><th>LuojiaSET · PSNR ↑</th><td>32.15</td><td>32.41</td><td>33.05</td></tr>
+        <tr><th>LuojiaSET · SSIM ↑</th><td>0.921</td><td>0.918</td><td>0.929</td></tr>
+        <tr><th><span class="lang-en">Parameters</span><span class="lang-zh">参数量</span> (M) ↓</th><td>39.13</td><td>3.70</td><td>11.29</td></tr>
+        <tr><th>FLOPs (G) ↓</th><td>417.85</td><td>35.78</td><td>102.47</td></tr>
+        <tr><th><span class="lang-en">Training (GPU h)</span><span class="lang-zh">训练（GPU 小时）</span> ↓</th><td>231.7</td><td>78.4</td><td>142.1</td></tr>
+      </tbody>
+    </table>
+    <div class="source"><a href="{{ pdf }}#page=7">Table 1</a> · <a href="{{ pdf }}#page=13">Table 5</a> · PSNR (dB) · <span class="lang-en">Experiments on a server with four NVIDIA RTX 4090 GPUs. GPU hours measure training cost.</span><span class="lang-zh">实验服务器配备四张 NVIDIA RTX 4090。GPU 小时衡量训练成本。</span></div>
+    <h3><span class="lang-en">What remains hidden under thick cloud?</span><span class="lang-zh">浓云下还会丢失哪些细节？</span></h3>
+    <div class="coverage">
+      {% for bin in page.coverage %}<div><span>{{ bin[0] }}%</span><b>{{ bin[1] }}</b><small>{{ bin[2] }}</small></div>{% endfor %}
+    </div>
+    <div class="source"><a href="{{ pdf }}#page=10">Table 2 ↗</a> · SEN12MS-CR · Full · <span class="lang-en">Cloud cover / PSNR (dB) / SSIM</span><span class="lang-zh">云量 / PSNR（dB）/ SSIM</span></div>
+    <p class="lang-en">Across the lowest and highest cloud-cover groups, PSNR drops from 36.75 to 30.09 dB. Small field boundaries can disappear even when the large fields look plausible. Shifting the radar input also reduces accuracy (<a href="{{ pdf }}#page=14">Fig. 15</a>). Verify fine details against an independent observation.</p>
+    <p class="lang-zh">从最低云量组到最高云量组，PSNR 从 36.75 降至 30.09 dB。即使大块农田看似完整，细小的田界仍可能丢失。雷达输入的配准偏移也会降低精度（<a href="{{ pdf }}#page=14">图 15</a>）。使用细节前，应结合独立观测核对。</p>
+  </section>
+
+  <section class="reading" id="cite">
+    <div class="kicker">03 &nbsp; / &nbsp; BibTeX</div>
+    <div class="bar"><h2><span class="lang-en">Citation</span><span class="lang-zh">引用</span></h2>
+      <button id="copy" aria-live="polite"><span class="lang-en">Copy BibTeX</span><span class="lang-zh">复制 BibTeX</span></button>
+    </div>
+    <a href="https://doi.org/{{ ref.DOI }}">{{ ref.DOI }} ↗</a>
+    <pre id="bib">{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}</pre>
+  </section>
+</main>
+<footer class="reading"><a target="_self" href="{{ '/' | relative_url }}#{{ paper.id }}">← <span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span></a><a href="#top" target="_self"><span class="lang-en">Top</span><span class="lang-zh">顶部</span> ↑</a></footer>
+<dialog aria-label="ECRformer · Fig. 2"><form method="dialog"><button aria-label="Close">×</button></form><div tabindex="0"><img alt="ECRformer · Fig. 2" src="network.webp" loading="lazy"></div></dialog>
+{% include scripts.html %}
+<script defer src="ecrformer.js?v=1"></script>
+</body>
+</html>
