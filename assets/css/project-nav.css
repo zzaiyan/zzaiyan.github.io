@@ -29,7 +29,7 @@
 [data-theme=dark] .project-nav .mark img { color-scheme: dark; }
 .project-nav .mark:hover { text-decoration: none; }
 #chapters { gap: 3px; position: relative; isolation: isolate; }
-#chapters::before {
+#chapters::before, #chapters::after {
   content: "";
   position: absolute;
   inset: 0 auto auto 0;
@@ -41,6 +41,14 @@
   background: color-mix(in srgb, var(--sea) 14%, transparent);
   pointer-events: none;
 }
+#chapters::after {
+  width: var(--hint-w, 0px);
+  height: var(--hint-h, 0px);
+  transform: translate(var(--hint-x, 0px), var(--hint-y, 0px));
+  background: color-mix(in srgb, var(--sea) 7%, transparent);
+  opacity: 0;
+}
+#chapters.has-hint::after { opacity: 1; }
 #chapters a {
   font-weight: 600;
   font-size: 15px;
@@ -50,7 +58,6 @@
   white-space: nowrap;
 }
 #chapters a:hover { text-decoration: none; }
-#chapters a:hover:not([aria-current]) { background: var(--tint); }
 #chapters a[aria-current] { color: var(--ink); }
 .project-nav .controls { gap: 4px; }
 .project-nav .controls button, #menu {
@@ -96,13 +103,12 @@
   .no-js #chapters { position: static; display: flex; flex-wrap: wrap; gap: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #chapters::before {
-    transition: transform 240ms cubic-bezier(.22,.78,.25,1), width 240ms cubic-bezier(.22,.78,.25,1);
+  #chapters::before, #chapters::after {
+    transition: transform 240ms cubic-bezier(.22,.78,.25,1), width 240ms cubic-bezier(.22,.78,.25,1), opacity 140ms;
   }
-  #chapters a { transition: color var(--hover-motion), background-color var(--hover-motion), transform var(--switch-motion); }
+  #chapters a { transition: color var(--hover-motion), background-color var(--hover-motion), transform 240ms cubic-bezier(.22,1.45,.38,1); }
   #chapters a:active { transform: scale(.97); transition-duration: 80ms; }
 }
 @media (forced-colors: active) {
   #chapters a[aria-current] { outline: 2px solid Highlight; }
 }
-

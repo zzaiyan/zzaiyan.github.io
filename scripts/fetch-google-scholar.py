@@ -1,25 +1,22 @@
-from datetime import datetime, timezone
 import json
 import os
 import sys
+import time
 
+from scholar_profile import fetch_profile
 from scholar_snapshot import SITE_SNAPSHOT, sync_site_snapshot
 
 
-def main() -> None:
-    from scholarly import scholarly
-
+def main():
     current = json.loads(SITE_SNAPSHOT.read_text(encoding="utf-8"))
     scholar_id = os.environ.get("GOOGLE_SCHOLAR_ID") or current["scholar_id"]
-    author = scholarly.search_author_id(scholar_id)
-    scholarly.fill(author, sections=["basics", "indices", "counts", "publications"])
-    author["publications"] = {
-        publication["author_pub_id"]: publication
-        for publication in author["publications"]
-    }
-    author["citedby_source"] = "profile"
-    author["updated"] = datetime.now(timezone.utc).isoformat()
-    snapshot = sync_site_snapshot(author)
+
+    def confirm():
+        print("Rechecking citation decrease against a second profile response.", flush=True)
+        time.sleep(3)
+        return fetch_profile(scholar_id)
+
+    snapshot = sync_site_snapshot(fetch_profile(scholar_id), confirm=confirm)
     print(f"Google Scholar profile citations: {snapshot['citedby']}.")
 
 

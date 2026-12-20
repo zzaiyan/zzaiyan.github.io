@@ -30,6 +30,7 @@ for (const repo of repositories) {
 let refreshed = 0;
 
 for (const repo of repositories) {
+  const cached = snapshot[repo];
   try {
     const response = await fetch(`https://api.github.com/repos/${repo}`, {
       headers,
@@ -53,9 +54,20 @@ for (const repo of repositories) {
       throw new Error("GitHub returned an invalid star count");
     }
 
+    if (cached?.stars != null && data.stargazers_count < cached.stars) {
+      const confirmation = await fetch(`https://api.github.com/repos/${repo}`, {
+        headers: { ...headers, "Cache-Control": "no-cache" },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!confirmation.ok || (await confirmation.json()).stargazers_count !== data.stargazers_count) {
+        throw new Error("Unconfirmed star count decrease");
+      }
+    }
+    const updated = new Date();
+    if (cached?.updated_at && updated <= new Date(cached.updated_at)) continue;
     snapshot[repo] = {
       stars: data.stargazers_count,
-      updated_at: new Date().toISOString(),
+      updated_at: updated.toISOString(),
     };
     refreshed += 1;
     console.log(`${repo}: ${data.stargazers_count} stars`);

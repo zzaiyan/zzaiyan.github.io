@@ -90,7 +90,11 @@ Return to the preview. Confirm that the paper appears in the correct category, c
 
 ## 4. Refresh statistics when needed
 
-Deployment refreshes Scholar and GitHub stars automatically. To update citations locally first, prepare Python 3.12 and run:
+Deployments validate the two committed snapshots in `_data/metrics` offline. A separate local job collects complete daily observations. Only an absolute change of at least five in total Scholar citations since the last verified deployment triggers a metrics commit. It includes the per-paper counts and repository stars. A decrease requires a second matching response.
+
+Check the `updated` and `updated_at` fields for collection times. If a deployment fails, retry all jobs for the latest main commit. A deployment-only retry cannot reuse an old artifact.
+
+For a local preview with Python 3.12, run the following command.
 
 ```bash
 bash scripts/fetch-google-scholar.sh
@@ -98,7 +102,7 @@ bash scripts/fetch-google-scholar.sh
 
 On Windows, double-click `scripts\fetch-google-scholar.bat`. The first run prepares the Python environment and dependencies.
 
-After the success message, open `_data/metrics/google_scholar.json` and check the total and update time. Include this snapshot in the commit in step 6 so deployment can use it if collection fails. The total comes from the Scholar profile's `citedby`, including papers not displayed on this website.
+Keep locally refreshed snapshots out of content commits. The total comes from the Scholar profile, including papers not displayed here.
 
 To also refresh GitHub stars locally, run:
 

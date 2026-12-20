@@ -1,7 +1,7 @@
 {%- assign stats = site.data.metrics.github_stars[include.repo] -%}
 <a class="pub-btn" href="https://github.com/{{ include.repo | escape }}"
    aria-label="{{ include.repo | escape }} on GitHub{% if stats.stars != nil %}, {{ stats.stars }} stars{% endif %}"
-   {% if stats.stars != nil %}title="{{ stats.stars }} GitHub stars · Updated {{ stats.updated_at | date: '%Y-%m-%d %H:%M UTC' }}"{% endif %}>
+   {% if stats.stars != nil %}title="{{ stats.stars }} GitHub stars · Updated {{ stats.updated_at | date: '%Y-%m-%d %H:%M %z' }}"{% endif %}>
   <i class="fab fa-github" aria-hidden="true"></i> GitHub
   {% if stats.stars != nil %}
     <span class="github-stars" aria-hidden="true">

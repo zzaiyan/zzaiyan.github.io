@@ -33,7 +33,7 @@ npm run serve -- --livereload
 
 中文字段使用 `_zh` 后缀；主页文字分别放在 `lang-en`、`lang-zh` 区块。保存后回到浏览器，确认新内容出现在对应位置。
 
-在项目的 `repo` 中填写 `owner/repo`，部署时会自动更新 Star 数。新闻中可用 `[论文简称](#论文ID)` 跳转到对应的可见卡片。
+在项目的 `repo` 中填写 `owner/repo`，定时刷新会自动更新 Star 数。新闻中可用 `[论文简称](#论文ID)` 跳转到对应的可见卡片。
 
 将 `images/site/share.png` 替换为自己的 1200 × 630 分享图，或在 `_config.yml` 中将 `share_image` 改为其他图片路径。
 
@@ -90,7 +90,11 @@ npm run citations:check
 
 ## 4. 按需刷新统计快照
 
-部署会自动刷新 Scholar 和 GitHub stars。需要先在本地更新引用量时，准备 Python 3.12，然后运行：
+部署只离线校验并使用 `_data/metrics` 里随提交发布的两份快照。独立的本地任务每天采集数据。仅当 Scholar 总引用与上次确认上线的总数相差至少 5 次时，才随同逐篇引用和仓库星数一起更新。下降需二次核实。
+
+采集时间见 `updated` 和 `updated_at`。若部署失败，请在最新 main 提交上重新运行全部作业，避免单独重放旧部署产物。
+
+本地预览可使用 Python 3.12 运行以下命令。
 
 ```bash
 bash scripts/fetch-google-scholar.sh
@@ -98,7 +102,7 @@ bash scripts/fetch-google-scholar.sh
 
 Windows 用户双击 `scripts\fetch-google-scholar.bat`。首次运行会自动准备 Python 环境和依赖。
 
-看到采集成功提示后，打开 `_data/metrics/google_scholar.json` 核对引用量和更新时间。将这份快照在第 6 步一起提交，供部署采集失败时使用。总数取 Scholar 主页的 `citedby`，包括本站未展示的论文。
+本地快照只用于预览，请勿随内容提交。总数取自 Scholar 个人主页，包括本站未展示的论文。
 
 如果还需要在本地刷新 GitHub stars，运行：
 

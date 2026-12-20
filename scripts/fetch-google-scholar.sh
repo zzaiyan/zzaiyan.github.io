@@ -20,4 +20,4 @@ printf 'Checking Scholar dependencies...\n'
 printf 'Fetching Google Scholar statistics...\n'
 "$scholar_python" -u "$repo_dir/scripts/fetch-google-scholar.py"
 printf 'Snapshot ready: %s\n' "$repo_dir/_data/metrics/google_scholar.json"
-printf 'Commit and push this file to main to update the deployment fallback.\n'
+printf 'Local preview only. Do not include local observations in content commits.\n'

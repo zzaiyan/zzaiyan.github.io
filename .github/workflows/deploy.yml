@@ -13,6 +13,9 @@ concurrency:
 jobs:
   build:
     name: Build site
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      built_attempt: ${{ steps.release.outputs.attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -28,18 +31,6 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: scripts/requirements-scholar.txt
-
-      - name: Install Scholar dependencies
-        continue-on-error: true
-        timeout-minutes: 3
-        run: python -m pip install -r scripts/requirements-scholar.txt
-
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -52,10 +43,8 @@ jobs:
           npm run data:build
           npm run citations:check
 
-      - name: Refresh site data
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run data:refresh
+      - name: Validate committed metrics offline
+        run: python3 scripts/refresh-site-data.py --check
 
       - name: Configure GitHub Pages
         id: pages
@@ -74,7 +63,10 @@ jobs:
         run: node scripts/version-assets.mjs
 
       - name: Record deployment version
+        id: release
         run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
           printf '{"commit":"%s","built_at":"%s"}\n' \
             "$GITHUB_SHA" "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
             > _site/deploy-version.json
@@ -95,6 +87,8 @@ jobs:
   deploy-pages:
     name: Deploy GitHub Pages
     needs: build
+    # Never replay an old deployment artifact through a deploy-only rerun.
+    if: needs.build.outputs.built_attempt == github.run_attempt
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -112,6 +106,8 @@ jobs:
   deploy-server:
     name: Deploy to SSH Server
     needs: build
+    # Never replay an old deployment artifact through a deploy-only rerun.
+    if: needs.build.outputs.built_attempt == github.run_attempt
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

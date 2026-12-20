@@ -19,13 +19,14 @@
     color: var(--color-nav-text);
     text-decoration: none;
     border-radius: 999px;
-    transition: color 0.18s ease;
+    transition: color 0.18s ease, transform 240ms cubic-bezier(.22,1.45,.38,1);
+    &:active { transform: scale(.97); transition-duration: 80ms; }
 
     &:hover {
       color: var(--color-nav-hover);
     }
 
-    &.is-nav-hint {
+    &[aria-current] {
       color: var(--color-nav-current);
     }
   }
@@ -84,24 +85,27 @@
 
     li:first-child { font-weight: 600; }
 
-    &::before {
+    &::before, &::after {
       content: "";
       position: absolute;
-      inset: 4px auto 4px -8px;
+      top: 4px;
+      left: -8px;
       z-index: -1;
-      width: calc(var(--hint-width, 0px) + 16px);
-      transform: translateX(var(--hint-x, 0px));
+      width: calc(var(--tab-w, 0px) + 16px);
+      height: calc(var(--tab-h, 8px) - 8px);
+      transform: translate(var(--tab-x, 0px), var(--tab-y, 0px));
       border-radius: 999px;
       background: theme-alpha("color-link", var(--nav-hint-tint));
-      box-shadow: inset 0 0 0 1px theme-alpha("color-white", var(--nav-rim-opacity));
       pointer-events: none;
+      transition: transform var(--switch-motion), width var(--switch-motion), opacity 140ms;
+    }
+    &::after {
+      width: calc(var(--hint-w, 0px) + 16px);
+      height: calc(var(--hint-h, 8px) - 8px);
+      transform: translate(var(--hint-x, 0px), var(--hint-y, 0px));
       opacity: 0;
-      transition: opacity 180ms;
     }
-    &.has-hint::before { opacity: 1; }
-    &.is-sliding::before {
-      transition: opacity 180ms, transform var(--switch-motion), width var(--switch-motion);
-    }
+    &.has-hint::after { opacity: .55; }
   }
 
   .hidden-links {
@@ -134,11 +138,12 @@
       padding: 10px 20px;
       font-size: $type-size-5;
       border-radius: 6px;
-      transition: color 150ms, background-color 150ms;
+      transition: color 150ms, background-color 150ms, transform var(--switch-motion);
 
-      &.is-nav-hint { background: theme-alpha("color-link", var(--nav-hint-tint)); }
+      &[aria-current] { background: theme-alpha("color-link", var(--nav-hint-tint)); }
 
-      &:hover {
+      &:hover:not([aria-current]), &:focus-visible:not([aria-current]) {
+        background: theme-alpha("color-link", .07);
         color: var(--color-nav-hover);
       }
     }
@@ -160,3 +165,8 @@
 
 .no-js .greedy-nav .visible-links { flex-wrap: wrap; flex-shrink: 1; }
 .no-js .masthead__toolbar, .no-js [data-cite] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .greedy-nav .visible-links::after { transition: none; }
+  .greedy-nav a:active { transform: none; }
+}

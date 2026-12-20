@@ -34,7 +34,7 @@ echo Fetching Google Scholar statistics...
 "%scholar_python%" -u "scripts\fetch-google-scholar.py"
 if errorlevel 1 goto failed
 echo Snapshot ready: "%CD%\_data\metrics\google_scholar.json"
-echo Commit and push this file to main to update the deployment fallback.
+echo Local preview only. Do not include local observations in content commits.
 set "scholar_status=0"
 goto finish
 

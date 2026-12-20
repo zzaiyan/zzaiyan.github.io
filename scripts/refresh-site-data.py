@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 import re
@@ -23,19 +24,26 @@ def refresh(label: str, command: list[str], timeout: int) -> None:
 
 
 def main() -> None:
-    refresh(
-        "Google Scholar",
-        [sys.executable, str(ROOT / "scripts" / "fetch-google-scholar.py")],
-        timeout=120,
-    )
-    refresh(
-        "GitHub stars",
-        ["node", "--use-env-proxy", str(ROOT / "scripts" / "fetch-github-stars.mjs")],
-        timeout=75,
-    )
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="Only validate the checked-in files offline")
+    if not parser.parse_args().check:
+        refresh(
+            "Google Scholar",
+            [sys.executable, str(ROOT / "scripts" / "fetch-google-scholar.py")],
+            timeout=50,
+        )
+        refresh(
+            "GitHub stars",
+            ["node", "--use-env-proxy", str(ROOT / "scripts" / "fetch-github-stars.mjs")],
+            timeout=90,
+        )
 
     scholar = json.loads(SITE_SNAPSHOT.read_text(encoding="utf-8"))
     validate_author(scholar)
+    catalog = json.loads((ROOT / "_data/publications.json").read_text(encoding="utf-8"))
+    required = {p["scholar_id"] for group in catalog.values() for p in group if p.get("scholar_id")}
+    if not required <= scholar["publications"].keys():
+        raise ValueError("Missing citation counts for linked papers")
     stars = json.loads((ROOT / "_data" / "metrics" / "github_stars.json").read_text(encoding="utf-8"))
     if not isinstance(stars, dict) or not stars:
         raise ValueError("Missing GitHub stars snapshot")
