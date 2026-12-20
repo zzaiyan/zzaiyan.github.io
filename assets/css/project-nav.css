@@ -1,0 +1,108 @@
+/* Shared paper navigation. Project colors and marks stay local. */
+.project-nav, .project-nav .mark, #chapters, .project-nav .controls {
+  display: flex;
+  align-items: center;
+}
+.project-nav {
+  position: sticky;
+  top: 15px;
+  z-index: 10;
+  background: rgb(255 255 255 / .65);
+  border: 1px solid #ffffffc7;
+  border-radius: 40px;
+  backdrop-filter: blur(20px) saturate(1.25);
+  width: min(1120px, 95%);
+  padding: 5px 14px 5px 20px;
+  min-height: 56px;
+  margin: auto;
+  justify-content: space-between;
+  box-shadow: 0 12px 38px #27456813, 0 2px 5px #22457507;
+  line-height: 1.5;
+}
+[data-theme=dark] .project-nav {
+  background: rgb(25 40 54 / .65);
+  border-color: #c5ddff21;
+  box-shadow: 0 10px 42px #0003;
+}
+.project-nav .mark { color: var(--ink); gap: 8px; letter-spacing: -.03em; font-weight: 700; font-size: 19px; }
+.project-nav .mark img { display: block; margin: 0; width: 32px; height: 32px; }
+[data-theme=dark] .project-nav .mark img { color-scheme: dark; }
+.project-nav .mark:hover { text-decoration: none; }
+#chapters { gap: 3px; position: relative; isolation: isolate; }
+#chapters::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: -1;
+  width: var(--tab-w, 0px);
+  height: var(--tab-h, 0px);
+  transform: translate(var(--tab-x, 0px), var(--tab-y, 0px));
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--sea) 14%, transparent);
+  pointer-events: none;
+}
+#chapters a {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 7px clamp(9px, 1.25vw, 18px);
+  border-radius: 22px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+#chapters a:hover { text-decoration: none; }
+#chapters a:hover:not([aria-current]) { background: var(--tint); }
+#chapters a[aria-current] { color: var(--ink); }
+.project-nav .controls { gap: 4px; }
+.project-nav .controls button, #menu {
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: none;
+}
+.project-nav .controls button:hover, #menu:hover { background: var(--tint); }
+#menu { display: none; }
+@media (min-width: 721px) and (max-height: 830px) {
+  body { padding-top: 10px; }
+  .project-nav { top: 10px; min-height: 49px; }
+}
+@media (max-width: 940px) {
+  #chapters a { padding-inline: 7px; font-size: 14px; }
+}
+@media (max-width: 810px) {
+  #chapters a { padding-inline: 5px; font-size: 13px; }
+}
+@media (max-width: 720px) {
+  body { padding-top: 9px; }
+  .project-nav { min-height: 48px; padding: 4px 6px 4px 14px; top: 9px; }
+  .project-nav .mark { font-size: 17px; gap: 5px; margin-right: auto; }
+  .project-nav .mark img { width: 26px; height: 26px; }
+  .js #menu { display: block; order: 1; }
+  .js #menu[aria-expanded=false] + #chapters { display: none; }
+  #chapters {
+    position: absolute;
+    top: calc(100% + 7px);
+    max-height: 72dvh;
+    overflow-y: auto;
+    right: 3%;
+    display: grid;
+    padding: 8px;
+    background: var(--color-canvas);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px #10243b26;
+  }
+  #chapters a { padding: 9px 18px; }
+  .no-js .project-nav { flex-wrap: wrap; position: static; }
+  .no-js #chapters { position: static; display: flex; flex-wrap: wrap; gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #chapters::before {
+    transition: transform 240ms cubic-bezier(.22,.78,.25,1), width 240ms cubic-bezier(.22,.78,.25,1);
+  }
+  #chapters a { transition: color var(--hover-motion), background-color var(--hover-motion), transform var(--switch-motion); }
+  #chapters a:active { transform: scale(.97); transition-duration: 80ms; }
+}
+@media (forced-colors: active) {
+  #chapters a[aria-current] { outline: 2px solid Highlight; }
+}
+

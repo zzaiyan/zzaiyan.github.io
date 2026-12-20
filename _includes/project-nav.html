@@ -1,0 +1,15 @@
+<nav class="project-nav">
+  <a class="mark" href="#top" target="_self">
+    <img src="icon.svg?v=3" width="32" height="32" alt="">{% if page.permalink == '/ms2tan/' %}{% include ms2tan-mark.html %}{% else %}{{ page.title }}{% endif %}
+  </a>
+  <button id="menu" aria-controls="chapters" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i><span class="visually-hidden"><span class="lang-en">Sections</span><span class="lang-zh">章节</span></span></button>
+  <div id="chapters">
+    {% for item in page.chapters %}
+    <a href="#{{ item[0] }}" target="_self"><span class="lang-en">{{ item[1] }}</span><span class="lang-zh">{{ item[2] }}</span></a>
+    {% endfor %}
+  </div>
+  <div class="controls">
+    <button id="theme-toggle" class="toolbar-btn" aria-label="Dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
+    <button id="lang-toggle" class="toolbar-btn">中文</button>
+  </div>
+</nav>

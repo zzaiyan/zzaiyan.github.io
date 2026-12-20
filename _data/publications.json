@@ -95,6 +95,7 @@
         "venue_key": "IEEE TGRS",
         "badge": "IEEE TGRS",
         "image": "images/publications/ms2tan.webp",
+        "project": "/ms2tan/",
         "tags": ["Time Series Reconstruction"],
         "author_roles": {"corresponding": [2]},
         "links": [

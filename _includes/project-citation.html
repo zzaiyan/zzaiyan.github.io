@@ -1,0 +1,18 @@
+<section class="chapter paper-citation" id="{{ include.anchor }}">
+  <div class="cite-head">
+    <h2><span class="lang-en">Citation</span><span class="lang-zh">引用</span></h2>
+    <button id="copy" aria-live="polite" aria-atomic="true">
+      <i class="fas fa-copy" aria-hidden="true"></i>
+      <span class="lang-en">Copy BibTeX</span><span class="lang-zh">复制 BibTeX</span>
+    </button>
+  </div>
+  <div class="cite-source">
+    {% if paper.citation.DOI %}
+      {{ paper.citation.container-title }}, {{ paper.citation.volume }} ({{ paper.citation.issued.date-parts[0][0] }}){% if paper.citation.page %}, {{ paper.citation.page | replace: "-", "–" }}{% endif %}
+      <br><a href="https://doi.org/{{ paper.citation.DOI }}">{{ paper.citation.DOI }}</a>
+    {% else %}
+      <a href="https://arxiv.org/abs/2612.03538">arXiv 2612.03538v1 · 2026</a>
+    {% endif %}
+  </div>
+  <pre id="bib">{{ include.bib }}</pre>
+</section>

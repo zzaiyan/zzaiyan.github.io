@@ -9,7 +9,7 @@ chapters:
   - [method, Method, 方法]
   - [results, Results, 结果]
   - [resources, Resources, 资源]
-  - [cite, BibTeX, 引用]
+  - [cite, Citation, 引用]
 affiliations:
   - [School of Geodesy and Geomatics, 测绘学院]
   - [School of Artificial Intelligence, 人工智能学院]
@@ -37,31 +37,15 @@ samples:
 <!doctype html>
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
 <head>
-  {% assign preview_version = '?v=5' %}
+  {% assign preview_version = '?v=7' %}
   {% include head.html %}
-  {% include head/custom.html %}
+  {% include head/custom.html project_icons=true %}
+  <link rel="stylesheet" href="{{ '/assets/css/project-nav.css' | relative_url }}?v=2">
+  <script src="{{ '/assets/js/project-nav.js' | relative_url }}?v=1" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v=2">
 </head>
 <body id="top">
-<nav>
-  <a class="mark" href="#top" target="_self">
-    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="var(--sea)" d="M1 21 16 13 31 21 16 30Z"/>
-      <path fill="var(--ink)" stroke="var(--color-canvas)" stroke-width="2" d="M0 15 16 6 32 15 16 24Z"/>
-      <path fill="var(--blue)" stroke="var(--color-canvas)" stroke-width="2" d="M0 10 16 1 32 10 16 19Z"/>
-      <path fill="var(--sea)" d="M16 2 30 10 16 18Z"/>
-    </svg>CoRE-UIR
-  </a>
-  <button id="menu" aria-controls="chapters" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i><span class="visually-hidden"><span class="lang-en">Sections</span><span class="lang-zh">章节</span></span></button>
-  <div id="chapters">
-    {% for item in page.chapters %}
-    <a href="#{{ item[0] }}" target="_self"><span class="lang-en">{{ item[1] }}</span><span class="lang-zh">{{ item[2] }}</span></a>
-    {% endfor %}
-  </div>
-  <div class="controls">
-    <button id="theme-toggle" class="toolbar-btn" aria-label="Dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
-    <button id="lang-toggle" class="toolbar-btn">中文</button>
-  </div>
-</nav>
+{% include project-nav.html %}
 
 <main>
   <div class="opening">
@@ -323,15 +307,8 @@ samples:
       <div><strong>CoRE-UIR</strong> <a href="{{ model }}/tree/main"><span class="lang-en">Checkpoints</span><span class="lang-zh">模型权重</span> ↗</a><a href="{{ repo }}"><span class="lang-en">Code</span><span class="lang-zh">代码</span> ↗</a></div>
     </div>
   </section>
-  <section class="chapter reading" id="cite">
-    <div class="eyebrow">BibTeX</div>
-    <div class="cite-head">
-      <h2><span class="lang-en">Citation</span><span class="lang-zh">引用</span></h2>
-      <button id="copy" aria-live="polite"><i class="fas fa-copy"></i> <span class="lang-en">Copy BibTeX</span><span class="lang-zh">复制 BibTeX</span></button>
-    </div>
-    <div class="note">{{ ref.container-title }}, {{ ref.volume }} (2026), 410–429<br><a href="https://doi.org/{{ ref.DOI }}">{{ ref.DOI }}</a></div>
-    <pre id="bib">{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}</pre>
-  </section>
+  {% capture bib_entry %}{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}{% endcapture %}
+{% include project-citation.html anchor="cite" bib=bib_entry %}
 </main>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="zoom-tools">
@@ -349,6 +326,7 @@ samples:
   <a href="#top" target="_self"><span class="lang-en">Back to top</span><span class="lang-zh">回到顶部</span> ↑</a>
 </footer>
 {% include scripts.html %}
-<script src="core-uir.js?v=5" defer></script>
+<script src="core-uir.js?v=7" defer></script>
+<script src="{{ '/assets/js/paper.js' | relative_url }}?v=1" defer></script>
 </body>
 </html>

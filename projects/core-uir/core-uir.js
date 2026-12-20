@@ -1,78 +1,5 @@
 (() => {
-  const nav = document.querySelector("nav");
-  const menu = document.getElementById("menu");
-  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
-  menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
-  });
-  document.addEventListener("click", event => {
-    if (!menu.contains(event.target)) closeMenu();
-  });
-  nav.addEventListener("focusout", event => {
-    if (!nav.contains(event.relatedTarget)) closeMenu();
-  });
-  nav.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menu.focus();
-    }
-  });
-
-  // Keep anchor navigation and the active section in sync after reflow.
-  const links = [...nav.querySelectorAll("#chapters a")];
-  const sections = links.map(link => document.querySelector(link.hash));
-  let active;
-  function markSection() {
-    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const index = bottom ? links.length - 1 :
-      sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .3 + 20);
-    const next = links[Math.max(0, index)];
-    if (active === next) return;
-    active?.removeAttribute("aria-current");
-    next.setAttribute("aria-current", "location");
-    active = next;
-  }
-  window.addEventListener("scroll", markSection, { passive: true });
-  window.addEventListener("scrollend", markSection);
-  window.addEventListener("resize", markSection);
-  new ResizeObserver(markSection).observe(document.querySelector("main"));
-  markSection();
-
   const mobile = matchMedia("(max-width: 720px)");
-  const authors = document.querySelector(".authors");
-  let shown;
-  function hideUnit() {
-    if (shown) shown.querySelector(".unit").hidden = true;
-    shown = null;
-  }
-  for (const author of authors.children) {
-    const button = author.querySelector("button");
-    const unit = author.querySelector(".unit");
-    function displayUnit() {
-      hideUnit();
-      shown = author;
-      unit.hidden = false;
-      if (mobile.matches) return;
-      const box = button.getBoundingClientRect();
-      const margin = unit.offsetWidth / 2 + 12;
-      const center = Math.min(document.documentElement.clientWidth - margin,
-        Math.max(margin, box.left + box.width / 2));
-      unit.style.left = center - author.getBoundingClientRect().left + "px";
-    }
-    author.addEventListener("pointerenter", e => {
-      if (e.pointerType === "mouse") displayUnit();
-    });
-    author.addEventListener("pointerleave", e => {
-      if (e.pointerType === "mouse" && shown === author && !button.matches(":focus-visible")) hideUnit();
-    });
-    button.addEventListener("focus", displayUnit);
-    button.addEventListener("click", displayUnit);
-    button.addEventListener("blur", () => { if (shown === author) hideUnit(); });
-  }
-  document.addEventListener("pointerdown", e => { if (!authors.contains(e.target)) hideUnit(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") hideUnit(); });
-  window.addEventListener("resize", hideUnit);
-
   const gallery = document.getElementById("compare");
   const figures = [...gallery.querySelectorAll("figure")];
   const ranges = gallery.querySelectorAll("input");
@@ -180,7 +107,6 @@
   window.addEventListener("pageshow", () => {
     if (baseline.value !== method) comparePatches(requested);
     split(ranges[current].valueAsNumber);
-    markSection();
   });
   const rowButtons = matrix.querySelectorAll("[data-row]");
   rowButtons.forEach(button => button.addEventListener("click", () => {
@@ -265,20 +191,4 @@
     pan.scrollBy(dx / 2, dy / 2);
   });
   pan.addEventListener("lostpointercapture", e => pointers.delete(e.pointerId));
-
-  const copy = document.getElementById("copy");
-  const bib = document.getElementById("bib");
-  const original = copy.innerHTML;
-  let timer;
-  copy.addEventListener("click", async () => {
-    clearTimeout(timer);
-    try {
-      await navigator.clipboard.writeText(bib.textContent);
-      copy.innerHTML = '<span class="lang-en">Copied</span><span class="lang-zh">已复制</span>';
-    } catch {
-      window.getSelection().selectAllChildren(bib);
-      copy.innerHTML = '<span class="lang-en">Selected · Copy manually</span><span class="lang-zh">已选中，请手动复制</span>';
-    }
-    timer = setTimeout(() => { copy.innerHTML = original; }, 2600);
-  });
 })();

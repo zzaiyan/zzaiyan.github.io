@@ -2,52 +2,11 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const one = selector => document.querySelector(selector);
   const chinese = () => document.documentElement.dataset.lang === "zh";
-  const chapters = one(".chapters");
-  const links = all(".chapters a");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  function markChapter() {
-    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const threshold = one("nav").getBoundingClientRect().bottom + 36;
-    const active = bottom ? links.at(-1) :
-      links.filter(link => one(link.hash).getBoundingClientRect().top <= threshold).at(-1);
-    links.forEach(link => {
-      if (link === active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-    chapters.style.setProperty("--tab-x", (active?.offsetLeft || 0) + "px");
-    chapters.style.setProperty("--tab-w", (active?.offsetWidth || 0) + "px");
-  }
-  let frame;
-  addEventListener("scroll", () => {
-    if (!frame) frame = requestAnimationFrame(() => { frame = null; markChapter(); });
-  }, { passive:true });
-  const observer = new ResizeObserver(markChapter);
-  observer.observe(one("main"));
-  observer.observe(chapters);
-  document.fonts.ready.then(markChapter);
-  links.forEach(link => link.addEventListener("click", event => {
-    if (!event.detail) {
-      const section = one(link.hash);
-      section.tabIndex = -1;
-      section.focus({ preventScroll:true });
-    }
-  }));
 
   function reveal(element) {
     if (!reduced.matches) element.animate([{ opacity:.66 }, { opacity:1 }], { duration:180, easing:"ease-out" });
   }
-
-  function showUnit(selected) {
-    all(".authors button").forEach(button => button.setAttribute("aria-expanded", button === selected));
-    all(".units [id]").forEach(unit => unit.hidden = unit.id !== selected?.getAttribute("aria-controls"));
-  }
-  document.addEventListener("click", event => {
-    const button = event.target.closest(".authors button");
-    showUnit(button?.getAttribute("aria-expanded") === "false" ? button : null);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") showUnit(null);
-  });
 
   const panels = one(".panels");
   const tiles = all(".tile");
@@ -104,7 +63,6 @@
       tile.firstElementChild.alt = caption;
     });
     all("dialog .close").forEach(b => b.setAttribute("aria-label", chinese() ? "关闭" : "Close"));
-    markChapter();
   }
   new MutationObserver(updateLabels).observe(document.documentElement, { attributes:true, attributeFilter:["data-lang"] });
   updateLabels();
@@ -227,21 +185,5 @@
   cloud.onkeydown = event => {
     if (event.key === "ArrowLeft") showBin(index - 1);
     if (event.key === "ArrowRight") showBin(index + 1);
-  };
-
-  const copy = one("#copy");
-  const original = copy.innerHTML;
-  let timeout;
-  copy.onclick = async () => {
-    const bib = one("#bib");
-    try {
-      await navigator.clipboard.writeText(bib.textContent);
-      copy.textContent = chinese() ? "已复制" : "Copied";
-    } catch {
-      getSelection().selectAllChildren(bib);
-      copy.textContent = chinese() ? "已选中，请手动复制" : "Selected for manual copy";
-    }
-    clearTimeout(timeout);
-    timeout = setTimeout(() => { copy.innerHTML = original; }, 2500);
   };
 })();

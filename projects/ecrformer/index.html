@@ -47,26 +47,14 @@ coverage:
 <head>
   {% assign preview_version = '?v=ecr2' %}
   {% include head.html %}
-  {% include head/custom.html %}
-  <link rel="stylesheet" href="ecrformer.css?v=3">
+  {% include head/custom.html project_icons=true %}
+  <link rel="stylesheet" href="ecrformer.css?v=5">
+  <link rel="stylesheet" href="{{ '/assets/css/project-nav.css' | relative_url }}?v=2">
+  <script src="{{ '/assets/js/project-nav.js' | relative_url }}?v=1" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v=2">
 </head>
 <body id="top">
-<nav>
-  <a class="brand" target="_self" href="#top">
-    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="12" fill="currentColor"/>
-      <path d="M5 15 Q11 9 16 15 T27 15 M6 20 Q11 14 16 20 T26 20" fill="none" stroke="var(--paper)" stroke-width="2"/>
-      <ellipse cx="16" cy="16" rx="17" ry="6" transform="rotate(-41 16 16)" stroke="var(--accent)" fill="none" stroke-width="1.7"/>
-    </svg>ECRformer
-  </a>
-  <div class="chapters">
-    {% for c in page.chapters %}<a target="_self" href="#{{ c[0] }}"><span class="lang-en">{{ c[1] }}</span><span class="lang-zh">{{ c[2] }}</span></a>{% endfor %}
-  </div>
-  <div class="prefs">
-    <button id="theme-toggle" aria-label="Dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
-    <button id="lang-toggle">中文</button>
-  </div>
-</nav>
+{% include project-nav.html %}
 <main>
   <header>
     <svg class="cloud-bands" aria-hidden="true" viewBox="0 0 1440 460" preserveAspectRatio="none">
@@ -79,21 +67,28 @@ coverage:
       <use href="#cloud-bank" transform="translate(-14 29) rotate(8)"/>
       <use href="#cloud-bank" transform="translate(1460 12) scale(-1 1) rotate(18)"/>
     </svg>
-    <a class="kicker" href="https://doi.org/{{ ref.DOI }}">ISPRS Journal of Photogrammetry and Remote Sensing · 2026 ↗</a>
-    <h1><span>ECRformer</span></h1>
-    <p class="subtitle"><span class="lang-en">{{ ref.title | remove_first: "ECRformer: " | replace: "semantic-decoupled", "semantic‑decoupled" }}</span><span class="lang-zh">面向多模态卫星影像的语义解耦学习与高效去云 Transformer</span></p>
+    <a class="journal" href="https://doi.org/{{ ref.DOI }}">ISPRS Journal of Photogrammetry and Remote Sensing <span>· 2026</span></a>
+    <h1>
+      <span class="wordmark">ECRformer</span>
+      <span class="lang-en">{{ ref.title | remove_first: "ECRformer: " | replace: "semantic-decoupled", "semantic‑decoupled" }}</span><span class="lang-zh">面向多模态卫星影像的语义解耦学习与高效去云 Transformer</span>
+    </h1>
     <div class="authors">
       {% for a in ref.author %}
         {% assign i = page.authors[forloop.index0] %}
-        <button aria-controls="unit-{{ i }}" aria-expanded="false">{{ a[1] }} {{ a[0] }}<sup>{{ 'abcde' | slice: i }}{% if paper.display.author_roles.corresponding contains forloop.index %}*{% endif %}</sup></button>
+        {% assign u = page.units[i] %}
+        <span class="author">
+          <button aria-describedby="unit-{{ forloop.index }}">{{ a[1] }} {{ a[0] }}<sup>{{ 'abcde' | slice: i }}{% if paper.display.author_roles.corresponding contains forloop.index %}*{% endif %}</sup></button>
+          <span class="unit" role="tooltip" id="unit-{{ forloop.index }}" hidden>
+            <span class="lang-en">{{ u[0] }}<br>{{ u[1] }}</span><span class="lang-zh">{{ u[3] }}{{ u[2] }}</span>
+          </span>
+        </span>
       {% endfor %}
     </div>
-    <div class="units">
+    <div class="affiliation">
       <div class="lang-en"><sup>abc</sup> Wuhan University · <sup>d</sup> China University of Geosciences (Wuhan) · <sup>e</sup> Zhengzhou University · * Corresponding authors</div>
       <div class="lang-zh"><sup>abc</sup> 武汉大学 · <sup>d</sup> 中国地质大学（武汉） · <sup>e</sup> 郑州大学 · * 通讯作者</div>
-      {% for u in page.units %}<div id="unit-{{ forloop.index0 }}" hidden><span class="lang-en" title="{{ u[0] }}">{{ u[4] }}, {{ u[1] }}</span><span class="lang-zh" title="{{ u[2] }}">{{ u[3] }}{{ u[5] }}</span></div>{% endfor %}
     </div>
-    <div class="resources">
+    <div class="links">
       <a href="{{ pdf }}"><i class="fas fa-file-pdf"></i> <span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
       <a href="{{ repo }}"><i class="fab fa-github"></i> <span class="lang-en">Code</span><span class="lang-zh">代码</span></a>
       <a href="{{ repo }}/tree/master/pretrained"><i class="fas fa-cube"></i> <span class="lang-en">Weights</span><span class="lang-zh">权重</span></a>
@@ -136,8 +131,8 @@ coverage:
     <span class="lang-zh">来自论文的 SEN12MS-CR 测试样例。四幅图对应同一地块，前两幅为输入，参考图为另一次无云观测。联动放大可对照同一位置的细节。</span>
   </div>
 
-  <section class="reading" id="method">
-    <div class="kicker">01 &nbsp; / &nbsp; SDFL</div>
+  <section class="reading chapter" id="method">
+    <div class="eyebrow">01 &nbsp; / &nbsp; SDFL</div>
     <h2><span class="lang-en">Structure first, then texture</span><span class="lang-zh">先恢复结构，再还原纹理</span></h2>
     <p class="lang-en">Radar traces field boundaries through clouds. Clear parts of the optical image supply color and texture. ECRformer combines two Sentinel-1 radar channels with 13 cloudy Sentinel-2 bands to predict 13 optical bands. During training, the intermediate images along the bottom of the diagram guide the network.</p>
     <p class="lang-zh">雷达能穿透云层，勾勒农田边界。光学影像的清晰区域提供色彩和纹理线索。ECRformer 融合 Sentinel-1 的两个雷达通道与 Sentinel-2 的 13 个有云光学波段，预测 13 个光学波段。训练时，图下方的中间输出用于分阶段监督。</p>
@@ -173,8 +168,8 @@ coverage:
     </div>
   </section>
 
-  <section class="reading" id="results">
-    <div class="kicker">02 &nbsp; / &nbsp; <span class="lang-en">Paper results</span><span class="lang-zh">论文结果</span></div>
+  <section class="reading chapter" id="results">
+    <div class="eyebrow">02 &nbsp; / &nbsp; <span class="lang-en">Paper results</span><span class="lang-zh">论文结果</span></div>
     <h2><span class="lang-en">How much compute does Light save?</span><span class="lang-zh">轻量版节省了多少计算量？</span></h2>
     <p class="lang-en">Light uses 35.78 G FLOPs compared with 102.47 G for Full. On SEN12MS-CR, the two models reach 32.75 and 33.37 dB PSNR, respectively. The paper also reports cross-domain results on <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a>.</p>
     <p class="lang-zh">Light 将计算量从 Full 的 102.47 G FLOPs 降至 35.78 G FLOPs。在 SEN12MS-CR 上，Light 和 Full 的 PSNR 分别为 32.75 和 33.37 dB。下表也列出两种模型在 <a href="https://github.com/RSIIPAC/LuojiaSET-OSFCR">LuojiaSET-OSFCR</a> 上的跨域测试结果。</p>
@@ -226,14 +221,8 @@ coverage:
     <p class="lang-zh">云量为 0–20% 时，Full 的 PSNR 为 36.75 dB。云量为 80–100% 时，Full 达到 30.09 dB，EMRDM 为 29.89 dB。<a href="{{ pdf }}#page=14">图 15</a> 的配准实验还显示，随着雷达影像偏移增大，PSNR 和 SSIM 随之降低。</p>
   </section>
 
-  <section class="reading" id="cite">
-    <div class="kicker">03 &nbsp; / &nbsp; BibTeX</div>
-    <div class="bar"><h2><span class="lang-en">Citation</span><span class="lang-zh">引用</span></h2>
-      <button id="copy" aria-live="polite"><span class="lang-en">Copy BibTeX</span><span class="lang-zh">复制 BibTeX</span></button>
-    </div>
-    <a href="https://doi.org/{{ ref.DOI }}">{{ ref.DOI }} ↗</a>
-    <pre id="bib">{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}</pre>
-  </section>
+  {% capture bib_entry %}{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}{% endcapture %}
+{% include project-citation.html anchor="cite" bib=bib_entry %}
 </main>
 <footer class="reading"><a target="_self" href="{{ '/' | relative_url }}#{{ paper.id }}">← <span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span></a><a href="#top" target="_self"><span class="lang-en">Top</span><span class="lang-zh">顶部</span> ↑</a></footer>
 <dialog id="figure-dialog" aria-labelledby="figure-name">
@@ -264,6 +253,7 @@ coverage:
   <div class="source"><span class="lang-en">Fig. 7 · SAR and cloudy optical inputs · ECRformer prediction</span><span class="lang-zh">图 7 · 雷达与有云光学输入 · ECRformer 预测</span></div>
 </dialog>
 {% include scripts.html %}
-<script defer src="ecrformer.js?v=2"></script>
+<script defer src="ecrformer.js?v=5"></script>
+<script src="{{ '/assets/js/paper.js' | relative_url }}?v=1" defer></script>
 </body>
 </html>

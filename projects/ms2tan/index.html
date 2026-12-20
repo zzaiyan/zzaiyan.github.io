@@ -1,0 +1,175 @@
+---
+layout: none
+permalink: /ms2tan/
+title: MS²TAN
+seo_title: "MS²TAN | Multiscale Restoration of Optical Time-Series Images"
+description: Follow 10 observations of the same landscape and compare MS²TAN reconstructions with optical satellite images affected by clouds or sensor gaps.
+chapters:
+  - [explore, Time series, 时序]
+  - [results, Results, 结果]
+  - [method, Method, 方法]
+  - [attention, Attention, 注意力]
+  - [citation, Citation, 引用]
+units: ["1,2","1,2","1,2","1,2","1,2","3,4"]
+affiliations:
+  - [CUG Wuhan, "School of Computer Science, China University of Geosciences, Wuhan", 中国地质大学（武汉）计算机学院]
+  - [ERC (MOE), "Engineering Research Center of Natural Resource Information Management and Digital Twin Engineering Software, Ministry of Education", 自然资源信息管理与数字孪生工程软件教育部工程研究中心]
+  - [Hunan, Second Surveying and Mapping Institute of Hunan Province, 湖南省第二测绘院]
+  - [Key Lab (MNR), "Key Laboratory of Natural Resources Monitoring and Supervision in Southern Hilly Region, Ministry of Natural Resources", 自然资源部南方丘陵区自然资源监测监管重点实验室]
+---
+{% assign paper = site.data.publications.journal | where: "id", "zhang2025multi" | first %}
+{% assign pdf = '/assets/pubs/ms2tan.pdf' | relative_url %}
+<!doctype html>
+<html lang="en" class="no-js" data-lang="en" data-theme="light">
+<head>
+  {% assign preview_version = '?v=ms1' %}
+  {% include head.html %}
+  {% include head/custom.html project_icons=true %}
+  <link rel="stylesheet" href="ms2tan.css?v=2">
+  <link rel="stylesheet" href="{{ '/assets/css/project-nav.css' | relative_url }}?v=2">
+  <script src="{{ '/assets/js/project-nav.js' | relative_url }}?v=1" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v=2">
+</head>
+<body id="top">
+{% include project-nav.html %}
+
+<main>
+<div class="opening">
+  <svg class="terrain" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+    <defs>
+      <g id="series">
+        {% for n in (0..19) %}
+        <path transform="translate(0 {{ n | times: 7 }})" d="M-40 130 Q52 {{ n | times: 3 }} 112 110 T222 100 T339 67 L430 120"/>
+        {% endfor %}
+        <path stroke-width="2" d="M-40 193 Q52 90 112 173 T222 163 T339 130 L430 183"/>
+        <g fill="currentColor" stroke="none"><circle cx="112" cy="173" r="5"/><circle cx="222" cy="163" r="5"/><circle cx="339" cy="130" r="5"/></g>
+      </g>
+    </defs>
+    <use href="#series" transform="translate(-8 4) rotate(13)"/>
+    <use href="#series" transform="translate(1450 280) scale(-1 -1) rotate(-14)"/>
+  </svg>
+  <header>
+    <a class="journal" href="https://doi.org/{{ paper.citation.DOI }}">{{ paper.citation.container-title }} <span>· 2025</span></a>
+    <h1>
+      <span class="wordmark">{% include ms2tan-mark.html hero=true %}</span>
+      <span class="lang-en">{{ paper.citation.title | replace: 'Spatial-Temporal','Spatial–Temporal' }}</span>
+      <span class="lang-zh">基于掩膜时空注意力网络的光学时序影像缺失数据多尺度重建</span>
+    </h1>
+    <div class="authors">
+      {% for author in paper.citation.author %}
+      {% assign ids = page.units[forloop.index0] | split: ',' %}
+      <span class="author">
+        <button aria-describedby="unit-{{ forloop.index }}">{{ author[1] }} {{ author[0] }}<sup>{{ page.units[forloop.index0] }}{% if paper.display.author_roles.corresponding contains forloop.index %}*{% endif %}</sup></button>
+        <span class="unit" role="tooltip" id="unit-{{ forloop.index }}" hidden>
+          {% for id in ids %}{% assign pos = id | minus: 1 %}{% assign org = page.affiliations[pos] %}
+            <span class="lang-en">{{ org[1] }}</span><span class="lang-zh">{{ org[2] }}</span>{% unless forloop.last %}<br>{% endunless %}
+          {% endfor %}
+        </span>
+      </span>
+      {% endfor %}
+    </div>
+    <div class="affiliation">
+      {% for org in page.affiliations %}<span><sup>{{ forloop.index }}</sup>{{ org[0] }}</span> {% endfor %}
+      <span class="lang-en">* Corresponding author</span><span class="lang-zh">* 通讯作者</span>
+    </div>
+    <div class="links">
+      <a href="{{ pdf }}"><i class="fas fa-file-pdf"></i><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
+      <a href="https://doi.org/{{ paper.citation.DOI }}"><i class="fas fa-book-open"></i>IEEE</a>
+      <a href="https://arxiv.org/abs/2406.13358"><i class="ai ai-arxiv"></i>arXiv</a>
+      <a href="https://github.com/CUG-BEODL/MS2TAN"><i class="fab fa-github"></i><span class="lang-en">Code</span><span class="lang-zh">代码</span></a>
+    </div>
+  </header>
+  <section id="explore" class="viewer">
+    <div class="row toolbar">
+      <div class="cases">
+        <button aria-pressed="true"><span lang="en">Simulated clouds</span><span lang="zh">模拟云遮</span></button>
+        <button aria-pressed="false"><span lang="en">Real stripes</span><span lang="zh">真实条带</span></button>
+        <button aria-pressed="false"><span lang="en">Real clouds</span><span lang="zh">真实云遮</span></button>
+      </div>
+      <span id="scene">EarthNet2021</span>
+      <a href="{{ pdf }}#page=10" id="source">Fig. 7</a>
+    </div>
+    <div id="frames">
+      <button><span lang="en">Input</span><span lang="zh">缺失输入</span><img src="f7-0-2.webp?v=1" alt="Masked observation"></button>
+      <button><b>{% include ms2tan-mark.html %}</b><img src="f7-1-2.webp?v=1" alt="MS²TAN reconstruction"></button>
+      <button><span lang="en">Ground truth</span><span lang="zh">同期真值</span><img src="f7-2-2.webp?v=1" alt="Ground truth"></button>
+    </div>
+    <div class="transport">
+      <button id="play"><i class="fas fa-play"></i></button>
+      <div id="strip">{% for i in (1..10) %}<button><img src="f7-1-{{ i }}.webp?v=1" alt=""><span>{{ i }}</span></button>{% endfor %}</div>
+      <output id="count">02 / 10</output>
+    </div>
+    <div id="guide" class="note"></div>
+  </section>
+</div>
+<section id="results" class="wrap chapter">
+  <div class="eyebrow"><span lang="en">Results</span><span lang="zh">重建结果</span></div>
+  <h2><span lang="en">When gaps overlap</span><span lang="zh">两个时相都缺失的区域，能恢复多少细节？</span></h2>
+  <p lang="en">In these Landsat images, both the target (a) and its temporal neighbor (b) have simulated sensor gaps. Follow the thin line through the lower crops. Direct copying (c) leaves a black strip. MS²TAN (g) reconnects the line, though it appears softer than in the ground truth (h).</p>
+  <p lang="zh">这组 Landsat 影像模拟了传感器条带缺失。目标影像 (a) 和邻近时相 (b) 的缺口重叠，直接复制 (c) 仍会留下黑带。沿下排局部图中的细线观察，MS²TAN (g) 接续了线条，但边缘比真值 (h) 略模糊。</p>
+  <figure>
+    <button class="plate"><i class="fas fa-expand-arrows-alt"></i><img src="landsat.webp?v=1" width="2580" height="700" alt="Landsat dual-temporal restoration, red boxes enlarged below" data-zh="Landsat 双时相重建，下排为红框局部放大"></button>
+    <figcaption><a href="{{ pdf }}#page=9">Fig. 6</a> · <span lang="en">Dual-temporal inputs. The bottom row enlarges each red box. Compare (f) STS-CNN and (g) MS²TAN with (h) the target image before masking.</span><span lang="zh">双时相输入，下排放大上排红框。对照 (f) STS-CNN、(g) MS²TAN 与 (h) 添加掩膜前的目标影像。</span></figcaption>
+  </figure>
+  <div class="numbers">
+    <h3><span lang="en">With a longer sequence</span><span lang="zh">使用多时相输入时</span></h3>
+    <p lang="en">On simulated gaps, MS²TAN reduces mean absolute error by <strong>9.76%</strong> on Landsat and <strong>9.30%</strong> on EarthNet2021 relative to U-TILISE.</p>
+    <p lang="zh">在模拟缺失的多时相实验中，相比 U-TILISE，MS²TAN 在 Landsat 和 EarthNet2021 上的平均绝对误差分别降低 <strong>9.76%</strong> 和 <strong>9.30%</strong>。</p>
+    <table>
+      <thead><tr><th><span lang="en">Dataset</span><span lang="zh">数据集</span></th><th><span lang="en">Method</span><span lang="zh">方法</span></th><th>MAE ↓</th><th>PSNR ↑ <small>(dB)</small></th></tr></thead>
+      <tbody>
+        <tr><th rowspan="2">Landsat</th><td>U-TILISE</td><td>0.0082</td><td>38.45</td></tr>
+        <tr><td>MS²TAN</td><td>0.0074</td><td>39.01</td></tr>
+        <tr><th rowspan="2">EarthNet2021</th><td>U-TILISE</td><td>0.0086</td><td>38.29</td></tr>
+        <tr><td>MS²TAN</td><td>0.0078</td><td>38.91</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><a href="{{ pdf }}#page=9">Table II</a> · <span lang="en">MAE uses values normalized to [0, 1]. Higher peak signal-to-noise ratio (PSNR) is better.</span><span lang="zh">MAE 基于归一化到 [0, 1] 的像素值。峰值信噪比（PSNR）越高越好。</span></div>
+  </div>
+</section>
+<section id="method" class="wrap chapter">
+  <div class="eyebrow"><span lang="en">Method</span><span lang="zh">方法</span></div>
+  <h2><span lang="en">Rebuild the scene from coarse to fine</span><span lang="zh">从大范围地物轮廓到局部纹理</span></h2>
+  <p lang="en">MS²TAN starts with large patches and refines its estimate with smaller ones. At each scale, it first looks at the same position across time, then at neighboring patches in the same image. A mask limits the influence of missing observations.</p>
+  <p lang="zh">MS²TAN 先用大图块估计地物轮廓，再用小图块细化纹理。每个尺度都先在不同时相查找同一位置的信息，再看同一幅影像里的周边图块。掩膜限制缺失观测对注意力的影响。</p>
+  <figure>
+    <button class="plate"><i class="fas fa-expand-arrows-alt"></i><img src="architecture.webp?v=1" width="1976" height="1064" alt="MS²TAN architecture and training objectives" data-zh="MS²TAN 多尺度重建架构与训练目标"></button>
+    <figcaption><a href="{{ pdf }}#page=4">Fig. 1</a> · <span lang="en">Training combines pixel, structural and perceptual losses at three scales.</span><span lang="zh">训练时，在三个尺度上联合优化像素、结构和感知损失。</span></figcaption>
+  </figure>
+  <figure id="msta">
+    <h3><span lang="en">Masked spatial–temporal attention (MSTA)</span><span lang="zh">掩膜时空注意力（MSTA）</span></h3>
+    <button class="plate" aria-haspopup="dialog"><i class="fas fa-expand-arrows-alt" aria-hidden="true"></i><img src="msta.webp?v=1" width="2480" height="1530" alt="Fig. 2 · MSTA-based feature extractor (MFE)" data-zh="图 2 · 基于 MSTA 的特征提取器（MFE）"></button>
+    <figcaption><a href="{{ pdf }}#page=4">Fig. 2</a> · <span lang="en">The feature extractor (MFE) stacks MSTA units. Each unit compares the same location across time (left), then different locations within a frame (right). The masks exclude patches with too much missing data and prevent each patch from attending to itself.</span><span lang="zh">特征提取器（MFE）由多个 MSTA 单元堆叠而成。每个单元先比较同一位置的不同时间（左下），再比较同一时相的不同位置（右下）。掩膜排除缺失比例过高的图块，并阻止图块关注自身。</span></figcaption>
+  </figure>
+</section>
+<section id="attention" class="wrap chapter">
+  <div>
+    <div class="eyebrow"><span lang="en">Temporal attention</span><span lang="zh">时间注意力</span></div>
+    <h2><span lang="en">Which frames help fill a gap?</span><span lang="zh">模型借用了哪些时相的信息？</span></h2>
+    <p lang="en">Follow the red box in the third column. Without masking, several attention heads concentrate on the obscured frame itself. With masking, bright responses shift to visible patches at other times.</p>
+    <p lang="zh">看第三列红框内的目标时相。无掩膜时，多个注意力头集中在被遮挡的这一帧。加上掩膜后，亮色响应转向其他时相中可见的图块。</p>
+  </div>
+  <figure>
+    <button class="plate"><i class="fas fa-expand-arrows-alt"></i><img src="attention.webp?v=1" width="1530" height="1452" alt="Attention scores for frame three with and without masking" data-zh="有无掩膜时重建第 3 帧的注意力得分"></button>
+    <figcaption><a href="{{ pdf }}#page=11">Fig. 10</a> · <span lang="en">First MSTA unit. Input above, unmasked scores in rows 2–5 and masked scores in rows 6–9.</span><span lang="zh">首个 MSTA 单元。顶行为输入，第 2–5 行无掩膜，第 6–9 行有掩膜。</span></figcaption>
+  </figure>
+</section>
+
+{% capture bib_entry %}@article{zhang2025multi,
+  title = &#123;{{ paper.citation.title }}&#125;,
+  author = &#123;{% for a in paper.citation.author %}{{ a[0] }}, {{ a[1] }}{% unless forloop.last %} and {% endunless %}{% endfor %}&#125;,
+  journal = &#123;{{ paper.citation.container-title }}&#125;,
+  year = {2025},
+  volume = {63},
+  pages = {1--15},
+  note = {Art. no. 5625915},
+  doi = &#123;{{ paper.citation.DOI }}&#125;
+}{% endcapture %}
+{% include project-citation.html anchor="citation" bib=bib_entry %}
+</main>
+<dialog aria-labelledby="caption"><div class="row"><strong id="caption"></strong><button id="close">×</button></div><div id="zoom" tabindex="0"></div></dialog>
+<script src="{{ '/assets/js/lang-toggle.js' | relative_url }}{{ preview_version }}" defer></script>
+<script src="ms2tan.js?v=2" defer></script>
+<script src="{{ '/assets/js/paper.js' | relative_url }}?v=1" defer></script>
+</body>
+</html>
