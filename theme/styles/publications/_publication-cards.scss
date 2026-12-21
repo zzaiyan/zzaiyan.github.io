@@ -161,6 +161,16 @@ $compact-card-padding-block: 0.9em;
   text-overflow: ellipsis;
 }
 
+.badge__oral {
+  margin: -0.3em -0.72em -0.3em 0.64em;
+  padding: 0.3em 0.65em;
+  color: palette("amber", ink);
+  background: linear-gradient(115deg, mix(neutral(white), palette("amber"), 48%), palette("amber"));
+}
+
+// List mode hides the figure, so keep the presentation type beside the year there.
+.publications:not(.is-list) .pub-oral--list { display: none; }
+
 .badge--inline {
   position: static;
   flex: 0 0 auto;

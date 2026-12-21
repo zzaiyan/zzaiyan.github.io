@@ -1,6 +1,7 @@
 {% assign pub = include.pub %}
 {% assign reference = pub.citation %}
 {% assign display = pub.display %}
+{% capture oral_label %}<span class="lang-en">Oral</span><span class="lang-zh">口头报告</span>{% endcapture %}
 {% assign compact = false %}
 {% if display.layout == "compact" %}{% assign compact = true %}{% endif %}
 {% assign pub_url = reference.URL %}
@@ -15,7 +16,12 @@
   <div class="paper-box-image">
     <a class="publication-figure" href="{{ display.image | relative_url }}" aria-haspopup="dialog">
       <span class="visually-hidden"><span class="lang-en">Enlarge figure for </span><span class="lang-zh">放大插图：</span>{{ reference.title | escape }}</span>
-      {% if display.badge %}<span class="badge" aria-hidden="true">{{ display.badge }}</span>{% endif %}
+      {% if display.badge %}
+        <span class="badge">
+          <span aria-hidden="true">{{ display.badge }}</span>
+          {% if display.oral == true %}<span class="badge__oral">{{ oral_label }}</span>{% endif %}
+        </span>
+      {% endif %}
       <img src="{{ display.image | relative_url }}" loading="lazy" decoding="async" alt="">
     </a>
   </div>
@@ -49,7 +55,7 @@
     <div class="pub-venue">
       <em class="pub-venue-name" lang="en">{{ display.venue | default: reference.container-title }}</em><span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span>
       {%- if display.oral == true -%}
-        &nbsp;<span class="pub-metric-chip"><span class="lang-en">Oral</span><span class="lang-zh">口头报告</span></span>
+        <span class="pub-oral{% if display.badge and compact == false %} pub-oral--list{% endif %}">&nbsp;<span class="pub-metric-chip">{{ oral_label }}</span></span>
       {%- endif %}
       {%- if display.accepted -%}
         <span class="pub-status"> · <span class="lang-en">Accepted</span><span class="lang-zh">已录用</span></span>
