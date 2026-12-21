@@ -53,10 +53,11 @@
     </div>
     {% endif %}
     <div class="pub-venue">
-      <em class="pub-venue-name" lang="en">{{ display.venue | default: reference.container-title }}</em><span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span>
+      <em class="pub-venue-name" lang="en">{{ display.venue | default: reference.container-title }}</em>
       {%- if display.oral == true -%}
         <span class="pub-oral{% if display.badge and compact == false %} pub-oral--list{% endif %}">&nbsp;<span class="pub-metric-chip">{{ oral_label }}</span></span>
-      {%- endif %}
+      {%- endif -%}
+      <span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span>
       {%- if display.accepted -%}
         <span class="pub-status"> · <span class="lang-en">Accepted</span><span class="lang-zh">已录用</span></span>
       {%- endif %}
