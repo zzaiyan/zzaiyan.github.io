@@ -14,7 +14,7 @@
     {
         "date": "2026.10",
         "emoji": "🏆",
-        "content": "I was awarded the **National Scholarship for Graduate Students**.",
+        "content": "I received the **National Scholarship for Graduate Students**.",
         "content_zh": "我获得了 **研究生国家奖学金**。"
     },
     {
@@ -38,8 +38,8 @@
     {
         "date": "2026.07",
         "emoji": "💻",
-        "content": "I began my **Research Internship** at **Shanghai AI Laboratory**.",
-        "content_zh": "我开始了在 **上海人工智能实验室** 的 **研究型实习**。"
+        "content": "I joined **Shanghai AI Laboratory** as a **Research Intern**.",
+        "content_zh": "我加入 **上海人工智能实验室**，担任 **研究实习生**。"
     },
     {
         "date": "2026.04",
@@ -63,7 +63,7 @@
         "date": "2025.09",
         "emoji": "🎓",
         "content": "I began my **master’s studies** at **Wuhan University**.",
-        "content_zh": "我开始在 **武汉大学** 攻读 **硕士** 学位。"
+        "content_zh": "我开始在 **武汉大学** 攻读 **硕士学位**。"
     },
     {
         "date": "2025.05",
