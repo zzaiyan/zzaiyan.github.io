@@ -18,7 +18,7 @@ npm run serve -- --livereload
 
 ## 2. 更新个人信息和主页内容
 
-先打开 [`_config.yml`](../_config.yml)，填写站点地址、作者信息与社交链接；再打开 [`_pages/about.md`](../_pages/about.md)，更新中英文介绍和研究方向。修改配置后，停止并重新运行预览命令。
+在 [站点配置](../_config.yml) 填写域名、仓库和访客统计配置。修改该文件后重启预览。在 [个人资料](../content/profile.yml) 更新姓名、头像、联系方式、学术档案、分享图和 SEO。填写 [双语介绍](../content/about.yml) 里的简介、研究方向和公告。将 `announcement.enabled` 设为 `false` 可隐藏公告。
 
 要更新某个内容区块，打开对应文件，参照现有条目添加或修改：
 
@@ -31,15 +31,15 @@ npm run serve -- --livereload
 | 合作者、开源工具 | [`content/collaborators.json`](../content/collaborators.json)、[`tools.json`](../content/tools.json) |
 | 导航菜单 | [`content/navigation.yml`](../content/navigation.yml) |
 
-中文字段使用 `_zh` 后缀；主页文字分别放在 `lang-en`、`lang-zh` 区块。保存后回到浏览器，确认新内容出现在对应位置。
+双语介绍使用 `en` 和 `zh`，条目中的中文字段通常带 `_zh` 后缀。介绍支持 Markdown 链接，联系语句里的 `[emails]` 会替换为个人资料中的邮箱。
 
 在项目的 `repo` 中填写 `owner/repo`，定时刷新会自动更新 Star 数。新闻中可用 `[论文简称](#论文ID)` 跳转到对应的可见卡片。
 
-将 `media/site/share.png` 替换为自己的 1200 × 630 分享图，或在 `_config.yml` 中将 `share_image` 改为其他图片路径。
+将 `media/site/share.png` 替换为自己的 1200 × 630 分享图，或在 `content/profile.yml` 中将 `share_image` 改为其他图片路径。
 
 ## 3. 添加一篇论文
 
-将论文图片放入 `media/publications/`，PDF 放入 `media/publications/`。打开 [`content/publications.json`](../content/publications.json)，在 `journal`、`conference` 或 `preprint` 数组中添加记录。
+将论文图片和 PDF 放入 `media/publications/`。打开 [`content/publications.json`](../content/publications.json)，在 `journal`、`conference` 或 `preprint` 数组中添加记录。
 
 以期刊论文为例，将下面的示例替换成论文信息，并使用新的唯一 `id`：
 
@@ -88,7 +88,9 @@ npm run citations:check
 
 回到预览页，确认论文出现在正确分类，作者顺序和通讯标记正确，并点击 **Cite** 检查生成的引用。
 
-## 4. 按需刷新统计快照
+## 4. 统计快照与离线检查
+
+日常维护只需运行 `python3 scripts/metrics/refresh-site-data.py --check`。以下采集说明供自行配置统计的模板使用者参考。
 
 部署只离线校验并使用 `content/metrics` 里随提交发布的两份快照。独立的本地任务每天采集数据。仅当 Scholar 总引用与上次确认上线的总数相差至少 5 次时，才随同逐篇引用和仓库星数一起更新。下降需二次核实。
 
@@ -117,9 +119,9 @@ npm run data:refresh
 
 在浏览器中切换中英文和深浅色主题，检查本次更新的文字、图片、论文按钮和 **Cite** 弹窗。预览期间再次修改论文后，重新运行 `npm run data:build`。
 
-如果要调整排版，从 `_sass/` 中对应的样式文件开始；页面结构在 `_includes/` 和 `_layouts/` 中修改。保存后在预览中确认效果。
+如果要调整排版，从 `theme/styles/` 中对应的样式文件开始；页面结构在 `theme/components/` 和 `theme/layouts/` 中修改。保存后在预览中确认效果。
 
-调整配色时，在 [`_sass/_palette.scss`](../_sass/_palette.scss) 修改基础色族，在 [`_sass/_theme.scss`](../_sass/_theme.scss) 调整浅深主题的用途颜色。卡片使用统一底色，悬停时显示固定的紫—青—青绿渐变边缘与阴影；插图保留原图模糊填充。保存后分别检查浅色和深色主题。
+调整配色时，在 [`theme/styles/base/_palette.scss`](../theme/styles/base/_palette.scss) 修改基础色族，在 [`theme/styles/base/_theme.scss`](../theme/styles/base/_theme.scss) 调整浅深主题的用途颜色。卡片使用统一底色，悬停时显示固定的紫—青—青绿渐变边缘与阴影；插图保留原图模糊填充。保存后分别检查浅色和深色主题。
 
 ## 6. 提交并发布
 
@@ -136,10 +138,11 @@ npm run data:refresh
 
 ```bash
 git diff
-git add .
+git add content/about.yml   # 示例，按实际修改指定文件
 git commit -m "Update homepage"
-git push origin main
 ```
+
+确认待发布的提交和两个目标后，再推送到 `main`。详见[部署指南](deployment.md)。
 
 打开 GitHub 的 **Actions → Deploy website**，等待构建、GitHub Pages 和 SSH 部署三个任务成功。最后分别访问两个站点，确认内容已更新；`deploy-version.json` 中的 `commit` 应与本次提交一致。
 

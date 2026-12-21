@@ -18,7 +18,7 @@ Open http://127.0.0.1:4000. Once the homepage appears, leave this terminal runni
 
 ## 2. Update your profile and homepage content
 
-Open [`_config.yml`](../_config.yml) and fill in the site URL, author details, and social links. Then update the English and Chinese introduction and research interests in [`_pages/about.md`](../_pages/about.md). After changing the configuration, stop and restart the preview command.
+Set your domain, repository and visitor tracking in [site settings](../_config.yml), then restart the preview. Edit your name, avatar, contact details, academic profiles, sharing and SEO in [profile.yml](../content/profile.yml). Use [about.yml](../content/about.yml) for your bio, research interests and announcement. Set `announcement.enabled` to `false` to hide it.
 
 To update a section, open its file and add or edit records following the existing entries:
 
@@ -31,15 +31,15 @@ To update a section, open its file and add or edit records following the existin
 | Collaborators and tools | [`content/collaborators.json`](../content/collaborators.json), [`tools.json`](../content/tools.json) |
 | Navigation | [`content/navigation.yml`](../content/navigation.yml) |
 
-Chinese fields use the `_zh` suffix; homepage prose belongs in the `lang-en` and `lang-zh` blocks. Save and return to the browser to confirm that the content appears in the right section.
+The introduction uses `en` and `zh`. Other records use the `_zh` suffix for Chinese text. You can use Markdown links in the introduction. The contact line uses `[emails]` for addresses from your profile.
 
 Set each project's `repo` to `owner/repo` for automatic star updates. In news, link to a visible paper with `[Paper name](#paper-id)`.
 
-Replace `media/site/share.png` with your own 1200 × 630 preview image, or set `share_image` in `_config.yml` to another image path.
+Replace `media/site/share.png` with your own 1200 × 630 preview image, or set `share_image` in `content/profile.yml` to another image path.
 
 ## 3. Add a paper
 
-Put the paper image in `media/publications/` and its PDF in `media/publications/`. Open [`content/publications.json`](../content/publications.json) and add a record to the `journal`, `conference`, or `preprint` array.
+Put the paper image and PDF in `media/publications/`. Open [`content/publications.json`](../content/publications.json) and add a record to the `journal`, `conference`, or `preprint` array.
 
 For a journal paper, replace this example with your paper's details and choose a new, unique `id`:
 
@@ -88,7 +88,9 @@ npm run citations:check
 
 Return to the preview. Confirm that the paper appears in the correct category, check author order and corresponding-author markers, and click **Cite** to review the generated citation.
 
-## 4. Refresh statistics when needed
+## 4. Statistics and offline checks
+
+For routine edits, use `python3 scripts/metrics/refresh-site-data.py --check` for offline validation. The collection instructions below are for template users setting up their own statistics.
 
 Deployments validate the two committed snapshots in `content/metrics` offline. A separate local job collects complete daily observations. Only an absolute change of at least five in total Scholar citations since the last verified deployment triggers a metrics commit. It includes the per-paper counts and repository stars. A decrease requires a second matching response.
 
@@ -117,9 +119,9 @@ You can authenticate GitHub requests with `GITHUB_TOKEN` or `GH_TOKEN`.
 
 Switch between English and Chinese and between light and dark themes. Check the updated text, images, paper buttons, and **Cite** dialog. After editing papers again during preview, rerun `npm run data:build`.
 
-For layout changes, start with the relevant styles in `_sass/`; edit page structure in `_includes/` and `_layouts/`. Save and confirm the result in the preview.
+For layout changes, start with the relevant styles in `theme/styles/`; edit page structure in `theme/components/` and `theme/layouts/`. Save and confirm the result in the preview.
 
-To adjust colors, edit the base families in [`_sass/_palette.scss`](../_sass/_palette.scss) and light/dark color roles in [`_sass/_theme.scss`](../_sass/_theme.scss). Cards use a consistent surface, with a fixed violet–cyan–teal gradient edge and shadow on hover; publication images retain their blurred image fill. Check both themes after saving.
+To adjust colors, edit the base families in [`theme/styles/base/_palette.scss`](../theme/styles/base/_palette.scss) and light/dark color roles in [`theme/styles/base/_theme.scss`](../theme/styles/base/_theme.scss). Cards use a consistent surface, with a fixed violet–cyan–teal gradient edge and shadow on hover; publication images retain their blurred image fill. Check both themes after saving.
 
 ## 6. Commit and publish
 
@@ -136,10 +138,11 @@ Review and commit your changes:
 
 ```bash
 git diff
-git add .
+git add content/about.yml   # Example. Stage only the files you edited.
 git commit -m "Update homepage"
-git push origin main
 ```
+
+After confirming the commit and both targets, push to `main`. See [Deployment](deployment.md).
 
 Open **Actions → Deploy website** on GitHub and wait for the build, GitHub Pages, and SSH deployment jobs to succeed. Visit both sites to confirm the update. The `commit` in `deploy-version.json` should match your new commit.
 

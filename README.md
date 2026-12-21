@@ -10,6 +10,23 @@
 
 这是我的学术个人主页源码，基于 Jekyll 构建，参考了 [Yi Ren](https://rayeren.github.io/) 等人的开源实现。主站部署于 [zzaiyan.com](https://zzaiyan.com)，[GitHub Pages](https://zzaiyan.github.io) 提供镜像访问。
 
+## 从这里开始
+
+首次使用模板时，先设置 [站点地址与仓库](_config.yml)，替换或清空 `visitor_trace` 的配置，再按下表替换示例资料。第一次推送前请检查[部署目标](docs/deployment.md)。
+
+| 想改什么 | 编辑位置 |
+| --- | --- |
+| 个人资料、头像路径、邮件、社交链接、SEO | [content/profile.yml](content/profile.yml) |
+| 双语介绍、研究方向、公告 | [content/about.yml](content/about.yml) |
+| 导航、动态 | [navigation.yml](content/navigation.yml)、[news.json](content/news.json) |
+| 论文、期刊与会议 | [publications.json](content/publications.json)、[venues.json](content/venues.json) |
+| 教育、实习、荣誉、服务 | [education](content/education.json)、[internship](content/internship.json)、[honors](content/honors.json)、[services](content/services.json) |
+| 合作者、开源工具 | [collaborators](content/collaborators.json)、[tools](content/tools.json) |
+| 头像、机构标识、论文图片与 PDF、站点图标 | [media/](media/) |
+| 独立论文项目页 | [projects/](projects/) |
+
+日常主要编辑 `content/` 和 `media/`。引用由脚本写入 `content/generated/`，统计任务维护 `content/metrics/`。模板复用时请检查论文和统计快照是否属于自己的账号。修改布局或构建流程可参考[工程结构](docs/architecture.md)。
+
 ## ✨ 特性
 
 - **学术展示**：论文、教育与实习经历、荣誉、学术服务及开源项目。
