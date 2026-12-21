@@ -19,7 +19,7 @@
       <p class="lang-en">{{ project.description | escape }}</p>
       <p class="lang-zh">{{ project.description_zh | escape }}</p>
       <div class="pub-links">
-        {% include github-repo-button.html repo=project.repo %}
+        {% include home/github-repo-button.html repo=project.repo %}
         {% if project.docs %}
           <span class="lang-en"><a class="pub-btn" href="{{ project.docs | escape }}"><i class="fas fa-book"></i> Docs</a></span>
           <span class="lang-zh"><a class="pub-btn" href="{{ project.docs_zh | default: project.docs | escape }}"><i class="fas fa-book"></i> 文档</a></span>

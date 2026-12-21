@@ -1,4 +1,4 @@
-_includes/
-_layouts/
-_pages/
-assets/css/
+theme/components/
+theme/layouts/
+theme/styles/
+index.html

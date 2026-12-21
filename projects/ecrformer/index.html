@@ -46,16 +46,16 @@ coverage:
 <html class="no-js" lang="en" data-theme="light" data-lang="en">
 <head>
   {% assign preview_version = '?v=ecr2' %}
-  {% include head.html %}
-  {% include head/custom.html project_icons=true %}
+  {% include common/head.html %}
+  {% include common/head-custom.html project_icons=true %}
   <link rel="stylesheet" href="ecrformer.css?v=5">
-  <link rel="stylesheet" href="{{ '/assets/css/project-nav.css' | relative_url }}?v=3">
-  <script src="{{ '/assets/js/section-nav.js' | relative_url }}?v=1" defer></script>
-  <script src="{{ '/assets/js/project-nav.js' | relative_url }}?v=2" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v=2">
+  <link rel="stylesheet" href="{{ '/theme/styles/project/project-nav.css' | relative_url }}?v=3">
+  <script src="{{ '/theme/js/section-nav.js' | relative_url }}?v=1" defer></script>
+  <script src="{{ '/theme/js/project-nav.js' | relative_url }}?v=2" defer></script>
+  <link rel="stylesheet" href="{{ '/theme/styles/project/paper.css' | relative_url }}?v=2">
 </head>
 <body id="top">
-{% include project-nav.html %}
+{% include project/navigation.html %}
 <main>
   <header>
     <svg class="cloud-bands" aria-hidden="true" viewBox="0 0 1440 460" preserveAspectRatio="none">
@@ -223,7 +223,7 @@ coverage:
   </section>
 
   {% capture bib_entry %}{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}{% endcapture %}
-{% include project-citation.html anchor="cite" bib=bib_entry %}
+{% include project/citation.html anchor="cite" bib=bib_entry %}
 </main>
 <footer class="reading"><a target="_self" href="{{ '/' | relative_url }}#{{ paper.id }}">← <span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span></a><a href="#top" target="_self"><span class="lang-en">Top</span><span class="lang-zh">顶部</span> ↑</a></footer>
 <dialog id="figure-dialog" aria-labelledby="figure-name">
@@ -253,8 +253,8 @@ coverage:
   </div>
   <div class="source"><span class="lang-en">Fig. 7 · SAR and cloudy optical inputs · ECRformer prediction</span><span class="lang-zh">图 7 · 雷达与有云光学输入 · ECRformer 预测</span></div>
 </dialog>
-{% include scripts.html %}
+{% include common/scripts.html %}
 <script defer src="ecrformer.js?v=5"></script>
-<script src="{{ '/assets/js/paper.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/theme/js/paper.js' | relative_url }}?v=1" defer></script>
 </body>
 </html>

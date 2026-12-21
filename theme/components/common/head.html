@@ -1,5 +1,5 @@
 <meta charset="utf-8" />
-{% include seo.html %}
+{% include common/seo.html %}
 
 <meta name="HandheldFriendly" content="True" />
 <meta name="MobileOptimized" content="320" />
@@ -22,6 +22,6 @@
   })();
 </script>
 
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}{{ preview_version }}" />
+<link rel="stylesheet" href="{{ '/theme/styles/main.css' | relative_url }}{{ preview_version }}" />
 {% if page.permalink == "/core-uir/" %}<link rel="stylesheet" href="{{ "/core-uir/core-uir.css" | relative_url }}{{ preview_version }}" />{% endif %}
 <base target="_blank" />

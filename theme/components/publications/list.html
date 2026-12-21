@@ -1,0 +1,41 @@
+{% assign journal_papers = site.data.publications.journal | where_exp: "pub", "pub.display.visible != false" %}
+{% assign conference_papers = site.data.publications.conference | where_exp: "pub", "pub.display.visible != false" %}
+{% assign preprints = site.data.publications.preprint | where_exp: "pub", "pub.display.visible != false" %}
+{% assign visible_papers = journal_papers | concat: conference_papers | concat: preprints %}
+{% capture years %}{% for pub in visible_papers %}{{ pub.citation.issued.date-parts[0][0] }} {% endfor %}{% endcapture %}
+{% assign years = years | split: " " | uniq | sort | reverse %}
+<div class="publications">
+<div class="pub-author-legend">
+  <span><span class="lang-en">&dagger; Equal contribution &middot; * Corresponding author</span><span class="lang-zh">&dagger; 共同贡献 &middot; * 通讯作者</span></span>
+  <a href="{{ site.author.googlescholar | escape }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> <span class="lang-en"><span class="pub-legend-prefix">Full list on </span>Google Scholar</span><span class="lang-zh"><span class="pub-legend-prefix">完整列表见</span>谷歌学术</span></a>
+</div>
+
+{% include publications/filters.html %}
+
+{% if journal_papers.size > 0 %}
+<section class="pub-group" id="journal">
+<h3><span class="lang-en">Journals</span><span class="lang-zh">期刊论文</span></h3>
+{% for pub in journal_papers %}
+{% include publications/card.html pub=pub show_venue_info=true %}
+{% endfor %}
+</section>
+{% endif %}
+
+{% if conference_papers.size > 0 %}
+<section class="pub-group" id="conference">
+<h3><span class="lang-en">Conferences</span><span class="lang-zh">会议论文</span></h3>
+{% for pub in conference_papers %}
+{% include publications/card.html pub=pub show_venue_info=true %}
+{% endfor %}
+</section>
+{% endif %}
+
+{% if preprints.size > 0 %}
+<section class="pub-group" id="preprints">
+<h3><span class="lang-en">Preprints</span><span class="lang-zh">预印本</span></h3>
+{% for pub in preprints %}
+{% include publications/card.html pub=pub show_venue_info=false %}
+{% endfor %}
+</section>
+{% endif %}
+</div>

@@ -38,15 +38,15 @@ samples:
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
 <head>
   {% assign preview_version = '?v=7' %}
-  {% include head.html %}
-  {% include head/custom.html project_icons=true %}
-  <link rel="stylesheet" href="{{ '/assets/css/project-nav.css' | relative_url }}?v=3">
-  <script src="{{ '/assets/js/section-nav.js' | relative_url }}?v=1" defer></script>
-  <script src="{{ '/assets/js/project-nav.js' | relative_url }}?v=2" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v=2">
+  {% include common/head.html %}
+  {% include common/head-custom.html project_icons=true %}
+  <link rel="stylesheet" href="{{ '/theme/styles/project/project-nav.css' | relative_url }}?v=3">
+  <script src="{{ '/theme/js/section-nav.js' | relative_url }}?v=1" defer></script>
+  <script src="{{ '/theme/js/project-nav.js' | relative_url }}?v=2" defer></script>
+  <link rel="stylesheet" href="{{ '/theme/styles/project/paper.css' | relative_url }}?v=2">
 </head>
 <body id="top">
-{% include project-nav.html %}
+{% include project/navigation.html %}
 
 <main>
   <div class="opening">
@@ -309,7 +309,7 @@ samples:
     </div>
   </section>
   {% capture bib_entry %}{{ site.data.generated.citations[paper.id].formats.bibtex | escape }}{% endcapture %}
-{% include project-citation.html anchor="cite" bib=bib_entry %}
+{% include project/citation.html anchor="cite" bib=bib_entry %}
 </main>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="zoom-tools">
@@ -326,8 +326,8 @@ samples:
   <a href="{{ '/' | relative_url }}" target="_self"><span class="lang-en">Zaiyan Zhang’s homepage</span><span class="lang-zh">张再筵的个人主页</span> ↗</a>
   <a href="#top" target="_self"><span class="lang-en">Back to top</span><span class="lang-zh">回到顶部</span> ↑</a>
 </footer>
-{% include scripts.html %}
+{% include common/scripts.html %}
 <script src="core-uir.js?v=7" defer></script>
-<script src="{{ '/assets/js/paper.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/theme/js/paper.js' | relative_url }}?v=1" defer></script>
 </body>
 </html>

@@ -3,12 +3,12 @@
 <span class="anchor" id="about-me"></span>
 <div class="about-section">
   <div class="about-section__profile">
-    {% include author-profile.html %}
+    {% include home/profile.html %}
   </div>
   <div class="about-section__content">
     {% for lang in site.languages %}
     <div class="lang-{{ lang }}">
-      <p>{{ about.introduction[lang] | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% include google-scholar-badge.html inline=true %}</p>
+      <p>{{ about.introduction[lang] | markdownify | remove: '<p>' | remove: '</p>' | strip }} {% include home/google-scholar-badge.html inline=true %}</p>
       <p>{{ about.research[lang] | escape }}</p>
       <ul>
         {% for direction in about.research.directions %}
@@ -17,7 +17,7 @@
       </ul>
       {% if site.author.email %}
       {% capture emails %}{<a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>{% for address in site.author.additional_emails %}, <a href="mailto:{{ address | escape }}">{{ address | escape }}</a>{% endfor %}}{% endcapture %}
-      <p>{{ about.contact[lang] | escape | replace: '{emails}', emails }}</p>
+      <p>{{ about.contact[lang] | escape | replace: '[emails]', emails }}</p>
       {% endif %}
     </div>
     {% endfor %}

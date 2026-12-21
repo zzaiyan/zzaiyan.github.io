@@ -1,0 +1,19 @@
+<script src="{{ '/theme/js/lang-toggle.js' | relative_url }}{{ preview_version }}" defer></script>
+{% if page.permalink == '/' %}
+{% include publications/citation-dialog.html %}
+<script src="{{ '/theme/js/section-nav.js' | relative_url }}{{ preview_version }}" defer></script>
+<script src="{{ '/theme/js/navigation-hints.js' | relative_url }}{{ preview_version }}" defer></script>
+<script src="{{ '/theme/js/publications.js' | relative_url }}{{ preview_version }}" defer></script>
+<script>
+  window.CitationDatabase = {{ site.data.generated.citations | jsonify }};
+</script>
+<script src="{{ '/theme/js/citation-dialog.js' | relative_url }}{{ preview_version }}" defer></script>
+{% endif %}
+{% if site.visitor_trace.base_url and site.visitor_trace.site_id %}
+<script
+  async
+  src="{{ site.visitor_trace.base_url }}/embed/tracker.js?site_id={{ site.visitor_trace.site_id }}"
+></script>
+{% endif %}
+
+{% include common/analytics.html %}

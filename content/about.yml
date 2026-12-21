@@ -28,9 +28,9 @@ research:
 
 contact:
   en: >-
-    🤝 I welcome collaboration and networking opportunities. Feel free to contact me via email {emails}!
+    🤝 I welcome collaboration and networking opportunities. Feel free to contact me via email [emails]!
   zh: >-
-    🤝 欢迎合作与交流！您可以通过邮箱 {emails} 联系我。
+    🤝 欢迎合作与交流！您可以通过邮箱 [emails] 联系我。
 
 announcement:
   enabled: true

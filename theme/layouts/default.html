@@ -4,17 +4,17 @@
 <!doctype html>
 <html lang="en" class="no-js" data-lang="en" data-theme="light">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    {% include common/head.html %}
+    {% include common/head-custom.html %}
   </head>
 
   <body class="{% if page.single_column %}page--single-column{% endif %}">
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    {% include common/browser-upgrade.html %}
+    {% include common/masthead.html %}
 
     <div id="main" class="{% if page.single_column %}main--single{% endif %}" role="main">
-      {% unless page.single_column %}{% include sidebar.html %}{% endunless %}
+      {% unless page.single_column %}{% include common/sidebar.html %}{% endunless %}
     
       <article class="page">
         <div class="page__inner-wrap">
@@ -25,8 +25,8 @@
       </article>
     </div>
 
-    {% include footer.html %}
-    {% include scripts.html %}
+    {% include common/footer.html %}
+    {% include common/scripts.html %}
 
   </body>
 </html>
