@@ -35,11 +35,11 @@ Chinese fields use the `_zh` suffix; homepage prose belongs in the `lang-en` and
 
 Set each project's `repo` to `owner/repo` for automatic star updates. In news, link to a visible paper with `[Paper name](#paper-id)`.
 
-Replace `images/site/share.png` with your own 1200 × 630 preview image, or set `share_image` in `_config.yml` to another image path.
+Replace `media/site/share.png` with your own 1200 × 630 preview image, or set `share_image` in `_config.yml` to another image path.
 
 ## 3. Add a paper
 
-Put the paper image in `images/publications/` and its PDF in `assets/pubs/`. Open [`content/publications.json`](../content/publications.json) and add a record to the `journal`, `conference`, or `preprint` array.
+Put the paper image in `media/publications/` and its PDF in `media/publications/`. Open [`content/publications.json`](../content/publications.json) and add a record to the `journal`, `conference`, or `preprint` array.
 
 For a journal paper, replace this example with your paper's details and choose a new, unique `id`:
 
@@ -60,11 +60,11 @@ For a journal paper, replace this example with your paper's details and choose a
   "display": {
     "venue_key": "Journal",
     "badge": "Journal",
-    "image": "images/publications/example.webp",
+    "image": "media/publications/example.webp",
     "tags": ["Image Restoration"],
     "author_roles": {"corresponding": [2]},
     "links": [
-      {"name": "PDF", "url": "assets/pubs/example.pdf"}
+      {"name": "PDF", "url": "media/publications/example.pdf"}
     ]
   }
 }

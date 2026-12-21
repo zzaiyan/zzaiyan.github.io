@@ -25,12 +25,12 @@
       "display": {
         "venue_key": "ISPRS J PRS",
         "badge": "ISPRS J PRS",
-        "image": "images/publications/core-uir.webp",
+        "image": "media/publications/core-uir.webp",
         "project": "/core-uir/",
         "tags": ["All-in-One Image Restoration"],
         "author_roles": {"corresponding": [2]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/coreuir.pdf"},
+          {"name": "PDF", "url": "media/publications/core-uir.pdf"},
           {"name": "arXiv", "url": "https://arxiv.org/abs/2607.27898"},
           {"name": "Code", "url": "https://github.com/zzaiyan/CoRE-UIR"}
         ]
@@ -61,12 +61,12 @@
       "display": {
         "venue_key": "ISPRS J PRS",
         "badge": "ISPRS J PRS",
-        "image": "images/publications/ecrformer.webp",
+        "image": "media/publications/ecrformer.webp",
         "project": "/ecrformer/",
         "tags": ["Cloud Removal", "Multimodal Fusion"],
         "author_roles": {"corresponding": [2, 7]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/ecrformer.pdf"},
+          {"name": "PDF", "url": "media/publications/ecrformer.pdf"},
           {"name": "Code", "url": "https://github.com/zzaiyan/ECRformer"}
         ]
       },
@@ -94,12 +94,12 @@
       "display": {
         "venue_key": "IEEE TGRS",
         "badge": "IEEE TGRS",
-        "image": "images/publications/ms2tan.webp",
+        "image": "media/publications/ms2tan.webp",
         "project": "/ms2tan/",
         "tags": ["Time Series Reconstruction"],
         "author_roles": {"corresponding": [2]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/ms2tan.pdf"},
+          {"name": "PDF", "url": "media/publications/ms2tan.pdf"},
           {"name": "arXiv", "url": "https://arxiv.org/abs/2406.13358"},
           {"name": "Code", "url": "https://github.com/CUG-BEODL/MS2TAN"}
         ]
@@ -131,11 +131,11 @@
       "display": {
         "venue_key": "Information Fusion",
         "badge": "Information Fusion",
-        "image": "images/publications/adversemoe.webp",
+        "image": "media/publications/adversemoe.webp",
         "tags": ["Adverse-Weather Aerial Object Detection", "Mixture of Experts"],
         "author_roles": {"corresponding": [2]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/AdverseMoE.pdf"},
+          {"name": "PDF", "url": "media/publications/adversemoe.pdf"},
           {"name": "SSRN", "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7284341"},
           {"name": "Code", "url": "https://github.com/KIKYOUWY/AdverseMoE"}
         ]
@@ -164,10 +164,10 @@
       "display": {
         "venue_key": "IEEE TGRS",
         "badge": "IEEE TGRS",
-        "image": "images/publications/vid-amtf.webp",
+        "image": "media/publications/vid-amtf.webp",
         "tags": ["Visible-Infrared Object Detection", "Multi-Task Learning"],
         "links": [
-          {"name": "PDF", "url": "assets/pubs/VID-AMTF.pdf"},
+          {"name": "PDF", "url": "media/publications/vid-amtf.pdf"},
           {"name": "Code", "url": "https://github.com/KIKYOUWY/VID-AMTF"}
         ]
       }
@@ -196,11 +196,11 @@
       "display": {
         "venue_key": "ISPRS J PRS",
         "badge": "ISPRS J PRS",
-        "image": "images/publications/tdre.webp",
+        "image": "media/publications/tdre.webp",
         "tags": ["Adverse Weather", "Aerial Object Detection"],
         "author_roles": {"corresponding": [2]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/TDRE.pdf"},
+          {"name": "PDF", "url": "media/publications/tdre.pdf"},
           {"name": "Code", "url": "https://github.com/KIKYOUWY/TDRE"}
         ]
       }
@@ -231,7 +231,7 @@
         "tags": ["Foggy Ship Detection", "Edge and Global Constraints"],
         "author_roles": {"corresponding": [2]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/IEGC-FSDN.pdf"},
+          {"name": "PDF", "url": "media/publications/iegc-fsdn.pdf"},
           {"name": "Code", "url": "https://github.com/KIKYOUWY/IEGC-FSDN"}
         ]
       }
@@ -261,7 +261,7 @@
         "venue": "IEEE International Geoscience and Remote Sensing Symposium",
         "venue_key": "IGARSS",
         "badge": "IGARSS 2026",
-        "image": "images/publications/task-driven.webp",
+        "image": "media/publications/task-driven.webp",
         "tags": ["Optical-SAR Fusion", "Cloud Removal", "Segmentation"],
         "author_roles": {"corresponding": [4]},
         "links": [
@@ -299,7 +299,7 @@
         "tags": ["Adverse Weather Enhancement", "Object Detection"],
         "author_roles": {"corresponding": [2]},
         "links": [
-          {"name": "PDF", "url": "assets/pubs/lad-enhancer.pdf"}
+          {"name": "PDF", "url": "media/publications/lad-enhancer.pdf"}
         ]
       }
     }
@@ -332,7 +332,7 @@
       "display": {
         "venue_key": "arXiv",
         "badge": "arXiv",
-        "image": "images/publications/sciovs.webp",
+        "image": "media/publications/sciovs.webp",
         "project": "/sciovs/",
         "tags": ["Open-Vocabulary Segmentation", "Scientific Earth Observation"],
         "author_roles": {"corresponding": [11, 12]},
@@ -368,7 +368,7 @@
       "display": {
         "venue_key": "arXiv",
         "badge": "arXiv",
-        "image": "images/publications/stablevg.webp",
+        "image": "media/publications/stablevg.webp",
         "tags": ["Remote Sensing Visual Grounding", "Multimodal Adaptation"],
         "author_roles": {"corresponding": [3]},
         "links": [
@@ -400,7 +400,7 @@
       "display": {
         "venue_key": "arXiv",
         "badge": "arXiv",
-        "image": "images/publications/geoseg-ov.webp",
+        "image": "media/publications/geoseg-ov.webp",
         "tags": ["Open-Vocabulary Segmentation", "Geospatial Generalization"],
         "author_roles": {"corresponding": [6]},
         "links": [
@@ -431,7 +431,7 @@
       "display": {
         "venue_key": "arXiv",
         "badge": "arXiv",
-        "image": "images/publications/semdino.webp",
+        "image": "media/publications/semdino.webp",
         "tags": ["Semantic Change Detection", "Foundation Models"],
         "author_roles": {"equal_contribution": [1, 2], "corresponding": [6]},
         "links": [

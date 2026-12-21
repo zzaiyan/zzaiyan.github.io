@@ -35,11 +35,11 @@ npm run serve -- --livereload
 
 在项目的 `repo` 中填写 `owner/repo`，定时刷新会自动更新 Star 数。新闻中可用 `[论文简称](#论文ID)` 跳转到对应的可见卡片。
 
-将 `images/site/share.png` 替换为自己的 1200 × 630 分享图，或在 `_config.yml` 中将 `share_image` 改为其他图片路径。
+将 `media/site/share.png` 替换为自己的 1200 × 630 分享图，或在 `_config.yml` 中将 `share_image` 改为其他图片路径。
 
 ## 3. 添加一篇论文
 
-将论文图片放入 `images/publications/`，PDF 放入 `assets/pubs/`。打开 [`content/publications.json`](../content/publications.json)，在 `journal`、`conference` 或 `preprint` 数组中添加记录。
+将论文图片放入 `media/publications/`，PDF 放入 `media/publications/`。打开 [`content/publications.json`](../content/publications.json)，在 `journal`、`conference` 或 `preprint` 数组中添加记录。
 
 以期刊论文为例，将下面的示例替换成论文信息，并使用新的唯一 `id`：
 
@@ -60,11 +60,11 @@ npm run serve -- --livereload
   "display": {
     "venue_key": "Journal",
     "badge": "Journal",
-    "image": "images/publications/example.webp",
+    "image": "media/publications/example.webp",
     "tags": ["Image Restoration"],
     "author_roles": {"corresponding": [2]},
     "links": [
-      {"name": "PDF", "url": "assets/pubs/example.pdf"}
+      {"name": "PDF", "url": "media/publications/example.pdf"}
     ]
   }
 }

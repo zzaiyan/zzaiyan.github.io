@@ -1,7 +1,7 @@
 title: "Zaiyan Zhang"
 description: "Building AI for open-world Earth observation."
 description_zh: "构建面向开放世界地球观测的人工智能。"
-share_image: "images/site/share.png"
+share_image: "media/site/share.png"
 seo_title: "Zaiyan Zhang (张再筵) | AI for Earth Observation"
 seo_description: "Zaiyan Zhang (张再筵) researches AI for Earth observation at Wuhan University and Shanghai AI Laboratory, focusing on image restoration, open-world understanding, and spatiotemporal generation."
 google_scholar:
@@ -14,7 +14,7 @@ author:
   citation_name:
     given: "Zaiyan"
     family: "Zhang"
-  avatar: "images/profile/avatar.webp"
+  avatar: "media/profile/avatar.webp"
   bio: "Wuhan University · Shanghai AI Lab"
   bio_zh: "武汉大学 · 上海 AI Lab"
   employer:
