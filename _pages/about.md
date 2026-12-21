@@ -57,37 +57,30 @@ redirect_from:
 </div>
 </div>
 
-## <span class="lang-en">🔥 News</span><span class="lang-zh">🔥 新闻动态</span>
-{: #news}
+<h2 id="news"><img class="section-icon" src="{{ '/theme/icons/news.svg' | relative_url }}" alt=""> <span class="lang-en">News</span><span class="lang-zh">新闻动态</span></h2>
 
 {% include news.html %}
 
-## <span class="lang-en">📝 Selected Publications</span><span class="lang-zh">📝 代表性论文</span>
-{: #publications}
+<h2 id="publications"><img class="section-icon" src="{{ '/theme/icons/publications.svg' | relative_url }}" alt=""> <span class="lang-en">Selected Publications</span><span class="lang-zh">代表性论文</span></h2>
 
 {% include publications.html %}
 
-## <span class="lang-en">📖 Education</span><span class="lang-zh">📖 教育经历</span>
-{: #education}
+<h2 id="education"><img class="section-icon" src="{{ '/theme/icons/education.svg' | relative_url }}" alt=""> <span class="lang-en">Education</span><span class="lang-zh">教育经历</span></h2>
 
 {% include experience.html items=site.data.education type="education" %}
 
-## <span class="lang-en">💼 Internship</span><span class="lang-zh">💼 实习经历</span>
-{: #internship}
+<h2 id="internship"><img class="section-icon" src="{{ '/theme/icons/internship.svg' | relative_url }}" alt=""> <span class="lang-en">Internship</span><span class="lang-zh">实习经历</span></h2>
 
 {% include experience.html items=site.data.internship type="internship" %}
 
-## <span class="lang-en">🏅 Honors and Awards</span><span class="lang-zh">🏅 荣誉奖项</span>
-{: #honors}
+<h2 id="honors"><img class="section-icon" src="{{ '/theme/icons/honors.svg' | relative_url }}" alt=""> <span class="lang-en">Honors and Awards</span><span class="lang-zh">荣誉奖项</span></h2>
 
 {% include honors.html %}
 
-## <span class="lang-en">📋 Services</span><span class="lang-zh">📋 学术服务</span>
-{: #services}
+<h2 id="services"><img class="section-icon" src="{{ '/theme/icons/services.svg' | relative_url }}" alt=""> <span class="lang-en">Services</span><span class="lang-zh">学术服务</span></h2>
 
 {% include services.html %}
 
-## <span class="lang-en">📚 Misc</span><span class="lang-zh">📚 其他</span>
-{: #misc}
+<h2 id="misc"><img class="section-icon" src="{{ '/theme/icons/misc.svg' | relative_url }}" alt=""> <span class="lang-en">Misc</span><span class="lang-zh">其他</span></h2>
 
 {% include misc.html %}
