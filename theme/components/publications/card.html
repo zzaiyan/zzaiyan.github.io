@@ -54,7 +54,7 @@
     <div class="pub-venue">
       <em class="pub-venue-name" lang="en">{{ display.venue | default: reference.container-title }}</em>
       {%- if display.oral == true -%}
-        <span lang="en" class="pub-oral{% if display.badge and compact == false %} pub-oral--list{% endif %}">&nbsp;Oral</span>
+        <span lang="en" class="pub-oral{% if display.badge and compact == false %} pub-oral--list{% endif %}">&nbsp;(Oral)</span>
       {%- endif -%}
       <span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span>
       {%- if display.accepted -%}
