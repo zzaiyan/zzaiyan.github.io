@@ -10,7 +10,8 @@ source "https://rubygems.org"
 # Happy Jekylling!
 
 gem "github-pages", "232", group: :jekyll_plugins,
-     require: ["github-pages", File.expand_path("scripts/build/project_paths.rb", __dir__)]
+     require: ["github-pages", File.expand_path("scripts/build/profile.rb", __dir__),
+               File.expand_path("scripts/build/project_paths.rb", __dir__)]
 
 # If you want to use Jekyll native, uncomment the line below.
 # To upgrade, run `bundle update`.
