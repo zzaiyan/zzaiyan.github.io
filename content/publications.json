@@ -261,6 +261,7 @@
         "venue": "IEEE International Geoscience and Remote Sensing Symposium",
         "venue_key": "IGARSS",
         "badge": "IGARSS 2026",
+        "oral": true,
         "image": "media/publications/task-driven.webp",
         "tags": ["Optical-SAR Fusion", "Cloud Removal", "Segmentation"],
         "author_roles": {"corresponding": [4]},
