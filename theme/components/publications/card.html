@@ -1,7 +1,6 @@
 {% assign pub = include.pub %}
 {% assign reference = pub.citation %}
 {% assign display = pub.display %}
-{% capture oral_label %}<span class="lang-en">Oral</span><span class="lang-zh">口头报告</span>{% endcapture %}
 {% assign compact = false %}
 {% if display.layout == "compact" %}{% assign compact = true %}{% endif %}
 {% assign pub_url = reference.URL %}
@@ -19,7 +18,7 @@
       {% if display.badge %}
         <span class="badge">
           <span aria-hidden="true">{{ display.badge }}</span>
-          {% if display.oral == true %}<span class="badge__oral">{{ oral_label }}</span>{% endif %}
+          {% if display.oral == true %}<span lang="en">&nbsp;Oral</span>{% endif %}
         </span>
       {% endif %}
       <img src="{{ display.image | relative_url }}" loading="lazy" decoding="async" alt="">
@@ -55,7 +54,7 @@
     <div class="pub-venue">
       <em class="pub-venue-name" lang="en">{{ display.venue | default: reference.container-title }}</em>
       {%- if display.oral == true -%}
-        <span class="pub-oral{% if display.badge and compact == false %} pub-oral--list{% endif %}">&nbsp;<span class="pub-metric-chip">{{ oral_label }}</span></span>
+        <span lang="en" class="pub-oral{% if display.badge and compact == false %} pub-oral--list{% endif %}">&nbsp;Oral</span>
       {%- endif -%}
       <span class="pub-venue-year">{{ reference.issued.date-parts[0][0] }}</span>
       {%- if display.accepted -%}
