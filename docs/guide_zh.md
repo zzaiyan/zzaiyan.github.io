@@ -24,12 +24,12 @@ npm run serve -- --livereload
 
 | 要更新的内容 | 打开的文件 |
 |--------------|------------|
-| 新闻 | [`_data/news.json`](../_data/news.json) |
-| 教育、实习 | [`_data/education.json`](../_data/education.json)、[`internship.json`](../_data/internship.json) |
-| 荣誉、学术服务 | [`_data/honors.json`](../_data/honors.json)、[`services.json`](../_data/services.json) |
-| 期刊分区与影响因子 | [`_data/venues.json`](../_data/venues.json) |
-| 合作者、开源工具 | [`_data/collaborators.json`](../_data/collaborators.json)、[`projects.json`](../_data/projects.json) |
-| 导航菜单 | [`_data/navigation.yml`](../_data/navigation.yml) |
+| 新闻 | [`content/news.json`](../content/news.json) |
+| 教育、实习 | [`content/education.json`](../content/education.json)、[`internship.json`](../content/internship.json) |
+| 荣誉、学术服务 | [`content/honors.json`](../content/honors.json)、[`services.json`](../content/services.json) |
+| 期刊分区与影响因子 | [`content/venues.json`](../content/venues.json) |
+| 合作者、开源工具 | [`content/collaborators.json`](../content/collaborators.json)、[`tools.json`](../content/tools.json) |
+| 导航菜单 | [`content/navigation.yml`](../content/navigation.yml) |
 
 中文字段使用 `_zh` 后缀；主页文字分别放在 `lang-en`、`lang-zh` 区块。保存后回到浏览器，确认新内容出现在对应位置。
 
@@ -39,7 +39,7 @@ npm run serve -- --livereload
 
 ## 3. 添加一篇论文
 
-将论文图片放入 `images/publications/`，PDF 放入 `assets/pubs/`。打开 [`_data/publications.json`](../_data/publications.json)，在 `journal`、`conference` 或 `preprint` 数组中添加记录。
+将论文图片放入 `images/publications/`，PDF 放入 `assets/pubs/`。打开 [`content/publications.json`](../content/publications.json)，在 `journal`、`conference` 或 `preprint` 数组中添加记录。
 
 以期刊论文为例，将下面的示例替换成论文信息，并使用新的唯一 `id`：
 
@@ -90,24 +90,24 @@ npm run citations:check
 
 ## 4. 按需刷新统计快照
 
-部署只离线校验并使用 `_data/metrics` 里随提交发布的两份快照。独立的本地任务每天采集数据。仅当 Scholar 总引用与上次确认上线的总数相差至少 5 次时，才随同逐篇引用和仓库星数一起更新。下降需二次核实。
+部署只离线校验并使用 `content/metrics` 里随提交发布的两份快照。独立的本地任务每天采集数据。仅当 Scholar 总引用与上次确认上线的总数相差至少 5 次时，才随同逐篇引用和仓库星数一起更新。下降需二次核实。
 
 采集时间见 `updated` 和 `updated_at`。若部署失败，请在最新 main 提交上重新运行全部作业，避免单独重放旧部署产物。
 
 本地预览可使用 Python 3.12 运行以下命令。
 
 ```bash
-bash scripts/fetch-google-scholar.sh
+bash scripts/metrics/fetch-google-scholar.sh
 ```
 
-Windows 用户双击 `scripts\fetch-google-scholar.bat`。首次运行会自动准备 Python 环境和依赖。
+Windows 用户双击 `scripts\metrics\fetch-google-scholar.bat`。首次运行会自动准备 Python 环境和依赖。
 
 本地快照只用于预览，请勿随内容提交。总数取自 Scholar 个人主页，包括本站未展示的论文。
 
 如果还需要在本地刷新 GitHub stars，运行：
 
 ```bash
-python -m pip install -r scripts/requirements-scholar.txt
+python -m pip install -r scripts/metrics/requirements-scholar.txt
 npm run data:refresh
 ```
 

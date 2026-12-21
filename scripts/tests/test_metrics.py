@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scholar_snapshot import sync_site_snapshot, write_json_atomically
+from scripts.metrics.scholar_snapshot import sync_site_snapshot, write_json_atomically
 
 
 def profile(second, total=7, count=4):

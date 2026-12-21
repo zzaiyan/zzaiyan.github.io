@@ -10,7 +10,7 @@
   <p class="lang-en">Tools I build and maintain for research and everyday work.</p>
   <p class="lang-zh">我为科研与日常工作开发和维护的工具。</p>
   <div class="misc-project-grid">
-    {% for project in site.data.projects %}
+    {% for project in site.data.tools %}
     <article class="misc-project">
       <div class="misc-project__heading">
         <strong><a href="https://github.com/{{ project.repo | escape }}">{{ project.title | escape }}</a></strong>

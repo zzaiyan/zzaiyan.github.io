@@ -2,10 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const snapshotPath = path.join(root, "_data", "metrics", "github_stars.json");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const snapshotPath = path.join(root, "content", "metrics", "github_stars.json");
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
-const projects = JSON.parse(fs.readFileSync(path.join(root, "_data", "projects.json"), "utf8"));
+const projects = JSON.parse(fs.readFileSync(path.join(root, "content", "tools.json"), "utf8"));
 const repositories = [...new Set(projects.map(project => project.repo))];
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const headers = {

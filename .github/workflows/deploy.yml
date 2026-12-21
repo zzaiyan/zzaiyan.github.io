@@ -44,7 +44,7 @@ jobs:
           npm run citations:check
 
       - name: Validate committed metrics offline
-        run: python3 scripts/refresh-site-data.py --check
+        run: python3 scripts/metrics/refresh-site-data.py --check
 
       - name: Configure GitHub Pages
         id: pages
@@ -60,7 +60,7 @@ jobs:
             --trace
 
       - name: Version compiled styles and scripts
-        run: node scripts/version-assets.mjs
+        run: node scripts/build/version-assets.mjs
 
       - name: Record deployment version
         id: release

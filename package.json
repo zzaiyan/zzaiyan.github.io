@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "data:build": "node scripts/build-citations.mjs",
-    "data:refresh": "python scripts/refresh-site-data.py",
-    "scholar:fetch": "python scripts/fetch-google-scholar.py",
-    "stars:fetch": "node --use-env-proxy scripts/fetch-github-stars.mjs",
-    "citations:build": "node scripts/build-citations.mjs",
-    "citations:check": "node scripts/build-citations.mjs --check",
+    "data:build": "node scripts/citations/build-citations.mjs",
+    "data:refresh": "python scripts/metrics/refresh-site-data.py",
+    "scholar:fetch": "python scripts/metrics/fetch-google-scholar.py",
+    "stars:fetch": "node --use-env-proxy scripts/metrics/fetch-github-stars.mjs",
+    "citations:build": "node scripts/citations/build-citations.mjs",
+    "citations:check": "node scripts/citations/build-citations.mjs --check",
     "serve": "npm run data:build && bundle exec jekyll serve"
   },
   "devDependencies": {

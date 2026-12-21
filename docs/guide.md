@@ -24,12 +24,12 @@ To update a section, open its file and add or edit records following the existin
 
 | What to update | File to open |
 |----------------|--------------|
-| News | [`_data/news.json`](../_data/news.json) |
-| Education and internships | [`_data/education.json`](../_data/education.json), [`internship.json`](../_data/internship.json) |
-| Honors and services | [`_data/honors.json`](../_data/honors.json), [`services.json`](../_data/services.json) |
-| Venue rankings and impact factors | [`_data/venues.json`](../_data/venues.json) |
-| Collaborators and tools | [`_data/collaborators.json`](../_data/collaborators.json), [`projects.json`](../_data/projects.json) |
-| Navigation | [`_data/navigation.yml`](../_data/navigation.yml) |
+| News | [`content/news.json`](../content/news.json) |
+| Education and internships | [`content/education.json`](../content/education.json), [`internship.json`](../content/internship.json) |
+| Honors and services | [`content/honors.json`](../content/honors.json), [`services.json`](../content/services.json) |
+| Venue rankings and impact factors | [`content/venues.json`](../content/venues.json) |
+| Collaborators and tools | [`content/collaborators.json`](../content/collaborators.json), [`tools.json`](../content/tools.json) |
+| Navigation | [`content/navigation.yml`](../content/navigation.yml) |
 
 Chinese fields use the `_zh` suffix; homepage prose belongs in the `lang-en` and `lang-zh` blocks. Save and return to the browser to confirm that the content appears in the right section.
 
@@ -39,7 +39,7 @@ Replace `images/site/share.png` with your own 1200 × 630 preview image, or set 
 
 ## 3. Add a paper
 
-Put the paper image in `images/publications/` and its PDF in `assets/pubs/`. Open [`_data/publications.json`](../_data/publications.json) and add a record to the `journal`, `conference`, or `preprint` array.
+Put the paper image in `images/publications/` and its PDF in `assets/pubs/`. Open [`content/publications.json`](../content/publications.json) and add a record to the `journal`, `conference`, or `preprint` array.
 
 For a journal paper, replace this example with your paper's details and choose a new, unique `id`:
 
@@ -90,24 +90,24 @@ Return to the preview. Confirm that the paper appears in the correct category, c
 
 ## 4. Refresh statistics when needed
 
-Deployments validate the two committed snapshots in `_data/metrics` offline. A separate local job collects complete daily observations. Only an absolute change of at least five in total Scholar citations since the last verified deployment triggers a metrics commit. It includes the per-paper counts and repository stars. A decrease requires a second matching response.
+Deployments validate the two committed snapshots in `content/metrics` offline. A separate local job collects complete daily observations. Only an absolute change of at least five in total Scholar citations since the last verified deployment triggers a metrics commit. It includes the per-paper counts and repository stars. A decrease requires a second matching response.
 
 Check the `updated` and `updated_at` fields for collection times. If a deployment fails, retry all jobs for the latest main commit. A deployment-only retry cannot reuse an old artifact.
 
 For a local preview with Python 3.12, run the following command.
 
 ```bash
-bash scripts/fetch-google-scholar.sh
+bash scripts/metrics/fetch-google-scholar.sh
 ```
 
-On Windows, double-click `scripts\fetch-google-scholar.bat`. The first run prepares the Python environment and dependencies.
+On Windows, double-click `scripts\metrics\fetch-google-scholar.bat`. The first run prepares the Python environment and dependencies.
 
 Keep locally refreshed snapshots out of content commits. The total comes from the Scholar profile, including papers not displayed here.
 
 To also refresh GitHub stars locally, run:
 
 ```bash
-python -m pip install -r scripts/requirements-scholar.txt
+python -m pip install -r scripts/metrics/requirements-scholar.txt
 npm run data:refresh
 ```
 

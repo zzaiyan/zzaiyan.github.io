@@ -75,11 +75,17 @@ author:
   wikipedia:
 
 # Reading Files
+data_dir: content
 include:
   - .htaccess
   - _pages
   - files
 exclude:
+  # Globs keep source files out of the output without disabling LiveReload.
+  - "content/*"
+  - "assets/*[Cc][Vv].pdf"
+  - AGENTS.md
+  - CLAUDE.md
   - docs
   - scripts
   - "assets/简历*.pptx"

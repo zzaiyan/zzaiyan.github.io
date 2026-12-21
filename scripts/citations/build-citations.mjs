@@ -6,10 +6,10 @@ import "@citation-js/plugin-bibtex";
 import "@citation-js/plugin-csl";
 import "@citation-js/plugin-ris";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const publicationsPath = path.join(root, "_data", "publications.json");
-const outputPath = path.join(root, "_data", "generated", "citations.json");
-const styleDir = path.join(root, "scripts", "csl");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const publicationsPath = path.join(root, "content", "publications.json");
+const outputPath = path.join(root, "content", "generated", "citations.json");
+const styleDir = path.join(root, "scripts", "citations", "csl");
 
 const publications = JSON.parse(fs.readFileSync(publicationsPath, "utf8"));
 const references = Object.create(null);

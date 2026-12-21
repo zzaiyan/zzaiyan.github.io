@@ -8,7 +8,7 @@ import sys
 from scholar_snapshot import SITE_SNAPSHOT, validate_author
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def refresh(label: str, command: list[str], timeout: int) -> None:
@@ -17,7 +17,7 @@ def refresh(label: str, command: list[str], timeout: int) -> None:
         subprocess.run(command, cwd=ROOT, check=True, timeout=timeout)
     except (OSError, subprocess.SubprocessError) as error:
         print(
-            f"Warning: {label} refresh failed ({error}); keeping the _data snapshot.",
+            f"Warning: {label} refresh failed ({error}); keeping the content snapshot.",
             file=sys.stderr,
             flush=True,
         )
@@ -29,22 +29,22 @@ def main() -> None:
     if not parser.parse_args().check:
         refresh(
             "Google Scholar",
-            [sys.executable, str(ROOT / "scripts" / "fetch-google-scholar.py")],
+            [sys.executable, str(ROOT / "scripts" / "metrics" / "fetch-google-scholar.py")],
             timeout=50,
         )
         refresh(
             "GitHub stars",
-            ["node", "--use-env-proxy", str(ROOT / "scripts" / "fetch-github-stars.mjs")],
+            ["node", "--use-env-proxy", str(ROOT / "scripts" / "metrics" / "fetch-github-stars.mjs")],
             timeout=90,
         )
 
     scholar = json.loads(SITE_SNAPSHOT.read_text(encoding="utf-8"))
     validate_author(scholar)
-    catalog = json.loads((ROOT / "_data/publications.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "content/publications.json").read_text(encoding="utf-8"))
     required = {p["scholar_id"] for group in catalog.values() for p in group if p.get("scholar_id")}
     if not required <= scholar["publications"].keys():
         raise ValueError("Missing citation counts for linked papers")
-    stars = json.loads((ROOT / "_data" / "metrics" / "github_stars.json").read_text(encoding="utf-8"))
+    stars = json.loads((ROOT / "content" / "metrics" / "github_stars.json").read_text(encoding="utf-8"))
     if not isinstance(stars, dict) or not stars:
         raise ValueError("Missing GitHub stars snapshot")
     for repo, entry in stars.items():

@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-pushd "%~dp0.." || exit /b 1
+pushd "%~dp0..\.." || exit /b 1
 
 set "scholar_venv=%CD%\.venv-scholar"
 set "scholar_python=%scholar_venv%\Scripts\python.exe"
@@ -27,13 +27,13 @@ if errorlevel 1 goto failed
 
 :install
 echo Checking Scholar dependencies...
-"%scholar_python%" -m pip install --disable-pip-version-check --quiet -r "scripts\requirements-scholar.txt"
+"%scholar_python%" -m pip install --disable-pip-version-check --quiet -r "scripts\metrics\requirements-scholar.txt"
 if errorlevel 1 goto failed
 
 echo Fetching Google Scholar statistics...
-"%scholar_python%" -u "scripts\fetch-google-scholar.py"
+"%scholar_python%" -u "scripts\metrics\fetch-google-scholar.py"
 if errorlevel 1 goto failed
-echo Snapshot ready: "%CD%\_data\metrics\google_scholar.json"
+echo Snapshot ready: "%CD%\content\metrics\google_scholar.json"
 echo Local preview only. Do not include local observations in content commits.
 set "scholar_status=0"
 goto finish
